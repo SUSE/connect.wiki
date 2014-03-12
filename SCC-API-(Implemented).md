@@ -213,7 +213,7 @@ Status: 200 OK
     "id": 42,
     "zypper_name": "SUSE_SLES",
     "zypper_version": "11",
-    "release": "GA",
+    "release_type": "GA",
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
     "product_class": "7261"
@@ -223,6 +223,7 @@ Status: 200 OK
           "id": 1150,
           "name": "SLES12-Pool",
           "distro_target": "sle-12-x86_64",
+          "format": "zypp",
           "description": "description",
           "url": "https://nu.novell.com/suse/x86_64/update/SLE-SERVER/12-POOL",
           "tags": ["enabled", "autorefresh"]
