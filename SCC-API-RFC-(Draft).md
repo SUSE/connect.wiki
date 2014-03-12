@@ -457,6 +457,7 @@ The typical use case for these calls is the
 
 ##### <a id="prod_list">List Products</a>
 Implemented and [moved](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#wiki-prod_list)
+
 [^](#public)
 ***
 
