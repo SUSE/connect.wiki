@@ -155,7 +155,7 @@ stretch from setting up new systems to SMT forwarding system registrations.
 
   - [show subscriptions](#sub_show)
   - [list systems](#sub_sys_list)
-  - [announce system](#sub_sys_create)
+  - [announce system](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#wiki-sub_sys_create)
   - [remove system](#sub_sys_destroy)
   - [list products](#sub_prod_list)
   - [list services](#sub_service_list)
@@ -183,63 +183,8 @@ GET /connect/subscriptions/systems
 ***
 
 ##### <a id="sub_sys_create">Announce System</a>
-Announce a system to SCC. This is the typical first
-contact of any system with SCC, which triggers a couple of processes:
-  - Register the system with SCC, thereby creating and returning the system's
-  credentials (`identifier` and `secret`) for further access to this API and
-  update repositories.
-  - Store the system's information from the payload in SCC to be able to provide
-  proper counting and  additional functionality through SCC's web page.
-  - Validate subscription specified by the `token`. E.g. check for expiry date,
-  system limit, hardware requirements, etc. Note that this does not consume a regcode from that subscription, but only uses the regcode to authenticate the caller of this method
-  - Associate the system inside SCC with the subscription.
 
-```
-POST /connect/subscriptions/systems
-```
-###### Parameters
-  - optional:
-    - `hostname` ( *String* ): The system's `hostname` can be arbitrary and does
-     not have to be unique. It will show up in SCC and serves as a human
-     readable identifier to the user.
-    - `hwinfo` ( *String* ): Hardware information used to evaluate a
-    subscription's potential business requirements (e.g. counting `sockets`) and
-    to provide additional help (e.g. vendor specific repositories).
-    - `email` ( *String* ): The user's email address to ensure he will be able
-    to see his this system, when he logs into SCC's web frontend.
-    - `parent` ( *String* ): UID of the parent system which can either hold a
-    system's SCC identifier or any arbitrary name to group it with other
-    virtualized systems in SCC.
-
-###### Payload
-```json
-{
-  "hostname": "virtual-system.domain.net",
-  "hwinfo": {
-    "sockets": 2,
-    "graphics": "nvidia"
-  }
-}
-```
-
-###### Curl
-```
-curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -H 'Content-Type: application/json' -d '{"hostname": "testsled2"}'
-```
-
-###### Response
-The response will contain the system credentials (login/password) that will get
-stored on the system in `/etc/zypp/credentials.d/SCCcredentials` to authenticate
-any subsequent calls to SCC from this system.
-```
-Status: 200 OK
-```
-```json
-{
-  "login":"SCC_3b336b126db1503a9513a14e92a6a62e",
-  "password":"24f057b7941e80f9cf2d51e16e8af2d6",
-}
-```
+Implemented and [moved](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#wiki-sub_sys_create)
 
 [^](#subscriptions)
 ***
