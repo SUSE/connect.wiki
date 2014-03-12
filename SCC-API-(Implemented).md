@@ -46,7 +46,7 @@ contact of any system with SCC, which triggers a couple of processes:
   update repositories.
   - Store the system's information from the payload in SCC to be able to provide
   proper counting and additional functionality through SCC's web page.
-  - Validate subscription specified by the `token`. E.g. check for expiry date,
+  - Validate subscription specified by the `regcode`. E.g. check for expiry date,
   system limit, hardware requirements, etc. Note that this does not consume a `regcode` from that subscription, but only uses the `regcode` to authenticate the caller of this method
   - Associate the system inside SCC with the subscription.
 
@@ -85,15 +85,15 @@ curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: 
 
 ###### Response
 The response will contain the system credentials (login/password) that will get
-stored on the system in `/etc/zypp/credentials.d/SCCcredentials` to authenticate
+stored on the system in `/etc/zypp/credentials.d/NCCcredentials` to authenticate
 any subsequent calls to SCC from this system.
 ```
 Status: 200 OK
 ```
 ```json
 {
-  "login":"SCC_3b336b126db1503a9513a14e92a6a62e",
-  "password":"24f057b7941e80f9cf2d51e16e8af2d6",
+  "login" : "SCC_3b336b126db1503a9513a14e92a6a62e",
+  "password" : "24f057b7941e80f9cf2d51e16e8af2d6",
 }
 ```
 ***
