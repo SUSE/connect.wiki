@@ -24,6 +24,21 @@ the same listings on a higher level.
 ***
 ***
 
+### <a id="subscriptions">Subscriptions</a>
+For all endpoints on this level of the subscription's token (= registration
+code) is used for authentication. This should be sent as an authorization header
+like:
+```
+Authorization: Token token="00ff00111abc"
+```
+All calls will return the list of resources as they are available through the
+scope of the specified subscription.
+
+  - [announce system](#sub_sys_create)
+
+[^^](#home)
+***
+
 ### <a id="systems">Systems</a>
 To access this level of authentication's endpoints the system credentials
 (former NCC credentials) are used as login and password for HTTP basic
@@ -34,6 +49,13 @@ scope of the specified system.
 The typical use cases to access the API on this level
 are checking available resources for the system or updating hardware
 information.
+
+  - [show system](#sys_show)
+  - [update system](#sys_update)
+  - [list products](#sys_prod_list)
+  - [activate product](#sys_prod_create)
+  - [list services](#sys_service_list)
+  - [list repositories](#sys_repo_list)
 
 ##### <a id="sub_sys_create">Announce System</a>
 Announce a system to SCC. This is the typical first
