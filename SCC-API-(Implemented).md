@@ -38,25 +38,6 @@ scope of the specified subscription.
 
 [^^](#home)
 ***
-
-### <a id="systems">Systems</a>
-To access this level of authentication's endpoints the system credentials
-(former NCC credentials) are used as login and password for HTTP basic
-authentication.
-All calls will return the list of resources as they are available through the
-scope of the specified system.
-
-The typical use cases to access the API on this level
-are checking available resources for the system or updating hardware
-information.
-
-  - [show system](#sys_show)
-  - [update system](#sys_update)
-  - [list products](#sys_prod_list)
-  - [activate product](#sys_prod_create)
-  - [list services](#sys_service_list)
-  - [list repositories](#sys_repo_list)
-
 ##### <a id="sub_sys_create">Announce System</a>
 Announce a system to SCC. This is the typical first
 contact of any system with SCC, which triggers a couple of processes:
@@ -115,3 +96,17 @@ Status: 200 OK
   "password":"24f057b7941e80f9cf2d51e16e8af2d6",
 }
 ```
+***
+
+### <a id="systems">Systems</a>
+To access this level of authentication's endpoints the system credentials
+(former NCC credentials) are used as login and password for HTTP basic
+authentication.
+All calls will return the list of resources as they are available through the
+scope of the specified system.
+
+The typical use cases to access the API on this level
+are checking available resources for the system or updating hardware
+information.
+
+  - [activate product](#sys_prod_create)
