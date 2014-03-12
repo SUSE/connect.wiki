@@ -155,7 +155,7 @@ stretch from setting up new systems to SMT forwarding system registrations.
 
   - [show subscriptions](#sub_show)
   - [list systems](#sub_sys_list)
-  - [announce system](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#wiki-sub_sys_create)
+  - [announce system](#sub_sys_create)
   - [remove system](#sub_sys_destroy)
   - [list products](#sub_prod_list)
   - [list services](#sub_service_list)
