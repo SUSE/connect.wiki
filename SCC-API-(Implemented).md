@@ -113,7 +113,7 @@ information.
 
 ##### <a id="sys_prod_create">Activate product</a>
 Activate a product and receive the services list, consuming a regcode.
-  - Find and return the correct service and the service credentials for this system's combination of subscription, installed product, and architecture.
+  - Find and return the correct service and the service credentials, and the subscription status (conformant with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
 
 ```
 POST /connect/systems/products
@@ -171,7 +171,8 @@ Status: 200 OK
     "SLES10-SP2-Updates",
     "SLE11-SP3-Debuginfo-Updates",
     "SLES11-SP2-Core"
-  ]
+  ],
+  "subscription": { "status": "NOTACTIVATED", "type:" "FULL", "expires_at":nulll}
 }
 ```
 
