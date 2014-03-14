@@ -15,11 +15,11 @@ the same listings on a higher level.
 ## ToC: 
 
   - [Subscriptions](#subscriptions)
-    - [announce system](#sub_sys_create)
+    - [announce system](#announce-system)
   - [Systems](#systems)
-    - [activate product](#sys_prod_create)
+    - [activate product](#activate-product)
   - [Public](#public)
-    - [list products](#prod_list)
+    - [list products](#list-products)
 
 ***
 ***
