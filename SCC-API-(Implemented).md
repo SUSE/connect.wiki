@@ -172,7 +172,7 @@ Status: 200 OK
     "SLE11-SP3-Debuginfo-Updates",
     "SLES11-SP2-Core"
   ],
-  "subscription": { "status": "NOTACTIVATED", "type:" "FULL", "expires_at":nulll}
+  "subscription": { "status": "NOTACTIVATED", "type:" "FULL", "expires_at":null}
 }
 ```
 
