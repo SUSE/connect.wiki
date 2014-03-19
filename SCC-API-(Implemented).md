@@ -16,6 +16,7 @@ the same listings on a higher level.
 
   - [Organizations](#organizations)
     - [list repositories](#list-of-repositories-available-for-organization)
+    - [list subscriptions]()
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -66,66 +67,42 @@ Status: 200 OK
 ```
 
 ***
-##### <a id="sub_sys_create">Announce System</a>
-Announce a system to SCC. This is the typical first
-contact of any system with SCC, which triggers a couple of processes:
-  - Register the system with SCC, thereby creating and returning the system's
-  credentials (`identifier` and `secret`) for further access to this API and
-  update repositories.
-  - Store the system's information from the payload in SCC to be able to provide
-  proper counting and additional functionality through SCC's web page.
-  - Validate subscription specified by the `regcode`. E.g. check for expiry date,
-  system limit, hardware requirements, etc. Note that this does not consume a `regcode` from that subscription, but only uses the `regcode` to authenticate the caller of this method
-  - Associate the system inside SCC with the subscription.
+
+##### <a id="organizations-subscriptions">List of Subscriptions available for organization</a>
+By given credentials determine the organization of interest and output all subscriptions available for that organization.
 
 ```
-POST /connect/subscriptions/systems
-```
-###### Parameters
-  - optional:
-    - `hostname` ( *String* ): The system's `hostname` can be arbitrary and does
-     not have to be unique. It will show up in SCC and serves as a human
-     readable identifier to the user.
-    - `hwinfo` ( *String* ): Hardware information used to evaluate a
-    subscription's potential business requirements (e.g. counting `sockets`) and
-    to provide additional help (e.g. vendor specific repositories).
-    - `email` ( *String* ): The user's email address to ensure he will be able
-    to see his this system, when he logs into SCC's web frontend.
-    - `parent` ( *String* ): UID of the parent system which can either hold a
-    system's SCC identifier or any arbitrary name to group it with other
-    virtualized systems in SCC.
-
-###### Payload
-```json
-{
-  "hostname": "virtual-system.domain.net",
-  "hwinfo": {
-    "sockets": 2,
-    "graphics": "nvidia"
-  }
-}
+GET /connect/organizaions/subscriptions
 ```
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -H 'Content-Type: application/json' -d '{"hostname": "testsled2"}'
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/subscriptions -H 'Accept: application/json'
 ```
 
 ###### Response
-The response will contain the system credentials (login/password) that will get
-stored on the system in `/etc/zypp/credentials.d/NCCcredentials` to authenticate
-any subsequent calls to SCC from this system.
+The response will contain array of subscriptions with systems nested.
 ```
 Status: 200 OK
 ```
 ```json
-{
-  "login" : "SCC_3b336b126db1503a9513a14e92a6a62e",
-  "password" : "24f057b7941e80f9cf2d51e16e8af2d6",
-}
+[
+  {
+    "id": 1,
+    "regcode": "631dc51f",
+    "name": "Subscription 1",
+    "type": null,
+    "status": "EXPIRED",
+    "starts_at": null,
+    "expires_at": "2014-03-14T13:10:21.164Z",
+    "system_limit": 6,
+    "systems_count": 1,
+    "virtual_count": null,
+    "product_classes": [null],
+    "systems": [{ "id": 1, "login": "login1" }]
+  }
+]
 ```
-
-[^^](#home)
 
 ***
 ### <a id="subscriptions">Subscriptions</a>
