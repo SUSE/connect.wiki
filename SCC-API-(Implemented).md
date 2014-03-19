@@ -16,7 +16,7 @@ the same listings on a higher level.
 
   - [Organizations](#organizations)
     - [list repositories](#list-of-repositories-available-for-organization)
-    - [list subscriptions]()
+    - [list subscriptions](#list-of-subscriptions-available-for-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -34,6 +34,7 @@ All calls will return the list of resources as they are available through the
 scope of the specified organization.
 
   - [list-repositories](#list-of-repositories-available-for-organization)
+  - [list-of-subscriptions](#list-of-subscriptions-available-for-organization)
 
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization.
