@@ -57,7 +57,7 @@ Status: 200 OK
     "id": 15,
     "name": "Product 2 12 Base",
     "distro_target": "i586",
-    "format": 'zypp',
+    "format": "zypp",
     "description": "Product 2 12 Base for i586",
     "url": "https://nu.novell.com/suse/yyprc",
     "tags": ["enabled", "autorefresh"]
