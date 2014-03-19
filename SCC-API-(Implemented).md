@@ -34,7 +34,7 @@ scope of the specified organization.
 
   - [list-repositories](#organizations-repositories)
 
-##### <a id="organizations-repositories">List of Repositories available for organization</a>
+##### <a id="organizations-repositories" name="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization.
 
 ```
