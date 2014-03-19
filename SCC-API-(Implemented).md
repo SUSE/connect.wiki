@@ -15,7 +15,7 @@ the same listings on a higher level.
 ## ToC: 
 
   - [Organizations](#organizations)
-    - [list repositories](#organizations-repositories)
+    - [list repositories](#list-of-repositories-available-for-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -32,9 +32,9 @@ where webcompanyid is an username and credentials is a password
 All calls will return the list of resources as they are available through the
 scope of the specified organization.
 
-  - [list-repositories](#organizations-repositories)
+  - [list-repositories](#list-of-repositories-available-for-organization)
 
-##### <a id="organizations-repositories" name="organizations-repositories">List of Repositories available for organization</a>
+##### <a id="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization.
 
 ```
