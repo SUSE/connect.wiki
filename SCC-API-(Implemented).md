@@ -33,11 +33,11 @@ where webcompanyid is an username and credentials is a password
 All calls will return the list of resources as they are available through the
 scope of the specified organization.
 
-  - [list-repositories](#list-of-repositories-available-for-organization)
-  - [list-of-subscriptions](#list-of-subscriptions-available-for-organization)
+  - [list repositories](#list-of-repositories-available-for-organization)
+  - [list of subscriptions](#list-of-subscriptions-available-for-organization)
 
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
-By given credentials determine the organization of interest and output all repositories available for that organization.
+By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
 
 ```
 GET /connect/organizaions/repositories
@@ -50,6 +50,7 @@ curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organization
 
 ###### Response
 The response will contain array of repositories.
+
 ```
 Status: 200 OK
 ```
