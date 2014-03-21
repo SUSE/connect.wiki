@@ -30,6 +30,7 @@ available on all levels.
     - [list products](#org_prod_list)
     - [list services](#org_service_list)
     - [list repositories](#org_repo_list)
+    - [forward registration]()
   - [Subscriptions](#subscriptions)
     - [show subscription](#sub_show)
     - [list systems](#sub_sys_list)
@@ -53,7 +54,6 @@ available on all levels.
 ***
 ***
 
-
 ### <a id="organizations">Organizations</a>
 API endpoints in this section form the top-level of authentication, which is
 based on the organization's mirroring credentials used as login and password for
@@ -69,6 +69,7 @@ The typical use case to access the API on this level is through
   - [list products](#org_prod_list)
   - [list services](#org_service_list)
   - [list repositories](#org_repo_list)
+  - [forward registration]()
 
 [^^](#home)
 ***
@@ -134,6 +135,40 @@ GET /connect/organizations/repos
 ###### Parameters
   - optional:
     - `product_id` ( *Integer* ): Product ID.
+
+[^](#organizations)
+***
+
+##### <a id="org_fwd_registration">Forward Registration</a>
+Use case - SMT forwards registered via it registrations.
+
+```
+POST /connect/organizations/subscriptions
+```
+
+###### Parameters
+  - required:
+    - `product_id`  ( *Integer*): Product ID.
+    - `system_guid` ( *String* ): GUID of system supposed to be registered
+    - `proxy_guid`  ( *String* ): GUID of system acting as registration proxy (SMT/SUSE Manager)
+  - optional:
+    - `hwinfo` ( *Object* ): System hardware information
+
+###### Response: 
+The response will contain system just registered. This call will consume one subscriptions.
+
+```
+Status: 201 OK
+```
+```json
+{
+  "id": 15,
+  "hostname": "host.localdomain.local",
+  "login": "loginlogin",
+  "hwinfo": {"cpu_type": "x86_64", "platform_type": "x86_64"}
+}
+
+```
 
 [^](#organizations)
 ***
