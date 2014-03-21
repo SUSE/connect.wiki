@@ -30,7 +30,7 @@ available on all levels.
     - [list products](#org_prod_list)
     - [list services](#org_service_list)
     - [list repositories](#org_repo_list)
-    - [forward registration]()
+    - [forward registration](#forward-registration)
   - [Subscriptions](#subscriptions)
     - [show subscription](#sub_show)
     - [list systems](#sub_sys_list)
@@ -69,7 +69,7 @@ The typical use case to access the API on this level is through
   - [list products](#org_prod_list)
   - [list services](#org_service_list)
   - [list repositories](#org_repo_list)
-  - [forward registration]()
+  - [forward registration](#forward-registration)
 
 [^^](#home)
 ***
