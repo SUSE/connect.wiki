@@ -21,6 +21,7 @@ the same listings on a higher level.
     - [list systems](#list-of-systems-known-by-organization)
     - [show system](#show-system-of-organization)
     - [destroy system](#destroy-system-of-organization)
+    - [create system](#create-system-for-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -38,8 +39,11 @@ All calls will return the list of resources as they are available through the
 scope of the specified organization.
 
   - [list repositories](#list-of-repositories-available-for-organization)
-  - [list of subscriptions](#list-of-subscriptions-available-for-organization)
+  - [list subscriptions](#list-of-subscriptions-available-for-organization)
   - [list systems](#list-of-systems-known-by-organization)
+  - [show system](#show-system-of-organization)
+  - [destroy system](#destroy-system-of-organization)
+  - [create system](#create-system-for-organization)
  
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
@@ -132,6 +136,39 @@ Status: 200 OK
   "id": 14,
   "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd"
 }  
+```
+
+***
+
+##### <a >Create System for Organization</a>
+By given credentials determine the organization of interest and consume subscription and create system by given parameters. 
+
+```
+POST /connect/organizations/systems
+```
+
+###### Curl
+```
+curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/organizations/systems -H 'Accept: application/json'
+```
+
+###### Parameters
+  - required
+    - system
+      - login `login which should be assigned to the system`
+      - password `password which should be assigned to the system`
+      - registration_proxy_uuid `uuid of the system forwarded registration`
+    - product
+     - zypper_name `zypper name of product`
+     - zypper_version `zypper version of product`
+     - release_type `release type e.g. GA`
+     - arch `arch of the product required`
+
+###### Response
+The response will contain system object.
+
+```
+Status: 202 Accepted
 ```
 
 ***
