@@ -108,7 +108,7 @@ Status: 200 OK
 By given credentials determine the organization of interest and output requested system by id. 
 
 ```
-GET /connect/organizations/systems/42
+GET /connect/organizations/systems/<id>
 ```
 
 ###### Curl
@@ -135,6 +135,29 @@ Status: 200 OK
 ```
 
 ***
+
+##### <a >Destroy System of Organization</a>
+By given credentials determine the organization of interest and destroy requested system by id.
+
+```
+DELETE /connect/organizations/systems/<id>
+```
+
+###### Curl
+```
+curl -u '<webcompanyid>:<credentials>' -X 'DELETE' https://scc.suse.com/connect/organizations/systems/<id> -H 'Accept: application/json'
+```
+
+###### Parameters
+  - required
+    - `id` - id of the System
+
+###### Response
+The response will not contain any content
+
+```
+Status: 204 No Content
+```
 
 ##### <a id="organizations-subscriptions">List of Subscriptions available for organization</a>
 By given credentials determine the organization of interest and output all subscriptions available for that organization.
