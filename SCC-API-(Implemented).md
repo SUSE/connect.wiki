@@ -19,6 +19,8 @@ the same listings on a higher level.
     - [list repositories](#list-of-repositories-available-for-organization)
     - [list subscriptions](#list-of-subscriptions-available-for-organization)
     - [list systems](#list-of-systems-known-by-organization)
+    - [show system](#show-system-of-organization)
+    - [destroy system](#destroy-system-of-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -98,6 +100,38 @@ Status: 200 OK
     "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd"
   }  
 ]
+```
+
+***
+
+##### <a >Show System of Organization</a>
+By given credentials determine the organization of interest and output requested system by id. 
+
+```
+GET /connect/organizations/systems/42
+```
+
+###### Curl
+```
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems/<id> -H 'Accept: application/json'
+```
+
+###### Parameters
+  - required
+    - `id` - id of the System
+
+###### Response
+The response will contain system object.
+
+```
+Status: 200 OK
+```
+
+```json
+{ 
+  "id": 14,
+  "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd"
+}  
 ```
 
 ***
