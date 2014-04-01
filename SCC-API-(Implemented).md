@@ -3,6 +3,7 @@ send an HTTP request (`GET`, `PUT/PATCH`, `POST`, or `DELETE`) to an endpoint,
 and you'll get back a JSON representation of the resource(s) (including
 children) in return.
 
+
 ## Levels of Authentication
 There are various resources which can be queried through the API. Most of them
 require identification through HTTP basic authentication (login / password) or
@@ -17,6 +18,7 @@ the same listings on a higher level.
   - [Organizations](#organizations)
     - [list repositories](#list-of-repositories-available-for-organization)
     - [list subscriptions](#list-of-subscriptions-available-for-organization)
+    - [list systems](#list-of-systems-known-by-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -35,7 +37,8 @@ scope of the specified organization.
 
   - [list repositories](#list-of-repositories-available-for-organization)
   - [list of subscriptions](#list-of-subscriptions-available-for-organization)
-
+  - [list systems](#list-of-systems-known-by-organization)
+ 
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
 
@@ -65,6 +68,35 @@ Status: 200 OK
     "url": "https://nu.novell.com/suse/yyprc",
     "tags": ["enabled", "autorefresh"]
   }
+]
+```
+
+***
+
+##### <a >List of Systems known by organization</a>
+By given credentials determine the organization of interest and output all systems for that organization. 
+
+```
+GET /connect/organizations/systems
+```
+
+###### Curl
+```
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems -H 'Accept: application/json'
+```
+
+###### Response
+The response will contain array of systems.
+
+```
+Status: 200 OK
+```
+```json
+[
+  { 
+    "id": 14,
+    "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd"
+  }  
 ]
 ```
 
