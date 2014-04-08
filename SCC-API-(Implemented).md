@@ -318,6 +318,30 @@ The typical use cases to access the API on this level
 are checking available resources for the system or updating hardware
 information.
 
+  - [products](#sys_prod_create)
+
+##### <a id="sys_prod">products</a>
+Get the list of products that can extend the specified base product.
+
+```
+GET /connect/systems/products
+```
+###### Parameters (Payloads)
+
+  - required:
+    - `product_id` ( *String* ): opaque string belonging to a subscription
+
+To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
+
+###### Curl:
+```
+curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES"}'
+```
+
+###### Response:
+##### Errors:
+422: "No product specified"
+
   - [activate product](#sys_prod_create)
 
 ##### <a id="sys_prod_create">Activate product</a>
