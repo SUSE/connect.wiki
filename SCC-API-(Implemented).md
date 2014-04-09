@@ -264,6 +264,8 @@ contact of any system with SCC, which triggers a couple of processes:
 POST /connect/subscriptions/systems
 ```
 ###### Parameters
+  - required:
+    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
   - optional:
     - `hostname` ( *String* ): The system's `hostname` can be arbitrary and does
      not have to be unique. It will show up in SCC and serves as a human
@@ -290,7 +292,7 @@ POST /connect/subscriptions/systems
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -H 'Content-Type: application/json' -d '{"hostname": "testsled2"}'
+curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -H 'Accept: application/json' -d '{"hostname": "testsled2"}'
 ```
 
 ###### Response
@@ -330,13 +332,14 @@ GET /connect/systems/products
 ###### Parameters (Payloads)
 
   - required:
+    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
     - `product_id` ( *String* ): opaque string belonging to a subscription
 
 To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
 
 ###### Curl:
 ```
-curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES"}'
+curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -H 'Accept-Language: de' -H 'Accept: application/json' -u<username>:<password> -d '{"product_ident": "SLES"}'
 ```
 
 ###### Response:
@@ -355,6 +358,7 @@ POST /connect/systems/products
 ###### Parameters (Payloads)
 
   - required:
+    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
     - `token (regcode)` ( *String* ): opaque string belonging to a subscription
     - `product_ident` ( *String* ): Product name, e.g. `SLES11`.
     - `product_version` ( *String* ): Product version e.g. `SP11`.
@@ -370,7 +374,7 @@ To receive translated messages, set the HTTP Accept-Language header to the user'
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
+curl http://10.122.166.25:3000/connect/systems/products -H 'Accept: application/json' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
 
 curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
 ```
