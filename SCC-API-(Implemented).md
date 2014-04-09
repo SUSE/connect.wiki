@@ -344,6 +344,7 @@ curl https://scc.suse.com/connect/systems/products?product_ident=SLES -H 'Conten
 
 ###### Response:
 Only name, zypper_name, cpe and free are relevant, the rest are figments of our database and will be removed soon.
+```
 [
   {
     "id":1144,
@@ -419,6 +420,8 @@ Only name, zypper_name, cpe and free are relevant, the rest are figments of our 
     "free":false
   }
 ]
+```
+
 ##### Errors:
 422: "No product specified"
 [](empty array): No base product active for system
