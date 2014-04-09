@@ -339,12 +339,89 @@ To receive translated messages, set the HTTP Accept-Language header to the user'
 
 ###### Curl:
 ```
-curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -H 'Accept-Language: de' -H 'Accept: application/json' -u<username>:<password> -d '{"product_ident": "SLES"}'
+curl https://scc.suse.com/connect/systems/products?product_ident=SLES -H 'Content-Type: application/json' -H 'Accept-Language: de' -H 'Accept: application/json' -u<username>:<password>
 ```
 
 ###### Response:
+Only name, zypper_name, cpe and free are relevant, the rest are figments of our database and will be removed soon.
+[
+  {
+    "id":1144,
+    "name":"SUSE Linux Enterprise Desktop Addon",
+    "created_at":"2014-04-02T14:58:50.775Z",
+    "updated_at":"2014-042T14:58:50.775Z",
+    "productdataid":null,
+    "nnw_product_data":null,
+    "edition_id":109,
+    "architecture_id":34,
+    "zypper_name":"SLED-ADDON",
+    "release_type":null,
+    "cpe":"cpe:/o:suse:sled-addon:12.0",
+    "product_class":null,
+    "free":false
+  },
+  {
+    "id":1147,
+    "name":"SUSE Linux Enterprise Software Development Kit",
+    "created_at":"2014-04-02T14:58:57.200Z",
+    "updated_at":"2014-04-02T14:58:57.200Z",
+    "productdataid":null,
+    "nnw_product_data":null,
+    "edition_id":109,
+    "architecture_id":34,
+    "zypper_name":"sle-sdk",
+    "release_type":null,"cpe":"cpe:/o:suse:sle-sdk:12.0",
+    "product_class":null,
+    "free":true
+  },
+  {"id":1150,
+    "name":"Legacy Module",
+    "created_at":"2014-04-02T14:59:02.477Z",
+    "updated_at":"2014-04-02T14:59:02.477Z",
+    "productdataid":null,
+    "nnw_product_data":null,
+    "edition_id":109,
+    "architecture_id":34,
+    "zypper_name":"sle-module-legacy",
+    "release_type":null,
+    "cpe":"cpe:/o:suse:sle-module-legacy:12.0",
+    "product_class":null,
+    "free":true
+  },
+  {
+    "id":1153,
+    "name":"Web and Scripting Module",
+    "created_at":"2014-04-02T14:59:07.769Z",
+    "updated_at":"2014-04-02T14:59:07.769Z",
+    "productdataid":null,
+    "nnw_product_data":null,
+    "edition_id":109,
+    "architecture_id":34,
+    "zypper_name":"sle-module-web-scripting",
+    "release_type":null,
+    "cpe":"cpe:/o:suse:sle-module-web-scripting:12.0",
+    "product_class":null,
+    "free":true
+  },
+  {
+    "id":1155,
+    "name":"SUSE Linux Enterprise High Availability Extension",
+    "created_at":"2014-04-02T14:59:11.460Z",
+    "updated_at":"2014-04-02T14:59:11.460Z",
+    "productdataid":null,
+    "nnw_product_data":null,
+    "edition_id":109,
+    "architecture_id":34,
+    "zypper_name":"sle-hae",
+    "release_type":null,
+    "cpe":"cpe:/o:suse:sle-hae:12.0",
+    "product_class":null,
+    "free":false
+  }
+]
 ##### Errors:
 422: "No product specified"
+[](empty array): No base product active for system
 
   - [activate product](#sys_prod_create)
 
