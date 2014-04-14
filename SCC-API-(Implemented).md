@@ -344,7 +344,7 @@ curl https://scc.suse.com/connect/systems/products?product_ident=SLES -H 'Conten
 
 ###### Response:
 Only name, zypper_name, cpe and free are relevant, the rest are figments of our database and will be removed soon.
-```
+```json
 [
   {
     "id":1144,
