@@ -35,10 +35,11 @@ the same listings on a higher level.
 
 ### <a id="organizations">Organizations</a>
 For all endpoints on this level of the organization credentials are used (basic auth)
-where webcompanyid is an username and credentials is a password
+where webcompanyid is an username and credentials is the password.
 All calls will return the list of resources as they are available through the
 scope of the specified organization.
 
+  - [list products](#list-of-products-available-for-organization)
   - [list repositories](#list-of-repositories-available-for-organization)
   - [list subscriptions](#list-of-subscriptions-available-for-organization)
   - [list systems](#list-of-systems-known-by-organization)
@@ -46,6 +47,47 @@ scope of the specified organization.
   - [destroy system](#destroy-system-of-organization)
   - [create system](#create-system-for-organization)
  
+### <a id="list-of-products-available-for-organization">List Products</a>
+List all available products. This includes a list of all repositories
+for each product.
+```
+GET /connect/organizations/products
+```
+###### Parameters
+`TODO:`
+  - optional:
+    - `type` ( *String* ): Type of product. Valid values: `add-on`, `base`.
+
+###### Response
+```
+Status: 200 OK
+```
+```json
+[
+  {
+    "id": 42,
+    "zypper_name": "SUSE_SLES",
+    "zypper_version": "11",
+    "release_type": "GA",
+    "arch": "x86_64",
+    "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
+    "product_class": "7261",
+    "repos":
+      [
+        {
+          "id": 1150,
+          "name": "SLES12-Pool",
+          "distro_target": "sle-12-x86_64",
+          "format": "zypp",
+          "description": "description",
+          "url": "https://nu.novell.com/suse/x86_64/update/SLE-SERVER/12-POOL",
+          "tags": ["enabled", "autorefresh"]
+        }
+      ]
+  }
+]
+```
+
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
 
@@ -517,47 +559,7 @@ Status: 200 OK
 ### <a id="public">Public</a>
 For all endpoints on this level there is no authentication needed. They are
 publicly available. Of course, that means that only publicly available resources
-will be listed.
+will be listed. 
 
-  - [list products](#prod_list)
+Currently the SCC API has no publicly available endpoints. 
 
-### <a id="prod_list">List Products</a>
-List all publicly available products. This includes a list of all repositories
-for each product.
-```
-GET /connect/products
-```
-###### Parameters
-`TODO:`
-  - optional:
-    - `type` ( *String* ): Type of product. Valid values: `add-on`, `base`.
-
-###### Response
-```
-Status: 200 OK
-```
-```json
-[
-  {
-    "id": 42,
-    "zypper_name": "SUSE_SLES",
-    "zypper_version": "11",
-    "release_type": "GA",
-    "arch": "x86_64",
-    "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
-    "product_class": "7261",
-    "repos":
-      [
-        {
-          "id": 1150,
-          "name": "SLES12-Pool",
-          "distro_target": "sle-12-x86_64",
-          "format": "zypp",
-          "description": "description",
-          "url": "https://nu.novell.com/suse/x86_64/update/SLE-SERVER/12-POOL",
-          "tags": ["enabled", "autorefresh"]
-        }
-      ]
-  }
-]
-```
