@@ -47,7 +47,7 @@ scope of the specified organization.
   - [destroy system](#destroy-system-of-organization)
   - [create system](#create-system-for-organization)
  
-### <a id="list-of-products-available-for-organization">List Products</a>
+### <a id="list-of-products-available-for-organization">List of Products available for organization</a>
 List all available products. This includes a list of all repositories
 for each product.
 ```
