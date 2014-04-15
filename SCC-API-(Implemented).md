@@ -16,6 +16,7 @@ the same listings on a higher level.
 ## ToC: 
 
   - [Organizations](#organizations)
+    - [list products](#list-of-products-available-for-organization)
     - [list repositories](#list-of-repositories-available-for-organization)
     - [list subscriptions](#list-of-subscriptions-available-for-organization)
     - [list systems](#list-of-systems-known-by-organization)
@@ -28,7 +29,6 @@ the same listings on a higher level.
     - [products](#products)
     - [activate product](#activate-product)
   - [Public](#public)
-    - [list products](#list-products)
 
 ***
 ***
