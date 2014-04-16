@@ -388,7 +388,7 @@ curl https://scc.suse.com/connect/systems/products?product_ident=SLES -H 'Conten
 ```
 
 ###### Response:
-The response is the same as the call [organization/products](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
+The response is the same as the call [/connect/organizations/products](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
 
 
 ##### Errors:
