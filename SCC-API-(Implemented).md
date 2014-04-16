@@ -71,6 +71,7 @@ Status: 200 OK
     "release_type": "GA",
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
+    "enabled_repositories"=>[1150],
     "product_class": "7261",
     "repos":
       [
@@ -81,7 +82,7 @@ Status: 200 OK
           "format": "zypp",
           "description": "description",
           "url": "https://nu.novell.com/suse/x86_64/update/SLE-SERVER/12-POOL",
-          "tags": ["enabled", "autorefresh"]
+          "autorefresh"=>true
         }
       ]
   }
