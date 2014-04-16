@@ -71,7 +71,7 @@ Status: 200 OK
     "release_type": "GA",
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
-    "enabled_repositories"=>[1150],
+    "enabled_repositories": [1150],
     "product_class": "7261",
     "repos":
       [
