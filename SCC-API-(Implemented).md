@@ -73,6 +73,8 @@ Status: 200 OK
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
     "enabled_repositories": [1150],
     "product_class": "7261",
+    "cpe":"cpe:/o:suse:sled-addon:12.0",
+    "free":false,
     "repos":
       [
         {
