@@ -109,7 +109,7 @@ Status: 200 OK
         "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
         "autorefresh": true
       }
-    ],
+    ]
 }
 ```
 
