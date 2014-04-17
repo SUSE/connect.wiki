@@ -51,7 +51,7 @@ scope of the specified organization.
 List all available products. This includes a list of all repositories
 for each product.
 ```
-GET /connect/organizations/products
+GET /connect/organizations/products.json
 ```
 
 ###### Response
@@ -114,12 +114,12 @@ Status: 200 OK
 By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
 
 ```
-GET /connect/organizations/repositories
+GET /connect/organizations/repositories.json
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/repositories -H 'Accept: application/json'
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/repositories.json
 ```
 
 ###### Response
@@ -147,7 +147,7 @@ Status: 200 OK
 By given credentials determine the organization of interest and output all systems for that organization. 
 
 ```
-GET /connect/organizations/systems
+GET /connect/organizations/systems.json
 ```
 
 ###### Curl
@@ -177,7 +177,7 @@ Status: 200 OK
 By given credentials determine the organization of interest and output requested system by id. 
 
 ```
-GET /connect/organizations/systems/<id>
+GET /connect/organizations/systems/<id>.json
 ```
 
 ###### Curl
@@ -210,12 +210,12 @@ Status: 200 OK
 By given credentials determine the organization of interest and consume subscription and create system by given parameters. 
 
 ```
-POST /connect/organizations/systems
+POST /connect/organizations/systems.json
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/organizations/systems -H 'Accept: application/json'
+curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/organizations/systems.json
 ```
 
 ###### Parameters
@@ -243,12 +243,12 @@ Status: 202 Accepted
 By given credentials determine the organization of interest and destroy requested system by id.
 
 ```
-DELETE /connect/organizations/systems/<id>
+DELETE /connect/organizations/systems/<id>.json
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' -X 'DELETE' https://scc.suse.com/connect/organizations/systems/<id> -H 'Accept: application/json'
+curl -u '<webcompanyid>:<credentials>' -X 'DELETE' https://scc.suse.com/connect/organizations/systems/<id>.json
 ```
 
 ###### Parameters
@@ -266,12 +266,12 @@ Status: 204 No Content
 By given credentials determine the organization of interest and output all subscriptions available for that organization.
 
 ```
-GET /connect/organizations/subscriptions
+GET /connect/organizations/subscriptions.json
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/subscriptions -H 'Accept: application/json'
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/subscriptions.json
 ```
 
 ###### Response
@@ -300,7 +300,7 @@ Status: 200 OK
 
 ***
 ### <a id="subscriptions">Subscriptions</a>
-For all endpoints on this level of the subscription's token (= registration
+For all endpoints on this level of the subscription's token (registration
 code) is used for authentication. This should be sent as an authorization header
 like:
 ```
@@ -326,7 +326,7 @@ contact of any system with SCC, which triggers a couple of processes:
   - Associate the system inside SCC with the subscription.
 
 ```
-POST /connect/subscriptions/systems
+POST /connect/subscriptions/systems.json
 ```
 ###### Parameters
   - required:
@@ -355,7 +355,7 @@ POST /connect/subscriptions/systems
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -H 'Accept: application/json' -d '{"hostname": "testsled2"}'
+curl http://10.122.166.25:3000/connect/subscriptions/systems.json -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2"}'
 ```
 
 ###### Response
@@ -365,6 +365,7 @@ any subsequent calls to SCC from this system.
 ```
 Status: 200 OK
 ```
+
 ```json
 {
   "login" : "SCC_3b336b126db1503a9513a14e92a6a62e",
@@ -390,8 +391,9 @@ information.
 Get the list of products that can extend the specified base product.
 
 ```
-GET /connect/systems/products
+GET /connect/systems/products.json
 ```
+
 ###### Parameters (Payloads)
 
   - required:
@@ -402,11 +404,11 @@ To receive translated messages, set the HTTP Accept-Language header to the user'
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/systems/products?product_ident=SLES -H 'Content-Type: application/json' -H 'Accept-Language: de' -H 'Accept: application/json' -u<username>:<password>
+curl https://scc.suse.com/connect/systems/products.json?product_ident=SLES -H 'Accept-Language: de' -u<username>:<password>
 ```
 
 ###### Response:
-The response is the same as the call [/connect/organizations/products](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
+The response is the same as the call [/connect/organizations/products.json](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
 
 
 ##### Errors:
@@ -420,7 +422,7 @@ Activate a product and receive the services list, consuming a regcode.
   - Find and return the correct service and the service credentials, and the subscription status (conformant with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
 
 ```
-POST /connect/systems/products
+POST /connect/systems/products.json
 ```
 ###### Parameters (Payloads)
 
@@ -441,9 +443,9 @@ To receive translated messages, set the HTTP Accept-Language header to the user'
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/systems/products -H 'Accept: application/json' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
+curl http://10.122.166.25:3000/connect/systems/products.json -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
 
-curl http://10.122.166.25:3000/connect/systems/products -H 'Content-Type: application/json' -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
+curl http://10.122.166.25:3000/connect/systems/products.json -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
 ```
 
 ###### Response
