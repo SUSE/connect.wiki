@@ -53,15 +53,12 @@ for each product.
 ```
 GET /connect/organizations/products
 ```
-###### Parameters
-`TODO:`
-  - optional:
-    - `type` ( *String* ): Type of product. Valid values: `add-on`, `base`.
 
 ###### Response
 ```
 Status: 200 OK
 ```
+
 ```json
 [
   {
