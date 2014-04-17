@@ -131,13 +131,12 @@ Status: 200 OK
 ```json
 [
   {
-    "id": 15,
-    "name": "Product 2 12 Base",
-    "distro_target": "i586",
-    "format": "zypp",
-    "description": "Product 2 12 Base for i586",
-    "url": "https://nu.novell.com/suse/yyprc",
-    "tags": ["enabled", "autorefresh"]
+    "id": 1358,
+    "name": "SLE10-SDK-SP4-Online",
+    "distro_target": "sles-10-i586",
+    "description": "SLE10-SDK-SP4-Online for sles-10-i586",
+    "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-i586",
+    "autorefresh": true
   }
 ]
 ```
