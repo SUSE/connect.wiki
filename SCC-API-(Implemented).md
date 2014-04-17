@@ -73,9 +73,8 @@ Status: 200 OK
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
     "enabled_repositories": [1150],
     "product_class": "7261",
-    "cpe":"cpe:/o:suse:sled-addon:12.0",
-    "free":false,
-    "repository_ids": [1150, 1151, 1152],
+    "cpe": "cpe:/o:suse:sled-addon:12.0",
+    "free": false,
     "extensions": [
       {
         "id": 1145,
@@ -88,8 +87,17 @@ Status: 200 OK
         "product_class": null,
         "cpe": "cpe:/o:suse:sle-sdk:12.0",
         "free": true,
-        "repository_ids": [1229, 1364],
         "extensions": [ ]
+        "repositories": [
+          {
+            "id": 1357,
+            "name": "SLE10-SDK-SP4-Online",
+            "distro_target": "sles-10-x86_64",
+            "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
+            "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
+            "autorefresh": true
+          } 
+        ]
       }
     ],
     "repositories": [     
@@ -101,7 +109,8 @@ Status: 200 OK
         "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
         "autorefresh": true
       }
-    ]}
+    ],
+}
 ```
 
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
