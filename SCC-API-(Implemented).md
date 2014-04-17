@@ -152,7 +152,7 @@ GET /connect/organizations/systems
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems -H 'Accept: application/json'
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems.json
 ```
 
 ###### Response
@@ -165,7 +165,8 @@ Status: 200 OK
 [
   { 
     "id": 14,
-    "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd"
+    "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd",
+    "password": "secret"
   }  
 ]
 ```
@@ -181,7 +182,7 @@ GET /connect/organizations/systems/<id>
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems/<id> -H 'Accept: application/json'
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems/<id>.json
 ```
 
 ###### Parameters
@@ -198,7 +199,8 @@ Status: 200 OK
 ```json
 { 
   "id": 14,
-  "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd"
+  "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd",
+  "password": "secret"
 }  
 ```
 
