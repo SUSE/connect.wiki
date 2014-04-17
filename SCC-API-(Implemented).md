@@ -87,7 +87,7 @@ Status: 200 OK
         "product_class": null,
         "cpe": "cpe:/o:suse:sle-sdk:12.0",
         "free": true,
-        "extensions": [ ]
+        "extensions": [ ],
         "repositories": [
           {
             "id": 1357,
