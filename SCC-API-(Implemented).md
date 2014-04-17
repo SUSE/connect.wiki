@@ -338,8 +338,6 @@ POST /connect/subscriptions/systems
     - `hwinfo` ( *String* ): Hardware information used to evaluate a
     subscription's potential business requirements (e.g. counting `sockets`) and
     to provide additional help (e.g. vendor specific repositories).
-    - `email` ( *String* ): The user's email address to ensure he will be able
-    to see his this system, when he logs into SCC's web frontend.
     - `parent` ( *String* ): UID of the parent system which can either hold a
     system's SCC identifier or any arbitrary name to group it with other
     virtualized systems in SCC.
