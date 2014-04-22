@@ -494,11 +494,11 @@ Status: 200 OK
 ##### <a id="deregister-system">Deregister system</a>
 By given credentials determine the system and destroy it.
 ```
-DELETE /connect/systems/<id>.json
+DELETE /connect/systems.json
 ```
 ###### Curl
 ```
-curl -u '<username>:<password>' -X 'DELETE' https://scc.suse.com/connect/systems/<id>.json
+curl -u '<username>:<password>' -X 'DELETE' https://scc.suse.com/connect/systems.json
 ```
 
 ###### Response
