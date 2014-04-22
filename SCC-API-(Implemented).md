@@ -28,6 +28,7 @@ the same listings on a higher level.
   - [Systems](#systems)
     - [products](#products)
     - [activate product](#activate-product)
+    - [deregister system](#deregister-system)
   - [Public](#public)
 
 ***
@@ -490,7 +491,21 @@ Status: 200 OK
 422: "No valid subscription found"
 422: "No repositories found for product"
 
-[^](#systems)
+##### <a id="deregister-system">Deregister system</a>
+By given credentials determine the system and destroy it.
+```
+DELETE /connect/systems/<id>.json
+```
+###### Curl
+```
+curl -u '<username>:<password>' -X 'DELETE' https://scc.suse.com/connect/systems/<id>.json
+```
+
+###### Response
+```
+Status: 204 No Content
+```
+
 ***
 
 ### <a id="public">Public</a>
