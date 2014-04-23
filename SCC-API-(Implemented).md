@@ -26,7 +26,7 @@ the same listings on a higher level.
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
-    - [products](#products)
+    - [product](#product)
     - [activate product](#activate-product)
     - [deregister system](#deregister-system)
   - [Public](#public)
@@ -387,9 +387,9 @@ The typical use cases to access the API on this level
 are checking available resources for the system or updating hardware
 information.
 
-  - [products](#system_products)
+  - [product](#system_products)
 
-##### <a id="system_products">Products</a>
+##### <a id="system_product">Product</a>
 Get the list of products that can extend the specified base product.
 
 ```
