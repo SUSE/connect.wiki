@@ -144,7 +144,7 @@ Status: 200 OK
 
 ***
 
-##### <a>List of Systems known by organization</a>
+##### <a >List of Systems known by organization</a>
 By given credentials determine the organization of interest and output all systems for that organization. 
 
 ```
@@ -162,7 +162,6 @@ The response will contain array of systems.
 ```
 Status: 200 OK
 ```
-
 ```json
 [
   { 
@@ -175,7 +174,7 @@ Status: 200 OK
 
 ***
 
-##### <a>Show System of Organization</a>
+##### <a >Show System of Organization</a>
 By given credentials determine the organization of interest and output requested system by id. 
 
 ```
@@ -208,7 +207,7 @@ Status: 200 OK
 
 ***
 
-##### <a>Create System for Organization</a>
+##### <a >Create System for Organization</a>
 By given credentials determine the organization of interest and consume subscription and create system by given parameters. 
 
 ```
@@ -241,7 +240,7 @@ Status: 202 Accepted
 
 ***
 
-##### <a>Destroy System of Organization</a>
+##### <a >Destroy System of Organization</a>
 By given credentials determine the organization of interest and destroy requested system by id.
 
 ```
@@ -399,18 +398,14 @@ GET /connect/systems/products.json
 ###### Parameters (Payloads)
 
   - required:
-    - `product_ident` ( *String* ): Product name, e.g. `SLES11`.
-    - `product_version` ( *String* ): Product version e.g. `SP11`.
-    - `arch` ( *String* ): System architecture, e.g. `x86_64`.
-
-  - optional:
-    - `release_type` ( *String* ): flavor/registerrelease or OEM productline
+    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
+    - `product_id` ( *String* ): opaque string belonging to a subscription
 
 To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/systems/products.json?product_ident=SLES&product_version=SP1&arch=x86_64&release_type=FTS -u<username>:<password>
+curl https://scc.suse.com/connect/systems/products.json?product_ident=SLES -H 'Accept-Language: de' -u<username>:<password>
 ```
 
 ###### Response:
