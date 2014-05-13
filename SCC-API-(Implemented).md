@@ -458,7 +458,7 @@ Status: 200 OK
 ```json
 {
   "sources": {
-    "SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code": "http://10.122.166.25:3000/service?credentials=SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code_credentials"
+    "SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code": "http://10.122.166.25:3000/services/55?credentials=SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code_credentials"
   },
   "login": "<service login>",
   "password": "<service password>",
