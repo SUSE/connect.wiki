@@ -87,6 +87,8 @@ Status: 200 OK
         "product_class": null,
         "cpe": "cpe:/o:suse:sle-sdk:12.0",
         "free": true,
+        "description": null,
+        "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/"
         "extensions": [ ],
         "repositories": [
           {
