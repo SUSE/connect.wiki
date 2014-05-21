@@ -13,6 +13,12 @@ These several levels of authentication also act as scopes on the queried
 resources. Naturally, resource listings on one level will resemble subsets of
 the same listings on a higher level.
 
+## API version:
+By default, the latest available api version is used. Clients are recommended to 
+hardcode a fixed version in order not to break when the SCC api changes in an incompatible way. 
+This is done by setting the accept header in the request, for example: 
+```Accept: application/vnd.scc.suse.com.v1+json```
+
 ## ToC: 
 
   - [Organizations](#organizations)
