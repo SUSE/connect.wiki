@@ -9,10 +9,6 @@ separate sub-path like `/connect` or `/api`. However, due to the fact that we
 are not completely stateless in the web UI, we lean towards the approach with
 separate paths.
 
-## Versioning
-To be able to serve different versions of this API we will use the
-`content-type` attribute to determine the correct version.
-
 ## Levels of Authentication
 There are various resources which can be queried through the API. Most of them
 require identification through HTTP basic authentication (login / password) or
