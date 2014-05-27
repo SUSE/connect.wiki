@@ -43,6 +43,8 @@ To receive translated messages, set the HTTP Accept-Language header to the user'
     - [activate product](#activate-product)
     - [upgrade product](#upgrade-product)
     - [deregister system](#deregister-system)
+    - [services](#system-services)
+    - [subscriptions](#system-subscriptions)
   - [Public](#public)
 
 ***
@@ -406,6 +408,8 @@ information.
 - [activate product](#activate-product)
 - [upgrade product](#upgrade-product)
 - [deregister system](#deregister-system)
+- [services](#system-services)
+- [subscriptions](#system-subscriptions)
 
 ##### <a id="system_product">Product</a>
 Get the list of products that can extend the specified base product.
@@ -541,6 +545,127 @@ curl -u '<username>:<password>' -X 'DELETE' https://scc.suse.com/connect/systems
 ###### Response
 ```
 Status: 204 No Content
+```
+
+##### <a>System services</a>
+
+Listing all the services known by system.
+TODO: provide proper service definition
+
+```
+GET /connect/systems/services.json
+```
+###### Curl
+```
+curl -u '<username>:<password>' https://scc.suse.com/connect/systems/services.json
+```
+
+###### Response
+```
+Status: 200 OK
+```
+```json
+[
+  {
+    "id": 237,
+    "name": "Base_product_1_12_SP1_s390x",
+    "product": {
+      "id": 239,
+      "name": "Base product 1",
+      "zypper_name": "sles_base_1",
+      "zypper_version": "12 SP1",
+      "release_type": "GA",
+      "arch": "s390x",
+      "friendly_name": "Base product 1 12 SP1 s390x",
+      "product_class": "7260",
+      "cpe": "cpe:/o:product:4",
+      "free": false,
+      "description": "Quas atque ratione consequatur labore repellendus perspiciatis assumenda.",
+      "eula_url": "https://nu.novell.com/suse/qopjp.license/",
+      "enabled_repositories": [ ],
+      "extensions": [ ],
+      "repositories": [
+        {
+          "id": 908,
+          "name": "Base product 1 12 SP1-Base",
+          "distro_target": "i586",
+          "description": "Base product 1 12 SP1-Base for i586",
+          "url": "https://nu.novell.com/suse/qopjp",
+          "enabled": false,
+          "autorefresh": true
+        },
+        {
+          "id": 909,
+          "name": "Base product 1 12 SP1-Pool",
+          "distro_target": "i586",
+          "description": "Base product 1 12 SP1-Pool for i586",
+          "url": "https://nu.novell.com/suse/qopjp",
+          "enabled": false,
+          "autorefresh": true
+        },
+        {
+          "id": 911,
+          "name": "Base product 1 12 SP1-SDK",
+          "distro_target": "i586",
+          "description": "Base product 1 12 SP1-SDK for i586",
+          "url": "https://nu.novell.com/suse/qopjp",
+          "enabled": false,
+          "autorefresh": true
+        },
+        {
+          "id": 910,
+          "name": "Base product 1 12 SP1-Updates",
+          "distro_target": "i586",
+          "description": "Base product 1 12 SP1-Updates for i586",
+          "url": "https://nu.novell.com/suse/qopjp",
+          "enabled": false,
+          "autorefresh": true
+        }
+      ]
+    }
+  }
+]
+
+```
+
+##### <a>System subscriptions</a>
+
+Listing all the subscriptions known by system.
+
+
+```
+GET /connect/systems/subscriptions.json
+```
+
+###### Curl
+```
+curl -u '<username>:<password>' https://scc.suse.com/connect/systems/subscriptions.json
+```
+
+###### Response
+```
+Status: 200 OK
+```
+```json
+[
+  {
+    "id": 112,
+    "regcode": "35098ff7",
+    "name": "Subscription 2",
+    "type": null,
+    "status": "NOTACTIVATED",
+    "starts_at": "2014-05-14T09:13:26.589Z",
+    "expires_at": null,
+    "system_limit": 15,
+    "systems_count": 1,
+    "virtual_count": null,
+    "product_classes": ["7260"],
+    "systems": [{ "id": 117, "login": "login2", "password": "password2" }],
+    "product_ids": [239, 238, 240]
+  }
+]
+
+
 ```
 
 ***
