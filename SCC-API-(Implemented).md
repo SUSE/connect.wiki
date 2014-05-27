@@ -13,12 +13,18 @@ These several levels of authentication also act as scopes on the queried
 resources. Naturally, resource listings on one level will resemble subsets of
 the same listings on a higher level.
 
-## API version:
+## API versioning:
 By default, the latest available api version is used. Clients are recommended to 
 hardcode a fixed version in order not to break when the SCC api changes in an incompatible way. 
 This is done by setting the accept header in the request, for example: 
 
 ```Accept: application/vnd.scc.suse.com.v1+json```
+
+## Localized response:
+
+To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
+
+```Accept-Language: DE```
 
 ## ToC: 
 
@@ -322,7 +328,7 @@ Authorization: Token token="00ff00111abc"
 All calls will return the list of resources as they are available through the
 scope of the specified subscription.
 
-  - [announce system](#sub_sys_create)
+- [announce system](#announce-system)
 
 [^^](#home)
 ***
@@ -342,8 +348,6 @@ contact of any system with SCC, which triggers a couple of processes:
 POST /connect/subscriptions/systems.json
 ```
 ###### Parameters
-  - required:
-    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
   - optional:
     - `hostname` ( *String* ): The system's `hostname` can be arbitrary and does
      not have to be unique. It will show up in SCC and serves as a human
@@ -373,7 +377,7 @@ curl http://10.122.166.25:3000/connect/subscriptions/systems.json -H 'Authorizat
 
 ###### Response
 The response will contain the system credentials (login/password) that will get
-stored on the system in `/etc/zypp/credentials.d/NCCcredentials` to authenticate
+stored on the system in `/etc/zypp/credentials.d/SCCcredentials` to authenticate
 any subsequent calls to SCC from this system.
 ```
 Status: 200 OK
@@ -398,7 +402,10 @@ The typical use cases to access the API on this level
 are checking available resources for the system or updating hardware
 information.
 
-  - [product](#system_products)
+- [product](#product)
+- [activate product](#activate-product)
+- [upgrade product](#upgrade-product)
+- [deregister system](#deregister-system)
 
 ##### <a id="system_product">Product</a>
 Get the list of products that can extend the specified base product.
@@ -410,25 +417,20 @@ GET /connect/systems/products.json
 ###### Parameters (Payloads)
 
   - required:
-    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
     - `product_id` ( *String* ): opaque string belonging to a subscription
-
-To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/systems/products.json?product_ident=SLES -H 'Accept-Language: de' -u<username>:<password>
+curl https://scc.suse.com/connect/systems/products.json?product_id=SLES -u<username>:<password>
 ```
 
 ###### Response:
 The response is the same as the call [/connect/organizations/products.json](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
 
-
 ##### Errors:
 422: "No product specified"
 [](empty array): No base product active for system
 
-  - [activate product](#sys_prod_create)
 
 ##### <a id="sys_prod_create">Activate product</a>
 Activate a product and receive the services list, consuming a regcode.
@@ -451,13 +453,9 @@ POST /connect/systems/products.json
     the given token.). Otherwise the user will receive an email that explains
     how to proceed.
 
-To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
-
 ###### Curl
 ```
 curl http://10.122.166.25:3000/connect/systems/products.json -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
-
-curl http://10.122.166.25:3000/connect/systems/products.json -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
 ```
 
 ###### Response
@@ -517,7 +515,7 @@ PUT /connect/systems/products
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/systems/products.json -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }'
+curl http://10.122.166.25:3000/connect/systems/products.json -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }'
 ```
 
 ###### Response
