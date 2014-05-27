@@ -35,7 +35,7 @@ This is done by setting the accept header in the request, for example:
   - [Systems](#systems)
     - [product](#product)
     - [activate product](#activate-product)
-    - [update product](#update-product)
+    - [upgrade product](#upgrade-product)
     - [deregister system](#deregister-system)
   - [Public](#public)
 
@@ -432,7 +432,7 @@ The response is the same as the call [/connect/organizations/products.json](http
 
 ##### <a id="sys_prod_create">Activate product</a>
 Activate a product and receive the services list, consuming a regcode.
-  - Find and return the correct service and the service credentials, and the subscription status (conformant with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
+  - Find and return the correct service and the service credentials, and the subscription status (conforming with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
 
 ```
 POST /connect/systems/products.json
@@ -440,10 +440,9 @@ POST /connect/systems/products.json
 ###### Parameters (Payloads)
 
   - required:
-    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
     - `token (regcode)` ( *String* ): opaque string belonging to a subscription
-    - `product_ident` ( *String* ): Product name, e.g. `SLES11`.
-    - `product_version` ( *String* ): Product version e.g. `SP11`.
+    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
+    - `product_version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
   - optional:
@@ -505,78 +504,31 @@ Status: 200 OK
 
 
 ##### <a id="sys_prod_update">Update product</a>
-Activate a product and receive the services list, consuming a regcode.
-  - Find and return the correct service and the service credentials, and the subscription status (conformant with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
-
+Upgrade a system, for example from SLES11 to SLES12, receiving the service for the new product.
 ```
-POST /connect/systems/products.json
+PUT /connect/systems/products
 ```
 ###### Parameters (Payloads)
 
   - required:
-    - Currently requires the HTTP 'Accept' header to be set to 'application/json' for request validation.  This will be removed when the SUSEConnect gem is integrated into YaST.
-    - `token (regcode)` ( *String* ): opaque string belonging to a subscription
-    - `product_ident` ( *String* ): Product name, e.g. `SLES11`.
-    - `product_version` ( *String* ): Product version e.g. `SP11`.
+    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
+    - `product_version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
-
-  - optional:
-    - 'email' ( *String* ): The user of this email will be added to the
-    organization if it is known in SCC. (The organization will be evaluated by
-    the given token.). Otherwise the user will receive an email that explains
-    how to proceed.
-
-To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/systems/products.json -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
-
-curl http://10.122.166.25:3000/connect/systems/products.json -H 'Accept-Language: de'  -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
+curl http://10.122.166.25:3000/connect/systems/products.json -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }'
 ```
 
 ###### Response
-```
-Status: 200 OK
-```
-```json
-{
-  "sources": {
-    "SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code": "http://10.122.166.25:3000/services/55?credentials=SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code_credentials"
-  },
-  "login": "<service login>",
-  "password": "<service password>",
-  "norefresh": [
-    "SLES11-SP2-Extension-Store", "SLES10-SP2-Pool"
-  ],
-  "enabled": [
-    "SLE11-SP2-Debuginfo-Core",
-    "SLES10-SP4-Online",
-    "SLE11-WebYaST-SP1-Updates",
-    "SLE10-SP3-Debuginfo-Updates",
-    "SLE10-SP4-Debuginfo-Updates",
-    "SLE11-Debuginfo-Pool",
-    "SLES11-Updates",
-    "SLES11-SP1-Updates",
-    "SLE10-SP3-Debuginfo-Pool",
-    "SLE10-SP4-Debuginfo-Pool",
-    "SLES11-SP2-Core",
-    "SLE11-WebYaST-SP1-Pool",
-    "SLES10-SP2-Updates",
-    "SLE11-SP3-Debuginfo-Updates",
-    "SLES11-SP2-Core"
-  ],
-  "subscription": { "status": "NOTACTIVATED", "type:" "FULL", "expires_at":null}
-}
-```
+
+See response of 'activate' call. 
 
 ##### Errors:
 
 422: "No product specified"
-422: "No token specified"
-422: "No valid subscription found"
 422: "No repositories found for product"
-
+422: "No installed product with requested update product found"
 
 ##### <a id="deregister-system">Deregister system</a>
 By given credentials determine the system and destroy it.
