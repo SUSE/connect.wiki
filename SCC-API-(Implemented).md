@@ -501,7 +501,7 @@ Status: 200 OK
 422: "No repositories found for product"
 
 
-##### <a id="sys_prod_update">Update product</a>
+##### <a id="sys_prod_update">Upgrade product</a>
 Upgrade a system, for example from SLES11 to SLES12, receiving the service for the new product.
 ```
 PUT /connect/systems/products
