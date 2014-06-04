@@ -20,6 +20,9 @@ This is done by setting the accept header in the request, for example:
 
 ```Accept: application/vnd.scc.suse.com.v1+json```
 
+The current API version is 2. Documentation of older api versions: 
+* [Version 1](SCC-API-V1)
+
 ## Localized response:
 
 To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
