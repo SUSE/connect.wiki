@@ -470,34 +470,7 @@ curl http://10.122.166.25:3000/connect/systems/products -u<username>:<password> 
 Status: 200 OK
 ```
 ```json
-{
-  "sources": {
-    "SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code": "http://10.122.166.25:3000/services/55?credentials=SUSE_Linux_Enterprise_Server_for_x86_AMD64_Intel64_Activation_Code_credentials"
-  },
-  "login": "<service login>",
-  "password": "<service password>",
-  "norefresh": [
-    "SLES11-SP2-Extension-Store", "SLES10-SP2-Pool"
-  ],
-  "enabled": [
-    "SLE11-SP2-Debuginfo-Core",
-    "SLES10-SP4-Online",
-    "SLE11-WebYaST-SP1-Updates",
-    "SLE10-SP3-Debuginfo-Updates",
-    "SLE10-SP4-Debuginfo-Updates",
-    "SLE11-Debuginfo-Pool",
-    "SLES11-Updates",
-    "SLES11-SP1-Updates",
-    "SLE10-SP3-Debuginfo-Pool",
-    "SLE10-SP4-Debuginfo-Pool",
-    "SLES11-SP2-Core",
-    "SLE11-WebYaST-SP1-Pool",
-    "SLES10-SP2-Updates",
-    "SLE11-SP3-Debuginfo-Updates",
-    "SLES11-SP2-Core"
-  ],
-  "subscription": { "status": "NOTACTIVATED", "type:" "FULL", "expires_at":null}
-}
+{"sources":{"SUSE_Linux_Enterprise_Server_12_x86_64":"https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64"},"login":"SCC_26f0d629ab2d485cb8dbb84d1113d13d","password":"b40ae2fe2cb64e17","norefresh":["SLES12-Pool"],"enabled":["SLES12-Updates","SLES12-Pool"],"subscription":{"status":"ACTIVE","type":"FULL","expires_at":"2100-01-01T00:00:00.000Z"}}
 ```
 
 ##### Errors:
