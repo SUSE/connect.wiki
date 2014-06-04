@@ -377,7 +377,7 @@ POST /connect/subscriptions/systems
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2"}'
+curl https://scc.suse.com/connect/subscriptions/systems -H 'Content-Type:application/json' -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2"}'
 ```
 
 ###### Response
@@ -462,7 +462,7 @@ POST /connect/systems/products
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
+curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }' -H 'Content-Type:application/json'
 ```
 
 ###### Response
@@ -508,7 +508,7 @@ PUT /connect/systems/products
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }'
+curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
 ```
 
 ###### Response
