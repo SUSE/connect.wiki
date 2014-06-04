@@ -71,7 +71,7 @@ scope of the specified organization.
 List all available products. This includes a list of all repositories
 for each product.
 ```
-GET /connect/organizations/products.json
+GET /connect/organizations/products
 ```
 
 ###### Response
@@ -138,12 +138,12 @@ Status: 200 OK
 By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
 
 ```
-GET /connect/organizations/repositories.json
+GET /connect/organizations/repositories
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/repositories.json
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/repositories
 ```
 
 ###### Response
@@ -171,12 +171,12 @@ Status: 200 OK
 By given credentials determine the organization of interest and output all systems for that organization. 
 
 ```
-GET /connect/organizations/systems.json
+GET /connect/organizations/systems
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems.json
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems
 ```
 
 ###### Response
@@ -201,12 +201,12 @@ Status: 200 OK
 By given credentials determine the organization of interest and output requested system by id. 
 
 ```
-GET /connect/organizations/systems/<id>.json
+GET /connect/organizations/systems/<id>
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems/<id>.json
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/systems/<id>
 ```
 
 ###### Parameters
@@ -234,12 +234,12 @@ Status: 200 OK
 By given credentials determine the organization of interest and consume subscription and create system by given parameters. 
 
 ```
-POST /connect/organizations/systems.json
+POST /connect/organizations/systems
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/organizations/systems.json
+curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/organizations/systems
 ```
 
 ###### Parameters
@@ -267,12 +267,12 @@ Status: 202 Accepted
 By given credentials determine the organization of interest and destroy requested system by id.
 
 ```
-DELETE /connect/organizations/systems/<id>.json
+DELETE /connect/organizations/systems/<id>
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' -X 'DELETE' https://scc.suse.com/connect/organizations/systems/<id>.json
+curl -u '<webcompanyid>:<credentials>' -X 'DELETE' https://scc.suse.com/connect/organizations/systems/<id>
 ```
 
 ###### Parameters
@@ -290,12 +290,12 @@ Status: 204 No Content
 By given credentials determine the organization of interest and output all subscriptions available for that organization.
 
 ```
-GET /connect/organizations/subscriptions.json
+GET /connect/organizations/subscriptions
 ```
 
 ###### Curl
 ```
-curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/subscriptions.json
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/subscriptions
 ```
 
 ###### Response
@@ -350,7 +350,7 @@ contact of any system with SCC, which triggers a couple of processes:
   - Associate the system inside SCC with the subscription.
 
 ```
-POST /connect/subscriptions/systems.json
+POST /connect/subscriptions/systems
 ```
 ###### Parameters
   - optional:
@@ -377,7 +377,7 @@ POST /connect/subscriptions/systems.json
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/subscriptions/systems.json -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2"}'
+curl http://10.122.166.25:3000/connect/subscriptions/systems -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2"}'
 ```
 
 ###### Response
@@ -418,7 +418,7 @@ information.
 Get the list of products that can extend the specified base product.
 
 ```
-GET /connect/systems/products.json
+GET /connect/systems/products
 ```
 
 ###### Parameters (Payloads)
@@ -428,11 +428,11 @@ GET /connect/systems/products.json
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/systems/products.json?product_id=SLES -u<username>:<password>
+curl https://scc.suse.com/connect/systems/products?product_id=SLES -u<username>:<password>
 ```
 
 ###### Response:
-The response is the same as the call [/connect/organizations/products.json](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
+The response is the same as the call [/connect/organizations/products](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
 
 ##### Errors:
 422: "No product specified"
@@ -444,7 +444,7 @@ Activate a product and receive the services list, consuming a regcode.
   - Find and return the correct service and the service credentials, and the subscription status (conforming with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
 
 ```
-POST /connect/systems/products.json
+POST /connect/systems/products
 ```
 ###### Parameters (Payloads)
 
@@ -462,7 +462,7 @@ POST /connect/systems/products.json
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/systems/products.json -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
+curl http://10.122.166.25:3000/connect/systems/products -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }'
 ```
 
 ###### Response
@@ -522,7 +522,7 @@ PUT /connect/systems/products
 
 ###### Curl
 ```
-curl http://10.122.166.25:3000/connect/systems/products.json -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }'
+curl http://10.122.166.25:3000/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }'
 ```
 
 ###### Response
@@ -538,11 +538,11 @@ See response of 'activate' call.
 ##### <a id="deregister-system">Deregister system</a>
 By given credentials determine the system and destroy it.
 ```
-DELETE /connect/systems.json
+DELETE /connect/systems
 ```
 ###### Curl
 ```
-curl -u '<username>:<password>' -X 'DELETE' https://scc.suse.com/connect/systems.json
+curl -u '<username>:<password>' -X 'DELETE' https://scc.suse.com/connect/systems
 ```
 
 ###### Response
@@ -556,11 +556,11 @@ Listing all the services known by system.
 TODO: provide proper service definition
 
 ```
-GET /connect/systems/services.json
+GET /connect/systems/services
 ```
 ###### Curl
 ```
-curl -u '<username>:<password>' https://scc.suse.com/connect/systems/services.json
+curl -u '<username>:<password>' https://scc.suse.com/connect/systems/services
 ```
 
 ###### Response
@@ -637,12 +637,12 @@ Listing all the subscriptions known by system.
 
 
 ```
-GET /connect/systems/subscriptions.json
+GET /connect/systems/subscriptions
 ```
 
 ###### Curl
 ```
-curl -u '<username>:<password>' https://scc.suse.com/connect/systems/subscriptions.json
+curl -u '<username>:<password>' https://scc.suse.com/connect/systems/subscriptions
 ```
 
 ###### Response
