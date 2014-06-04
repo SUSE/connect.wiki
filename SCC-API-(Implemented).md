@@ -470,7 +470,20 @@ curl http://10.122.166.25:3000/connect/systems/products -u<username>:<password> 
 Status: 200 OK
 ```
 ```json
-{"sources":{"SUSE_Linux_Enterprise_Server_12_x86_64":"https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64"},"login":"SCC_26f0d629ab2d485cb8dbb84d1113d13d","password":"b40ae2fe2cb64e17","norefresh":["SLES12-Pool"],"enabled":["SLES12-Updates","SLES12-Pool"],"subscription":{"status":"ACTIVE","type":"FULL","expires_at":"2100-01-01T00:00:00.000Z"}}
+{
+  "sources":
+    {
+      "SUSE_Linux_Enterprise_Server_12_x86_64":"https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64"
+    },
+    "login":"SCC_26f0d629ab2d485cb8dbb84d1113d13d",
+    "password":"b40ae2fe2cb64e17",
+    "norefresh":["SLES12-Pool"],
+    "enabled":["SLES12-Updates","SLES12-Pool"],
+    "subscription":
+      {
+        "status":"ACTIVE","type":"FULL","expires_at":"2100-01-01T00:00:00.000Z"
+      }
+}
 ```
 
 ##### Errors:
