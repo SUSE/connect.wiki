@@ -3,7 +3,7 @@ send an HTTP request (`GET`, `PUT/PATCH`, `POST`, or `DELETE`) to an endpoint,
 and you'll get back a JSON representation of the resource(s) (including
 children) in return.
 
-**This is the documentation for version 1 of the API. Please check the docs of the [[latest version](SCC-API-(Implemented))]!**
+**This is the documentation for version 1 of the API. Please check the docs of the [latest version](SCC-API-(Implemented))!**
 
 ## Levels of Authentication
 There are various resources which can be queried through the API. Most of them
