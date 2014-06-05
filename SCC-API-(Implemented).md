@@ -415,7 +415,8 @@ information.
 - [subscriptions](#system-subscriptions)
 
 ##### <a id="system_product">Product</a>
-Get the list of products that can extend the specified base product.
+Get the details of a product, including repositories, extensions, eula etc. 
+The product must be activated on the system. 
 
 ```
 GET /connect/systems/products
