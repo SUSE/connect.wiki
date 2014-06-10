@@ -425,13 +425,13 @@ GET /connect/systems/products
 ###### Parameters (Payloads)
 
   - required:
-    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
-    - `product_version` ( *String* ): Product version e.g. `12`.
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d product_ident=SLES -d product_version=11-SP2 -d arch=x86_64
+curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d identifier=SLES -d version=11-SP2 -d arch=x86_64
 ```
 
 ###### Response:
@@ -505,8 +505,8 @@ POST /connect/systems/products
 
   - required:
     - `token (regcode)` ( *String* ): opaque string belonging to a subscription
-    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
-    - `product_version` ( *String* ): Product version e.g. `12`.
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
   - optional:
@@ -517,7 +517,7 @@ POST /connect/systems/products
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }' -H 'Content-Type:application/json'
+curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{"identifier": "SLES", "version": "11-SP2", "arch": "x86_64", "token": "<token>" }' -H 'Content-Type:application/json'
 ```
 
 ###### Response
@@ -557,13 +557,13 @@ PUT /connect/systems/products
 ###### Parameters (Payloads)
 
   - required:
-    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
-    - `product_version` ( *String* ): Product version e.g. `12`.
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
+curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"identifier": "SLES", "version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
 ```
 
 ###### Response
