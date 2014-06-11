@@ -423,7 +423,8 @@ information.
 - [subscriptions](#system-subscriptions)
 
 ##### <a id="system_product">Product</a>
-Get the list of products that can extend the specified base product.
+Get the details of a product, including repositories, extensions, eula etc. 
+The product must be activated on the system. 
 
 ```
 GET /connect/systems/products
@@ -432,19 +433,73 @@ GET /connect/systems/products
 ###### Parameters (Payloads)
 
   - required:
-    - `product_id` ( *String* ): opaque string belonging to a subscription
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`.
+    - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/systems/products?product_id=SLES -u<username>:<password>
+curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d identifier=SLES -d version=11-SP2 -d arch=x86_64
 ```
 
 ###### Response:
-The response is the same as the call [/connect/organizations/products](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#list-of-products-available-for-organization)
+```
+{
+  "id": 42,
+  "zypper_name": "SUSE_SLES",
+  "zypper_version": "11",
+  "release_type": "GA",
+  "arch": "x86_64",
+  "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
+  "enabled_repositories": [1150],
+  "product_class": "7261",
+  "cpe": "cpe:/o:suse:sled-addon:12.0",
+  "free": false,
+  "description": null,
+  "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/"
+  "extensions": [
+    {
+      "id": 1145,
+      "zypper_name": "sle-sdk",
+      "zypper_version": "12",
+      "release_type": null,
+      "arch": "ppc64le",
+      "friendly_name": "SUSE Linux Enterprise Software Development Kit 12 ppc64le",
+      "enabled_repositories": [1364, 1229],
+      "product_class": null,
+      "cpe": "cpe:/o:suse:sle-sdk:12.0",
+      "free": true,
+      "description": null,
+      "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/"
+      "extensions": [ ],
+      "repositories": [
+         {
+          "id": 1357,
+          "name": "SLE10-SDK-SP4-Online",
+          "distro_target": "sles-10-x86_64",
+          "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
+          "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
+          "autorefresh": true
+        } 
+      ]
+    }
+  ],
+  "repositories": [     
+    {
+      "id": 1357,
+      "name": "SLE10-SDK-SP4-Online",
+      "distro_target": "sles-10-x86_64",
+      "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
+      "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
+      "autorefresh": true
+    }
+  ]
+}
+```
 
 ##### Errors:
 422: "No product specified"
-[](empty array): No base product active for system
+422: 'The requested product is not activated on this system.'
 
 
 ##### <a id="sys_prod_create">Activate product</a>
