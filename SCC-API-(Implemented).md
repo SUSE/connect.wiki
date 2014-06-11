@@ -91,8 +91,8 @@ Status: 200 OK
 [
   {
     "id": 42,
-    "zypper_name": "SUSE_SLES",
-    "zypper_version": "11",
+    "identifier": "SUSE_SLES",
+    "version": "11",
     "release_type": "GA",
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
@@ -105,8 +105,8 @@ Status: 200 OK
     "extensions": [
       {
         "id": 1145,
-        "zypper_name": "sle-sdk",
-        "zypper_version": "12",
+        "identifier": "sle-sdk",
+        "version": "12",
         "release_type": null,
         "arch": "ppc64le",
         "friendly_name": "SUSE Linux Enterprise Software Development Kit 12 ppc64le",
@@ -257,8 +257,8 @@ curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/or
       - password `password which should be assigned to the system`
       - registration_proxy_uuid `uuid of the system forwarded registration`
     - product
-     - zypper_name `zypper name of product`
-     - zypper_version `zypper version of product`
+     - identifier `zypper name (Internal Name) of product`
+     - version `zypper version of product`
      - release_type `release type e.g. GA`
      - arch `arch of the product required`
 
@@ -458,8 +458,8 @@ POST /connect/systems/products
 
   - required:
     - `token (regcode)` ( *String* ): opaque string belonging to a subscription
-    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
-    - `product_version` ( *String* ): Product version e.g. `12`.
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
   - optional:
@@ -470,7 +470,7 @@ POST /connect/systems/products
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "11-SP2", "arch": "x86_64", "token": "<token>" }' -H 'Content-Type:application/json'
+curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{"identifier": "SLES", "version": "11-SP2", "arch": "x86_64", "token": "<token>" }' -H 'Content-Type:application/json'
 ```
 
 ###### Response
@@ -510,13 +510,13 @@ PUT /connect/systems/products
 ###### Parameters (Payloads)
 
   - required:
-    - `product_ident` ( *String* ): Product name, e.g. `SLES`.
-    - `product_version` ( *String* ): Product version e.g. `12`.
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"product_ident": "SLES", "product_version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
+curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"identifier": "SLES", "version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
 ```
 
 ###### Response
@@ -569,8 +569,8 @@ Status: 200 OK
     "product": {
       "id": 239,
       "name": "Base product 1",
-      "zypper_name": "sles_base_1",
-      "zypper_version": "12 SP1",
+      "identifier": "sles_base_1",
+      "version": "12 SP1",
       "release_type": "GA",
       "arch": "s390x",
       "friendly_name": "Base product 1 12 SP1 s390x",
