@@ -503,8 +503,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
 
 
 ##### <a id="sys_prod_create">Activate product</a>
-Activate a product and receive the services list, consuming a regcode.
-  - Find and return the correct service.
+Activate a product and receive the service, consuming a regcode.
 
 ```
 POST /connect/systems/products
