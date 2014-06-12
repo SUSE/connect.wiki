@@ -504,7 +504,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
 
 ##### <a id="sys_prod_create">Activate product</a>
 Activate a product and receive the services list, consuming a regcode.
-  - Find and return the correct service and the service credentials, and the subscription status (conforming with https://wiki.innerweb.novell.com/index.php/Registration, with the addition of the NOTACTIVATED subscription status for the development phase) for this system's combination of subscription, installed product, and architecture.
+  - Find and return the correct service.
 
 ```
 POST /connect/systems/products
