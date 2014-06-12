@@ -443,7 +443,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
 ```
 
 ###### Response:
-```
+```json
 {
   "id": 42,
   "zypper_name": "SUSE_SLES",
@@ -532,20 +532,29 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d '{
 ```
 Status: 200 OK
 ```
+
 ```json
-{
-  "sources": {
-    "SUSE_Linux_Enterprise_Server_12_x86_64": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64"
-  },
-  "login": "SCC_26f0d62",
-  "password": "xxx",
-  "norefresh": ["SLES12-Pool"],
-  "enabled": ["SLES12-Updates", "SLES12-Pool"],
-  "subscription": {
-    "status": "ACTIVE",
-    "type": "FULL",
-    "expires_at": "2100-01-01T00:00:00.000Z"
-  }
+{  
+  "id": 42, 
+  "name": "SUSE_Linux_Enterprise_Server_12_x86_64",
+  "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
+  "product": {
+    "id": 42,
+    "zypper_name": "SUSE_SLES",
+    "zypper_version": "11",
+    "release_type": "GA",
+    "arch": "x86_64",
+    "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
+    "enabled_repositories": [
+      1150
+    ],
+    "product_class": "7261",
+    "cpe": "cpe:/o:suse:sled-addon:12.0",
+    "free": false,
+    "description": null,
+    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
+    "extensions": [ ]
+  }  
 }
 ```
 
