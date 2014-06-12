@@ -629,6 +629,7 @@ Status: 200 OK
   {
     "id": 237,
     "name": "Base_product_1_12_SP1_s390x",
+    "url": "http://Someurl",
     "product": {
       "id": 239,
       "name": "Base product 1",
