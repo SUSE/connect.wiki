@@ -33,7 +33,8 @@ scc-api-version: v2
 
 ## Localized response:
 
-To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s), comma-separated list if multiple.
+To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s),
+comma-separated list if multiple.
 
 ```Accept-Language: DE```
 
@@ -101,7 +102,7 @@ Status: 200 OK
     "cpe": "cpe:/o:suse:sled-addon:12.0",
     "free": false,
     "description": null,
-    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/"
+    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
     "extensions": [
       {
         "id": 1145,
@@ -115,7 +116,7 @@ Status: 200 OK
         "cpe": "cpe:/o:suse:sle-sdk:12.0",
         "free": true,
         "description": null,
-        "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/"
+        "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/",
         "extensions": [ ],
         "repositories": [
           {
@@ -143,7 +144,8 @@ Status: 200 OK
 ```
 
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
-By given credentials determine the organization of interest and output all repositories available for that organization. Available repositories means - all the repositories you have access on a ground of bought subscription.
+By given credentials determine the organization of interest and output all repositories available for that organization.
+Available repositories means - all the repositories you have access on a ground of bought subscription.
 
 ```
 GET /connect/organizations/repositories
@@ -456,7 +458,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "cpe": "cpe:/o:suse:sled-addon:12.0",
   "free": false,
   "description": null,
-  "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/"
+  "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
   "extensions": [
     {
       "id": 1145,
@@ -470,7 +472,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
       "cpe": "cpe:/o:suse:sle-sdk:12.0",
       "free": true,
       "description": null,
-      "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/"
+      "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/",
       "extensions": [ ],
       "repositories": [
          {
