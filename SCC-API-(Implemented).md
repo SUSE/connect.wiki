@@ -446,8 +446,8 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
 ```json
 {
   "id": 42,
-  "zypper_name": "SUSE_SLES",
-  "zypper_version": "11",
+  "identifier": "SUSE_SLES",
+  "version": "11",
   "release_type": "GA",
   "arch": "x86_64",
   "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
@@ -460,8 +460,8 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "extensions": [
     {
       "id": 1145,
-      "zypper_name": "sle-sdk",
-      "zypper_version": "12",
+      "identifier": "sle-sdk",
+      "version": "12",
       "release_type": null,
       "arch": "ppc64le",
       "friendly_name": "SUSE Linux Enterprise Software Development Kit 12 ppc64le",
@@ -539,8 +539,8 @@ Status: 200 OK
   "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
   "product": {
     "id": 42,
-    "zypper_name": "SUSE_SLES",
-    "zypper_version": "11",
+    "identifier": "SUSE_SLES",
+    "version": "11",
     "release_type": "GA",
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
