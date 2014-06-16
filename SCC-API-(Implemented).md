@@ -92,6 +92,7 @@ Status: 200 OK
 [
   {
     "id": 42,
+    "name": "SUSE Linux Enterprise Server","name": "SUSE Linux Enterprise Server",
     "identifier": "SUSE_SLES",
     "version": "11",
     "release_type": "GA",
@@ -106,6 +107,7 @@ Status: 200 OK
     "extensions": [
       {
         "id": 1145,
+        "name": "SUSE Linux Enterprise Server",
         "identifier": "sle-sdk",
         "version": "12",
         "release_type": null,
@@ -448,6 +450,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
 ```json
 {
   "id": 42,
+  "name": "SUSE Linux Enterprise Server",
   "identifier": "SUSE_SLES",
   "version": "11",
   "release_type": "GA",
@@ -462,6 +465,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "extensions": [
     {
       "id": 1145,
+      "name": "SUSE Linux Enterprise Server",
       "identifier": "sle-sdk",
       "version": "12",
       "release_type": null,
@@ -541,6 +545,7 @@ Status: 200 OK
   "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
   "product": {
     "id": 42,
+    "name": "SUSE Linux Enterprise Server",
     "identifier": "SUSE_SLES",
     "version": "11",
     "release_type": "GA",
