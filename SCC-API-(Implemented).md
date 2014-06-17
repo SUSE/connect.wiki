@@ -573,7 +573,7 @@ Status: 200 OK
 
 
 ##### <a id="sys_prod_update">Upgrade product</a>
-Upgrade a system, for example from SLES11 to SLES12, receiving the service for the new product.
+Upgrade a system, for example from SLES11 to SLES12, receiving the service for the new product.  In an upgrade, the existing subscription should entitle the system to use either version of the product, so no registration code is necessary and the server checks that the system is already associated to a subscription covering the requested upgrade, or that the upgrade is to a free product.
 ```
 PUT /connect/systems/products
 ```
