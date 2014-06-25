@@ -38,6 +38,21 @@ comma-separated list if multiple.
 
 ```Accept-Language: DE```
 
+## Request compressed data:
+
+If you want to minimize bandwith usage - it is possible to request compressed representation of data.
+E.g. for `https://scc.suse.com/connect/organizations/products` endpoint you can get only 5% of data
+5 769 626 bytes uncomressed and 269 268 compressed.
+For using that technic - just add `-H "Accept-Encoding: gzip, deflate"` to you request headers, so the
+Curl example would be:
+
+```
+curl -H "Accept-Encoding: gzip, deflate" -u"<login>:<password>" https://scc.suse.com/connect/organizations/products | zcat
+```
+    
+
+```Accept-Language: DE```
+
 ## ToC: 
 
   - [Organizations](#organizations)
