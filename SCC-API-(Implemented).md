@@ -109,7 +109,8 @@ Status: 200 OK
   {
     "id": 42,
     "name": "SUSE Linux Enterprise Server","name": "SUSE Linux Enterprise Server",
-    "identifier": "SUSE_SLES",
+    "identifier": "SLES",
+    "former_identifier": "SUSE_SLES",
     "version": "11",
     "release_type": "GA",
     "arch": "x86_64",
@@ -125,6 +126,7 @@ Status: 200 OK
         "id": 1145,
         "name": "SUSE Linux Enterprise Server",
         "identifier": "sle-sdk",
+        "former_identifier": "sle-sdk",
         "version": "12",
         "release_type": null,
         "arch": "ppc64le",
@@ -789,6 +791,7 @@ Status: 200 OK
         "id": 1153,
         "name": "Web and Scripting Module",
         "identifier": "sle-module-web-scripting",
+        "former_identifier": "sle-module-web-scripting",
         "version": "12",
         "release_type": null,
         "arch": "x86_64",
@@ -828,6 +831,7 @@ Status: 200 OK
       "product": {
         "id": 42,
         "identifier": "SLES",
+        "former_identifier": "SLES",
         "version": "11",
         "release_type": "GA",
         "arch": "x86_64",
