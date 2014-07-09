@@ -400,7 +400,8 @@ POST /connect/subscriptions/systems
   "hostname": "virtual-system.domain.net",
   "hwinfo": {
     "sockets": 2,
-    "graphics": "nvidia"
+    "graphics": "nvidia",
+    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D" 
   }
 }
 ```
