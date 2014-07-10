@@ -69,6 +69,7 @@ curl -H "Accept-Encoding: gzip, deflate" -u"<login>:<password>" https://scc.suse
     - [product](#product)
     - [activate product](#activate-product)
     - [upgrade product](#upgrade-product)
+    - [update system](#update-system)
     - [deregister system](#deregister-system)
     - [services](#system-services)
     - [subscriptions](#system-subscriptions)
@@ -408,7 +409,7 @@ POST /connect/subscriptions/systems
 
 ###### Curl
 ```
-curl https://scc.suse.com/connect/subscriptions/systems -H 'Content-Type:application/json' -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2"}'
+curl https://scc.suse.com/connect/subscriptions/systems -H 'Content-Type:application/json' -H 'Authorization: Token token="04de2262"' -d '{"hostname": "testsled2", "hwinfo": {"arch": "x86_64"}}'
 ```
 
 ###### Response
@@ -441,6 +442,7 @@ information.
 - [product](#product)
 - [activate product](#activate-product)
 - [upgrade product](#upgrade-product)
+- [update system](#update-system)
 - [deregister system](#deregister-system)
 - [services](#system-services)
 - [subscriptions](#system-subscriptions)
@@ -618,6 +620,44 @@ See response of 'activate' call.
 422: "No product specified"
 422: "No repositories found for product"
 422: "No installed product with requested update product found"
+
+##### <a id="update-system">Update system</a>
+By given credentials determine the system and update its hardware info and hostname.
+```
+PUT /connect/systems
+```
+###### Parameters (Payloads)
+
+  - required:
+    - `hostname` ( *String* ): The system's `hostname` can be arbitrary and does
+     not have to be unique. It will show up in SCC and serves as a human
+     readable identifier to the user.
+    - `hwinfo` ( *String* ): Hardware information used to evaluate a
+    subscription's potential business requirements (e.g. counting `sockets`) and
+    to provide additional help (e.g. vendor specific repositories).
+
+###### Payload
+```json
+{
+  "hostname": "virtual-system.domain.net",
+  "hwinfo": {
+    "sockets": 2,
+    "graphics": "nvidia",
+    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D" 
+  }
+}
+```
+
+###### Curl
+```
+curl https://scc.suse.com/connect/systems -u '<username>:<password>' -X 'DELETE' -H 'Content-Type:application/json' -d '{"hostname": "testsled2", "hwinfo": {"arch": "x86_64"}}'
+```
+
+
+###### Response
+```
+Status: 204 No Content
+```
 
 ##### <a id="deregister-system">Deregister system</a>
 By given credentials determine the system and destroy it.
