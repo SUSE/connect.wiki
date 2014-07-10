@@ -348,9 +348,9 @@ Status: 200 OK
 
 ##### <a id="sys_update">Update System</a>
 Update the system's attributes.
-```
-PATCH/PUT /connect/systems
-```
+
+Implemented and [moved](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#update-system)
+
 [^](#systems)
 ***
 
