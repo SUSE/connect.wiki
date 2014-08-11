@@ -20,14 +20,15 @@ This is done by setting the accept header in the request, for example:
 
 ```Accept: application/vnd.scc.suse.com.v1+json```
 
-The current API version is 2. Documentation of older api versions: 
+The current API version is 3. Documentation of older api versions: 
 * [Version 1](SCC-API-V1)
+* [Version 2](SCC-API-V2)
 
 Hint: to get knowledge, with what version SCC just respond - take a look at respond header `scc-api-version`
-e.g. following clearly indicates that SCC responded with version 2 of API
+e.g. following clearly indicates that SCC responded with version 3 of API
 
 ```
-scc-api-version: v2
+scc-api-version: v3
 ```
 
 
