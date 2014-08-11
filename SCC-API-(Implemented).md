@@ -119,6 +119,7 @@ Status: 200 OK
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
     "enabled_repositories": [1150],
     "product_class": "7261",
+    "family": "sles",
     "cpe": "cpe:/o:suse:sled-addon:12.0",
     "free": false,
     "description": null,
@@ -135,6 +136,7 @@ Status: 200 OK
         "friendly_name": "SUSE Linux Enterprise Software Development Kit 12 ppc64le",
         "enabled_repositories": [1364, 1229],
         "product_class": null,
+        "family": "sles",
         "cpe": "cpe:/o:suse:sle-sdk:12.0",
         "free": true,
         "description": null,
@@ -349,6 +351,7 @@ Status: 200 OK
     "systems_count": 1,
     "virtual_count": null,
     "product_classes": ["SLES"],
+    "families": ["sles", "sled"],
     "systems": [{ "id": 1, "login": "login1" }]
   }
 ]
@@ -481,6 +484,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
   "enabled_repositories": [1150],
   "product_class": "7261",
+  "family": "sles",
   "cpe": "cpe:/o:suse:sled-addon:12.0",
   "free": false,
   "description": null,
@@ -578,6 +582,7 @@ Status: 200 OK
       1150
     ],
     "product_class": "7261",
+    "family": "sles",
     "cpe": "cpe:/o:suse:sled-addon:12.0",
     "free": false,
     "description": null,
@@ -707,6 +712,7 @@ Status: 200 OK
       "arch": "s390x",
       "friendly_name": "Base product 1 12 SP1 s390x",
       "product_class": "7260",
+      "family": "sles",
       "cpe": "cpe:/o:product:4",
       "free": false,
       "description": "Quas atque ratione consequatur labore repellendus perspiciatis assumenda.",
@@ -789,6 +795,7 @@ Status: 200 OK
     "systems_count": 1,
     "virtual_count": null,
     "product_classes": ["7260"],
+    "families": ["sles", "sled"],
     "systems": [{ "id": 117, "login": "login2", "password": "password2" }],
     "product_ids": [239, 238, 240]
   }
@@ -839,6 +846,7 @@ Status: 200 OK
         "arch": "x86_64",
         "friendly_name": "Web and Scripting Module 12 x86_64",
         "product_class": null,
+        "family": "sles",
         "cpe": "cpe:/o:suse:sle-module-web-scripting:12.0",
         "free": true,
         "description": "The SUSE Linux Enterprise Web and Scripting Module delivers a comprehensive suite of scripting languages, frameworks, and related tools helping developers and systems administrators accelerate the creation of stable, modern web applications, including: PHP, Ruby on Rails, Python version 3. Access to the Web and Scripting Module is included in your SUSE Linux Enterprise Server subscription. The module has a different lifecycle than SUSE Linux Enterprise Server itself; please check the Release Notes for further details.",
@@ -879,6 +887,7 @@ Status: 200 OK
         "arch": "x86_64",
         "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
         "product_class": "7261",
+        "family": "sles",
         "repos": [
           {
             "id": 1150,
