@@ -18,7 +18,7 @@ By default, the latest available api version is used. Clients are recommended to
 hardcode a fixed version in order not to break when the SCC api changes in an incompatible way. 
 This is done by setting the accept header in the request, for example: 
 
-```Accept: application/vnd.scc.suse.com.v1+json```
+```Accept: application/vnd.scc.suse.com.v2+json```
 
 The current API version is 3. Documentation of older api versions: 
 * [Version 1](SCC-API-V1)
