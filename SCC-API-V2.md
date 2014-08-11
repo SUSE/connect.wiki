@@ -20,18 +20,6 @@ This is done by setting the accept header in the request, for example:
 
 ```Accept: application/vnd.scc.suse.com.v2+json```
 
-The current API version is 3. Documentation of older api versions: 
-* [Version 1](SCC-API-V1)
-* [Version 2](SCC-API-V2)
-
-Hint: to get knowledge, with what version SCC just respond - take a look at respond header `scc-api-version`
-e.g. following clearly indicates that SCC responded with version 3 of API
-
-```
-scc-api-version: v3
-```
-
-
 ## Localized response:
 
 To receive translated messages, set the HTTP Accept-Language header to the user's preferred language(s),
