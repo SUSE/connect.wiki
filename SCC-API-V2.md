@@ -595,6 +595,9 @@ PUT /connect/systems/products
     - `version` ( *String* ): Product version e.g. `12`.
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
 
+  - optional: 
+    - `release_type` ( *String* ): Product release, e.g. `DVD`.
+
 ###### Curl
 ```
 curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<password> -d '{"identifier": "SLES", "version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
