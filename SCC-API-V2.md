@@ -538,6 +538,8 @@ POST /connect/systems/products
     organization if it is known in SCC. (The organization will be evaluated by
     the given token.). Otherwise the user will receive an email that explains
     how to proceed.
+   - `release_type` ( *String* ): Product release, e.g. `DVD`.
+
 
 ###### Curl
 ```
