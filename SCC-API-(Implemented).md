@@ -3,7 +3,6 @@ send an HTTP request (`GET`, `PUT/PATCH`, `POST`, or `DELETE`) to an endpoint,
 and you'll get back a JSON representation of the resource(s) (including
 children) in return.
 
-
 ## Levels of Authentication
 There are various resources which can be queried through the API. Most of them
 require identification through HTTP basic authentication (login / password) or
@@ -18,17 +17,18 @@ By default, the latest available api version is used. Clients are recommended to
 hardcode a fixed version in order not to break when the SCC api changes in an incompatible way. 
 This is done by setting the accept header in the request, for example: 
 
-```Accept: application/vnd.scc.suse.com.v1+json```
+```Accept: application/vnd.scc.suse.com.v4+json```
 
-The current API version is 3. Documentation of older api versions: 
-* [Version 1](SCC-API-V1)
+The current API version is 4. Documentation of older API versions: 
+* [Version 3](SCC-API-V3)
 * [Version 2](SCC-API-V2)
+* [Version 1](SCC-API-V1)
 
 Hint: to get knowledge, with what version SCC just respond - take a look at respond header `scc-api-version`
-e.g. following clearly indicates that SCC responded with version 3 of API
+e.g. following clearly indicates that SCC responded with version 4 of API
 
 ```
-scc-api-version: v3
+scc-api-version: v4
 ```
 
 
@@ -50,14 +50,40 @@ Curl example would be:
 ```
 curl -H "Accept-Encoding: gzip, deflate" -u"<login>:<password>" https://scc.suse.com/connect/organizations/products | zcat
 ```
-    
 
-```Accept-Language: DE```
+## Pagination:
+
+SCC API V4 introduces pagination for listing entities. Endpoints which supports pagination has a mark in description.
+Some endpoints have different default values for returned entities per page. Amount of entities per page is server driven.
+
+Pagination information is added in two response headers.
+
+* Link
+  this header contains a link to the next page if there is one via rel link.
+  Keep in mind that you should always rely on these link relations provided to you. Don’t try to guess or construct your own URL.
+
+Take a look example headers of the paginated response:
+
+```
+Total: 533
+Link: <https://scc.suse.com/connect/organizations/products/unscoped?page=11>; rel="last",
+  <https://scc.suse.com/connect/organizations/products/unscoped?page=2>; rel="next"
+```
+In example above new line added for readability.
+
+As you can see - Link header contains a reference URL for the last page in the data set and the next page.
+Following the next link will give you second page with reference to the third page and so on. When there is no next reference
+that means that there is no more records to fetch. Traversing successfully done. If there is no Link header present
+that mean that no pagination traversing required. Either this endpoint is unpaginated, either only one page exist. 
+
+Some examples from traversing with pagination for Ruby, Perl and Python are [available](https://gist.github.com/kalabiyau/72d21b1b78701cd3e12e)
+
 
 ## ToC: 
 
   - [Organizations](#organizations)
     - [list products](#list-of-products-available-for-organization)
+    - [list of all products](#list-of-all-products)
     - [list repositories](#list-of-repositories-available-for-organization)
     - [list subscriptions](#list-of-subscriptions-available-for-organization)
     - [list systems](#list-of-systems-known-by-organization)
@@ -87,6 +113,7 @@ All calls will return the list of resources as they are available through the
 scope of the specified organization.
 
   - [list products](#list-of-products-available-for-organization)
+  - [list of all products](#list-of-all-products)
   - [list repositories](#list-of-repositories-available-for-organization)
   - [list subscriptions](#list-of-subscriptions-available-for-organization)
   - [list systems](#list-of-systems-known-by-organization)
@@ -95,8 +122,11 @@ scope of the specified organization.
   - [create system](#create-system-for-organization)
  
 ##### <a id="list-of-products-available-for-organization">List of Products available for organization</a>
-List all available products. This includes a list of all repositories
+List all available products for organizationb. This includes a list of all repositories
 for each product.
+
+* Paginated output
+
 ```
 GET /connect/organizations/products
 ```
@@ -167,6 +197,16 @@ Status: 200 OK
 }
 ```
 
+##### <a id="list-of-all-products">List of all Products</a>
+List all available products overall. This includes a list of all repositories
+for each product. Look at [list products](#list-of-products-available-for-organization) for example output
+
+* Paginated output
+
+```
+GET /connect/organizations/products/unscoped
+```
+
 ##### <a id="organizations-repositories">List of Repositories available for organization</a>
 By given credentials determine the organization of interest and output all repositories available for that organization.
 Available repositories means - all the repositories you have access on a ground of bought subscription.
@@ -202,7 +242,9 @@ Status: 200 OK
 ***
 
 ##### <a >List of Systems known by organization</a>
-By given credentials determine the organization of interest and output all systems for that organization. 
+By given credentials determine the organization of interest and output all systems for that organization.
+
+* Paginated output
 
 ```
 GET /connect/organizations/systems
@@ -264,7 +306,7 @@ Status: 200 OK
 
 ***
 
-##### <a >Create System for Organization</a>
+##### <a>Create System for Organization</a>
 By given credentials determine the organization of interest and consume subscription and create system by given parameters. 
 
 ```
@@ -322,6 +364,8 @@ Status: 204 No Content
 
 ##### <a id="organizations-subscriptions">List of Subscriptions available for organization</a>
 By given credentials determine the organization of interest and output all subscriptions available for that organization.
+
+* Paginated output
 
 ```
 GET /connect/organizations/subscriptions
