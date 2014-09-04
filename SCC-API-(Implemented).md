@@ -58,9 +58,10 @@ Some endpoints have different default values for returned entities per page. Amo
 
 Pagination information is added in two response headers.
 
-* Link
+* `Link`
   this header contains a link to the next page if there is one via rel link.
   Keep in mind that you should always rely on these link relations provided to you. Don’t try to guess or construct your own URL.
+* `Total` which represents total amount of entities accessible via this endpoint.
 
 Take a look example headers of the paginated response:
 
