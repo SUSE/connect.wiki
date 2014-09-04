@@ -531,6 +531,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "product_family": "sles",
   "cpe": "cpe:/o:suse:sled-addon:12.0",
   "free": false,
+  "product_type: '',
   "description": null,
   "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
   "extensions": [
@@ -546,6 +547,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
       "product_class": null,
       "cpe": "cpe:/o:suse:sle-sdk:12.0",
       "free": true,
+      "product_type: 'extension',
       "description": null,
       "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/",
       "extensions": [ ],
@@ -573,6 +575,8 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   ]
 }
 ```
+
+product_type can be '' (for base products), 'module', or 'extension'
 
 ##### Errors:
 422: "No product specified"
