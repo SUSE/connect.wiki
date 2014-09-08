@@ -79,6 +79,8 @@ that mean that no pagination traversing required. Either this endpoint is unpagi
 
 Some examples from traversing with pagination for Ruby, Perl and Python are [available](https://gist.github.com/kalabiyau/72d21b1b78701cd3e12e)
 
+NOTE: only GET requests are paginated.
+
 
 ## ToC: 
 
