@@ -21,8 +21,6 @@ This is done by setting the accept header in the request, for example:
 
 The current API version is 4. Documentation of older API versions: 
 * [Version 3](SCC-API-V3)
-* [Version 2](SCC-API-V2)
-* [Version 1](SCC-API-V1)
 
 Hint: to get knowledge, with what version SCC just respond - take a look at respond header `scc-api-version`
 e.g. following clearly indicates that SCC responded with version 4 of API
