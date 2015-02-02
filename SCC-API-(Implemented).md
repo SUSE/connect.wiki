@@ -155,7 +155,7 @@ Status: 200 OK
     "free": false,
     "description": null,
     "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
-    "product_type: "",
+    "product_type": "",
     "extensions": [
       {
         "id": 1145,
@@ -197,7 +197,8 @@ Status: 200 OK
         "autorefresh": true
       }
     ]
-}
+  }
+]
 ```
 
 ##### <a id="list-of-all-products">List of all Products</a>
