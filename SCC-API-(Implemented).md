@@ -174,7 +174,7 @@ Status: 200 OK
         "description": null,
         "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/",
         "extensions": [ ],
-        "product_type: "extension",
+        "product_type": "extension",
         "repositories": [
           {
             "id": 1357,
