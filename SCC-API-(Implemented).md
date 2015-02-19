@@ -75,7 +75,7 @@ Following the next link will give you second page with reference to the third pa
 that means that there is no more records to fetch. Traversing successfully done. If there is no Link header present
 that mean that no pagination traversing required. Either this endpoint is unpaginated, either only one page exist. 
 
-Some examples from traversing with pagination for Ruby, Perl and Python are [available](https://gist.github.com/kalabiyau/72d21b1b78701cd3e12e)
+Some examples from traversing with pagination for Ruby, Perl and Python are [available](https://github.com/SUSE/connect/tree/master/examples)
 
 NOTE: only GET requests are paginated.
 
