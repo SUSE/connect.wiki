@@ -23,6 +23,7 @@ available on all levels.
     - [show organization](#org_show)
     - [list subscriptions](#org_sub_list)
     - [list systems](#org_sys_list)
+    - [manage systems](#manage-systems)
     - [list products](#org_prod_list)
     - [list services](#org_service_list)
     - [list repositories](#org_repo_list)
