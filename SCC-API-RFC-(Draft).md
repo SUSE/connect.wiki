@@ -62,6 +62,7 @@ The typical use case to access the API on this level is through
   - [show organization](#org_show)
   - [list subscriptions](#org_sub_list)
   - [list systems](#org_sys_list)
+  - [manage systems](#manage-systems)
   - [list products](#org_prod_list)
   - [list services](#org_service_list)
   - [list repositories](#org_repo_list)
@@ -95,6 +96,16 @@ repositories for each system.
 ```
 GET /connect/organizations/systems
 ```
+[^](#organizations)
+***
+
+##### Manage systems
+
+The `/connect/organizations/systems` API endpoint also supports announcing,
+updating and deleting systems behind Registration Proxies.
+
+Please see the [Registration Proxies API] wiki page for detailed specs of that API.
+
 [^](#organizations)
 ***
 
