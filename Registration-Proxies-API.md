@@ -3,7 +3,7 @@
 This documents describes the behavior of the `/connect/organizations/systems` API endpoint,
 which is used by **Registration Proxies** (namely **SMT** and **SUSE Manager**) to provide the information about systems they manage to the **Suse Customer Center** interface.
 
-It is supposed to override the statements of our current [SCC API RFC](https://github.com/SUSE/connect/wiki/SCC-API-RFC-(Draft)), and is intended to be merged with that as soon as it's discussed and approved.
+It is a subsection of an [[SCC API RFC (Draft)]], and should override its statements in a case of contradictions.
 
 
 ## Conventions
