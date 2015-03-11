@@ -105,7 +105,7 @@ GET /connect/organizations/systems
 The `/connect/organizations/systems` API endpoint also supports announcing,
 updating and deleting systems behind Registration Proxies.
 
-Please see the [Registration Proxies API] wiki page for detailed specs of that API.
+Please see the [[Registration Proxies API]] wiki page for detailed specs of that API.
 
 [^](#organizations)
 ***
