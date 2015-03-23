@@ -3,12 +3,12 @@
 This documents describes the behavior of the `/connect/organizations/systems` API endpoint,
 which is used by **Registration Proxies** (namely **SMT** and **SUSE Manager**) to provide the information about systems they manage to the **Suse Customer Center** interface.
 
-It is a subsection of an [[SCC API RFC (Draft)]], and should override its statements in a case of contradictions.
+It is a subsection of the [[SCC API RFC (Draft)]], and should override its statements in case of contradictions.
 
 
 ## Conventions
 
-This document uses the standart RFC way of expressing modality:
+This document uses the standard RFC way of expressing modality:
 
 - **must** denotes the requirement, something which is essential for the API to function properly
 - **should** points to the recommended way of doing things, something one should try to follow while reasonable
@@ -20,7 +20,7 @@ This document uses the standart RFC way of expressing modality:
 
 Our API *must* provide ability to [create](#create-or-update-systems), [update](#create-or-update-systems) and [delete](#delete-systems) information regarding individual systems under the Registration Proxy management.
 
-That reporting process *must* only happen with batches of systems, and for individual system operations it *should* be possible to operate API with a batch containing a single item.
+That reporting process *must* only happen with batches of systems, and for individual system operations it *must* be possible to operate the API with a batch containing a single item.
 
 
 ## Data formats
@@ -39,7 +39,7 @@ All requests to the `/connect/organizations/systems` API endpoint *must* be auth
 
 ***IMPORTANT!*** This section *should* be re-visited when we will move our Registration Proxies to work on top of <u>SLE 12</u>, as all the assumptions here *may* (and probably will) change.
 
-Registration Proxy *must* provide it's UUID for identification. The UUID *must* be submitted as the only value of the `SMT` or `SMS` HTTP request header (depending on the type of the Registration Proxy). UUID *should* be a valid random-based UUIDv4, in either in compact (without hashes) or canonical form.
+Registration Proxy *must* provide its UUID for identification. The UUID *must* be submitted as the only value of the `SMT` or `SMS` HTTP request header (depending on the type of the Registration Proxy). UUID *should* be a valid random-based UUIDv4, in either in compact (without hashes) or canonical form.
 
 If no UUID provided in that header, or it is not a valid UUIDv4, SCC *should* respond with **422: Unprocessable entity** HTTP response code.
 
@@ -159,7 +159,7 @@ Those reommended and optional keys *should* not be used in the API, and are inte
 
 To delete Registration Proxy-managed systems from SCC, one need to submit **DELETE** request to the same `/connect/organizations/systems` API endpoint.
 
-The payload for such a request *must* be an array of JSOn objects, each representing a single system to delete from SCC.
+The payload for such a request *must* be an array of JSON objects, each representing a single system to delete from SCC.
 
 That system object *must* have at least one of the following keys:
 
@@ -195,7 +195,7 @@ Each requested system *must* have a corresponding record in the response, but th
 If at the moment of the response the system was still present in the database, system object *must* contain the key `"id"`, containing the id (integer) of corresponding system in the SCC database.
 
 SCC *must* respond with **`"ok"`** status only for systems which have been processed without any incidents;  
-**`"info"`** is used for successfull operations with some additional debug information, which *should not* be indicated to the end user (e.g. some assumptions taken by the API server to process the item, or non-critical data inconsistencies in the SCC database);  
+**`"info"`** is used for successful operations with some additional debug information, which *should not* be indicated to the end user (e.g. some assumptions taken by the API server to process the item, or non-critical data inconsistencies in the SCC database);  
 **`"warning"`** denotes that some recoverable errors happened, which *should* be reported to the end user, but the operation itself succeeded; these *should* be some errors which will continue to occur without end user's intervention;  
 **`"error"`** — only if the errors totally prevented the operation. _(Enumeration is in the increasing severity order.)_
 
