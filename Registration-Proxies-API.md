@@ -157,7 +157,7 @@ To provide necessary level of robustness to the SMT, SCC *should* try to avoid f
 
 To delete Registration Proxy-managed systems from SCC, one need to submit **DELETE** request to the same `/connect/organizations/systems` API endpoint.
 
-***The payload for such a request *must* be an array of JSON objects, each representing a single system to delete from SCC.***
+The payload for such a request *must* be an array of JSON objects, each representing a single system to delete from SCC.
 
 That system object *must* have at least one of the following keys:
 
