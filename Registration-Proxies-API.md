@@ -138,14 +138,13 @@ When system is created correctly, SCC *should* respond with a **201: Created** h
 
 ### Error handling
 
-In the event of an error creating a system (eg. validation error), SCC *should* respond with a **422: Unprocessable Entity** header and a valid JSON object which *must* contain an array of the corresponding error messages in the `messages` key, as well as the system's `login`.
+In the event of an error creating a system (eg. validation error), SCC *should* respond with a **422: Unprocessable Entity** header and a valid JSON object which *must* contain an array of the corresponding error messages in the `errors` key.
 
 #### Example failure response
 
 ```json
 {
-  "login": "bill",
-  "messages": [ "Password cannot be blank" ]
+  "errors": [ "Password cannot be blank" ]
 }
 ```
 
