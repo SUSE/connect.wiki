@@ -155,24 +155,4 @@ To provide necessary level of robustness to the SMT, SCC *should* try to avoid f
 
 ## Deleting systems
 
-To delete Registration Proxy-managed systems from SCC, one need to submit **DELETE** request to the same `/connect/organizations/systems` API endpoint.
-
-The payload for such a request *must* be an array of JSON objects, each representing a single system to delete from SCC.
-
-That system object *must* have at least one of the following keys:
-
-- `"login"` — string
-- `"id"` — integer, identifying the id of the system in the SCC database
-
-In case of one of the keys missing SCC *should* try to figure it out from the other one to proceed.
-
-#### Example request payload
-
-```json
-[
-  {
-    "login": "justo_dieguez",
-    "id": 317
-  }
-]
-```
+To delete Registration Proxy-managed systems from SCC, clients can submit a **DELETE** request to the `/connect/organizations/systems/:id` API endpoint. This request *should* not contain a body. The `:id` parameter *must* be either a system's `login` or its internal SCC `id` (ie. the `id` returned when creating the system was created).
