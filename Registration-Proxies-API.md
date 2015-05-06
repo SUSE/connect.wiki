@@ -73,6 +73,8 @@ This object *should* also contain the following keys:
 
 And also *may* contain `"release_type"` key, string (*may* be an empty one), which indicates the special build of a product.
 
+Products will be attached to the system ONLY if the request also contains the `"regcodes"` parameter (and the `"regcodes"` are valid). Otherwise, the products will be ignored.
+
 Those recommended and optional keys *should* not be used in the API, and are intended for the debugging purposes.
 
 #### `"hwinfo"`
