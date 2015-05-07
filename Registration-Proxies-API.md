@@ -47,7 +47,7 @@ If no UUID provided in that header, or it is not a valid UUIDv4, SCC *must* crea
 
 As SMT servers *may not* distinguish between freshly-created and updated systems under their management, SCC API endpoint *should* treat those two situations equally (and we use verbs *create* and *update* interchangeably in this section).
 
-To submit a system to the SCC, Registration Proxy *must* use a **POST** HTTP request to the `/connect/organizations/systems` endpoint. The request's payload *must* contain a JSON objects with the `system` root key, whose value is an object that *should* correspond a single system.
+To submit a system to the SCC, Registration Proxy *must* use a **POST** HTTP request to the `/connect/organizations/systems` endpoint. The request's payload *must* contain a JSON object that *should* correspond a single system.
 
 System representation object *must* contain all the following keys:
 
@@ -89,36 +89,34 @@ Those recommended and optional keys *should* not be used in the API, and are int
 
 ```json
 {
-  "system": {
-    "hostname": "starsky",
-    "login": "dave_starsky",
-    "password": "Purplemonkeys",
-    "hwinfo": {
-      "uuid": "ef2f2f2c-864a-40e5-b49b-f79ed3912805",
-      "cpus": 2,
-      "sockets": 4,
+  "hostname": "starsky",
+  "login": "dave_starsky",
+  "password": "Purplemonkeys",
+  "hwinfo": {
+    "uuid": "ef2f2f2c-864a-40e5-b49b-f79ed3912805",
+    "cpus": 2,
+    "sockets": 4,
+    "arch": "s390x",
+    "hypervisor": null
+  },
+  "products": [
+    {
+      "id": 668,
+      "identifier": "SUSE-Linux-Enterprise-Server",
+      "version": "10",
       "arch": "s390x",
-      "hypervisor": null
-    },
-    "products": [
-      {
-        "id": 668,
-        "identifier": "SUSE-Linux-Enterprise-Server",
-        "version": "10",
-        "arch": "s390x",
-        "release_type": "HP_SPECIAL_BUILD"
-      }, {
-        "id": 1224,
-        "identifier": "SUSE-Linux-Enterprise-SDK",
-        "version": "10",
-        "arch": "s390x"
-      }
-    ],
-    "regcodes": [
-      "DEAD4168BEEF",
-      "BULLS4903EYE"
-    ]
-  }
+      "release_type": "HP_SPECIAL_BUILD"
+    }, {
+      "id": 1224,
+      "identifier": "SUSE-Linux-Enterprise-SDK",
+      "version": "10",
+      "arch": "s390x"
+    }
+  ],
+  "regcodes": [
+    "DEAD4168BEEF",
+    "BULLS4903EYE"
+  ]
 }
 ```
 
@@ -138,13 +136,13 @@ When system is created correctly, SCC *should* respond with a **201: Created** h
 
 ### Error handling
 
-In the event of an error creating a system (eg. validation error), SCC *should* respond with a **422: Unprocessable Entity** header and a valid JSON object which *must* contain an array of the corresponding error messages in the `errors` key.
+In the event of an error creating a system (eg. validation error), SCC *should* respond with a **422: Unprocessable Entity** header and a valid JSON object which *must* the corresponding error messages in the `error` key.
 
 #### Example failure response
 
 ```json
 {
-  "errors": [ "Password cannot be blank" ]
+  "error": "Required parameters are missing or empty: login, password"
 }
 ```
 
