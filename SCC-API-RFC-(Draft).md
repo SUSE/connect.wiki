@@ -37,6 +37,7 @@ available on all levels.
     - [list services](#sub_service_list)
     - [list repositories](#sub_repo_list)
   - [Systems](#systems)
+    - [list system migrations](#sys_prod_migrations)
     - [show system](#sys_show)
     - [update system](#sys_update)
     - [list products](#sys_prod_list)
@@ -295,6 +296,7 @@ The typical [use cases](Requirements-Connect) to access the API on this level
 are checking available resources for the system or updating hardware
 information.
 
+  - [list system migrations](#sys_prod_migrations)
   - [show system](#sys_show)
   - [update system](#sys_update)
   - [list products](#sys_prod_list)
@@ -303,6 +305,51 @@ information.
   - [list repositories](#sys_repo_list)
 
 [^^](#home)
+***
+
+##### <a id="sys_prod_migrations">List System Migrations</a>
+Given a list of installed products, return all possible upgrade paths.
+
+```
+POST /connect/systems/products/migrations
+```
+###### Parameters
+  - required:
+    - array of:
+      - `identifier` ( *String* ): Product name, e.g. `SLES`.
+      - `version` ( *String* ): Product version e.g. `12`.
+      - `arch` ( *String* ): System architecture, e.g. `x86_64`.
+
+###### Curl
+```
+curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POST -d '[{"identifier": "SLES", "version": "12", "arch": "x86_64"},{"identifier": "SLE-SDK","version": "12","arch": "x86_64"}]'  http://localhost:3000/connect/systems/products/migrations
+```
+
+###### Response
+```
+Status: 200 OK
+```
+```json
+[
+ 
+    [
+        {
+            "identifier": "SLES",
+            "version": "12.1",
+            "arch": "x86_64"
+        },
+        {
+            "identifier": "SLE-SDK",
+            "version": "12.1",
+            "arch": "x86_64"
+        }
+    ],
+
+    [ ... ]
+
+]
+```
+[^](#systems)
 ***
 
 ##### <a id="sys_show">Show System</a>
