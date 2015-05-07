@@ -152,6 +152,6 @@ To provide necessary level of robustness to the SMT, SCC *should* try to avoid f
 
 ## Deleting systems
 
-To delete Registration Proxy-managed systems from SCC, clients can submit a **DELETE** request to the `/connect/organizations/systems/:id` API endpoint. This request *should* not contain a body. The `:id` parameter *must* be either a system's `login` or its internal SCC `id` (ie. the `id` returned when creating the system was created).
+To delete Registration Proxy-managed systems from SCC, clients can submit a **DELETE** request to the `/connect/organizations/systems/:id` API endpoint. This request *should* not contain a body. The `:id` parameter *must* be its internal SCC `id` (ie. the `id` returned when creating the system was created).
 
 When a system is successfully deleted, SCC *should* respond with a **204: No Content** and no body. If a system is not found, either by its `id` or its `login`, SCC *should* respond with a **404: Not found** header.
