@@ -37,7 +37,7 @@ available on all levels.
     - [list services](#sub_service_list)
     - [list repositories](#sub_repo_list)
   - [Systems](#systems)
-    - [list system migrations](#sys_prod_migrations)
+    - [list system migrations](#list-system-migrations)
     - [show system](#sys_show)
     - [update system](#sys_update)
     - [list products](#sys_prod_list)
@@ -296,7 +296,7 @@ The typical [use cases](Requirements-Connect) to access the API on this level
 are checking available resources for the system or updating hardware
 information.
 
-  - [list system migrations](#sys_prod_migrations)
+  - [list system migrations](#list-system-migrations)
   - [show system](#sys_show)
   - [update system](#sys_update)
   - [list products](#sys_prod_list)
