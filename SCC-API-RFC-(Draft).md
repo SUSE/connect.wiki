@@ -322,7 +322,7 @@ POST /connect/systems/products/migrations
 
 ###### Curl
 ```
-curl -v -H "Accept: application/json" -H "Content-type: application/json" -X POST -d '[{"identifier": "SLES", "version": "12", "arch": "x86_64"},{"identifier": "SLE-SDK","version": "12","arch": "x86_64"}]'  http://localhost:3000/connect/systems/products/migrations
+curl -X POST -H 'Content-Type:application/json' http://localhost:3000/connect/systems/products/migrations -d'{"installed_products": [{"identifier": "SLES", "version": "12", "arch": "x86_64"}]}'
 ```
 
 ###### Response
