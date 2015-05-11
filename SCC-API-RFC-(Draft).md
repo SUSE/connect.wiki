@@ -315,7 +315,7 @@ POST /connect/systems/products/migrations
 ```
 ###### Parameters
   - required:
-    - array of:
+    - `installed_products` (*Array* of *Hash*):
       - `identifier` ( *String* ): Product name, e.g. `SLES`.
       - `version` ( *String* ): Product version e.g. `12`.
       - `arch` ( *String* ): System architecture, e.g. `x86_64`.
