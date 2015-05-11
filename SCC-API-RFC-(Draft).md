@@ -315,10 +315,11 @@ POST /connect/systems/products/migrations
 ```
 ###### Parameters
   - required:
-    - `installed_products` (*Array* of *Hash*):
+    - `installed_products` (*Array* of *JSON Objects*):
       - `identifier` ( *String* ): Product name, e.g. `SLES`.
       - `version` ( *String* ): Product version e.g. `12`.
       - `arch` ( *String* ): System architecture, e.g. `x86_64`.
+      - `release_type` ( optional *String* ): Product release type, e.g. `HP-CNB`
 
 ###### Curl
 ```
@@ -336,12 +337,14 @@ Status: 200 OK
         {
             "identifier": "SLES",
             "version": "12.1",
-            "arch": "x86_64"
+            "arch": "x86_64",
+            "release_type": "HP-CNB"
         },
         {
             "identifier": "SLE-SDK",
             "version": "12.1",
-            "arch": "x86_64"
+            "arch": "x86_64",
+            "release_type": null
         }
     ],
 
