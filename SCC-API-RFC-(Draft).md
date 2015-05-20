@@ -1,37 +1,15 @@
 <a id="home"></a>
-SCC provides a RESTful API interface. This essentially means that you can
-send an HTTP request (`GET`, `PUT/PATCH`, `POST`, or `DELETE`) to an endpoint,
-and you'll get back a JSON representation of the resource(s) (including
-children) in return.
-The Connect API is located at `https://scc.suse.com/connect`. There was a
-discussion about whether we use the same path for API as for web UI or a
-separate sub-path like `/connect` or `/api`. However, due to the fact that we
-are not completely stateless in the web UI, we lean towards the approach with
-separate paths.
-
-## Levels of Authentication
-There are various resources which can be queried through the API. Most of them
-require identification through HTTP basic authentication (login / password) or
-token authentication. Read the respective sections for further instructions.
-
-These several levels of authentication also act as scopes on the queried
-resources. Naturally, resource listings on one level will resemble subsets of
-the same listings on a higher level. E.g. an endpoint for "list repositories" is
-available on all levels.
+This page lists API calls that are currently in planning. 
+The available API is documented [here](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented))
 
   - [Organizations](#organizations)
     - [show organization](#org_show)
-    - [list subscriptions](#org_sub_list)
-    - [list systems](#org_sys_list)
     - [manage systems](#manage-systems)
-    - [list products](#org_prod_list)
     - [list services](#org_service_list)
-    - [list repositories](#org_repo_list)
     - [forward registration](#forward-registration)
   - [Subscriptions](#subscriptions)
     - [show subscription](#sub_show)
     - [list systems](#sub_sys_list)
-    - [announce system](#sub_sys_create)
     - [remove system](#sub_sys_destroy)
     - [list products](#sub_prod_list)
     - [list services](#sub_service_list)
@@ -39,10 +17,7 @@ available on all levels.
   - [Systems](#systems)
     - [list system migrations](#list-system-migrations)
     - [show system](#sys_show)
-    - [update system](#sys_update)
     - [list products](#sys_prod_list)
-    - [activate product](#sys_prod_create)
-    - [list services](#sys_service_list)
     - [list repositories](#sys_repo_list)
   - [Public](#public)
     - [list products](#prod_list)
@@ -53,23 +28,6 @@ available on all levels.
 ***
 
 ### <a id="organizations">Organizations</a>
-API endpoints in this section form the top-level of authentication, which is
-based on the organization's mirroring credentials used as login and password for
-HTTP basic authentication. All calls will return the list of resources as they
-are available through the scope of the specified organization.
-
-The typical use case to access the API on this level is through
-[SMT](Requirements-Connect#smt).
-
-  - [show organization](#org_show)
-  - [list subscriptions](#org_sub_list)
-  - [list systems](#org_sys_list)
-  - [manage systems](#manage-systems)
-  - [list products](#org_prod_list)
-  - [list services](#org_service_list)
-  - [list repositories](#org_repo_list)
-  - [forward registration](#forward-registration)
-
 [^^](#home)
 ***
 
@@ -79,24 +37,6 @@ a list of all subscriptions, systems, products, and repositories for this
 organization.
 ```
 GET /connect/organizations
-```
-[^](#organizations)
-***
-
-##### <a id="org_sub_list">List Subscriptions</a>
-List all subscriptions for the organization. This includes a list of all
-systems, products, and repositories for each subscription.
-```
-GET /connect/organizations/subscriptions
-```
-[^](#organizations)
-***
-
-##### <a id="org_sys_list">List Systems</a>
-List all systems for the organization. This includes a list of all products and
-repositories for each system.
-```
-GET /connect/organizations/systems
 ```
 [^](#organizations)
 ***
@@ -111,35 +51,10 @@ Please see the [[Registration Proxies API]] wiki page for detailed specs of that
 [^](#organizations)
 ***
 
-##### <a id="org_prod_list">List Products</a>
-List all products for the organization. This includes a list of all repositories
-for each product.
-```
-GET /connect/organizations/products
-```
-###### Parameters
-  - optional:
-    - `type` ( *String* ): Type of product. Valid values: `add-on`, `base`.
-
-[^](#organizations)
-***
-
 ##### <a id="org_service_list">List Services</a>
 List all services for the organization.
 ```
 GET /connect/organizations/services
-```
-###### Parameters
-  - optional:
-    - `product_id` ( *Integer* ): Product ID.
-
-[^](#organizations)
-***
-
-##### <a id="org_repo_list">List Repositories</a>
-List all repositories for the organization.
-```
-GET /connect/organizations/repos
 ```
 ###### Parameters
   - optional:
@@ -185,26 +100,6 @@ Status: 201 OK
 
 
 ### <a id="subscriptions">Subscriptions</a>
-For all endpoints on this level of the subscription's token (= registration
-code) is used for authentication. This should be sent as an authorization header
-like:
-```
-Authorization: Token token="00ff00111abc"
-```
-All calls will return the list of resources as they are available through the
-scope of the specified subscription.
-
-The typical [use cases](Requirements-Connect) to access the API on this level
-stretch from setting up new systems to SMT forwarding system registrations.
-
-  - [show subscriptions](#sub_show)
-  - [list systems](#sub_sys_list)
-  - [announce system](#sub_sys_create)
-  - [remove system](#sub_sys_destroy)
-  - [list products](#sub_prod_list)
-  - [list services](#sub_service_list)
-  - [list repositories](#sub_repo_list)
-
 [^^](#home)
 ***
 
@@ -223,13 +118,6 @@ repositories for each system.
 ```
 GET /connect/subscriptions/systems
 ```
-[^](#subscriptions)
-***
-
-##### <a id="sub_sys_create">Announce System</a>
-
-Implemented and [moved](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#wiki-sub_sys_create)
-
 [^](#subscriptions)
 ***
 
@@ -286,24 +174,6 @@ GET /connect/subscriptions/repos
 
 
 ### <a id="systems">Systems</a>
-To access this level of authentication's endpoints the system credentials
-(former NCC credentials) are used as login and password for HTTP basic
-authentication.
-All calls will return the list of resources as they are available through the
-scope of the specified system.
-
-The typical [use cases](Requirements-Connect) to access the API on this level
-are checking available resources for the system or updating hardware
-information.
-
-  - [list system migrations](#list-system-migrations)
-  - [show system](#sys_show)
-  - [update system](#sys_update)
-  - [list products](#sys_prod_list)
-  - [activate product](#sys_prod_create)
-  - [list services](#sys_service_list)
-  - [list repositories](#sys_repo_list)
-
 [^^](#home)
 ***
 
@@ -408,14 +278,6 @@ Status: 200 OK
 [^](#systems)
 ***
 
-##### <a id="sys_update">Update System</a>
-Update the system's attributes.
-
-Implemented and [moved](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#update-system)
-
-[^](#systems)
-***
-
 ##### <a id="sys_prod_list">List Products</a>
 List all products for the system. This includes a list of all repositories
 for each product.
@@ -449,13 +311,6 @@ Status: 200 OK
 
 ]
 ```
-[^](#systems)
-***
-
-
-##### <a id="sys_prod_create">Activate product</a>
-Implemented and [moved](https://github.com/SUSE/connect/wiki/SCC-API-(Implemented)#wiki-sys_prod_create)
-
 [^](#systems)
 ***
 
