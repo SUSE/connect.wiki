@@ -89,8 +89,8 @@ NOTE: only GET requests are paginated.
     - [list subscriptions](#list-of-subscriptions-available-for-organization)
     - [list systems](#list-of-systems-known-by-organization)
     - [show system](#show-system-of-organization)
+    - [create/update system](#create-system-for-organization)
     - [destroy system](#destroy-system-of-organization)
-    - [create system](#create-system-for-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
   - [Systems](#systems)
@@ -310,41 +310,19 @@ Status: 200 OK
 
 ***
 
-##### <a>Create System for Organization</a>
-By given credentials determine the organization of interest and consume subscription and create system by given parameters. 
+##### <a>Create/Update System for Organization</a>
+
+Please check the [[Registration-Proxies-API]] page to see the details of this API call.
 
 ```
 POST /connect/organizations/systems
 ```
 
-###### Curl
-```
-curl -u '<webcompanyid>:<credentials>' -X 'POST' https://scc.suse.com/connect/organizations/systems
-```
-
-###### Parameters
-  - required
-    - system
-      - login `login which should be assigned to the system`
-      - password `password which should be assigned to the system`
-      - registration_proxy_uuid `uuid of the system forwarded registration`
-    - product
-     - identifier `zypper name (Internal Name) of product`
-     - version `zypper version of product`
-     - release_type `release type e.g. GA`
-     - arch `arch of the product required`
-
-###### Response
-The response will contain system object.
-
-```
-Status: 202 Accepted
-```
-
 ***
 
 ##### <a >Destroy System of Organization</a>
-By given credentials determine the organization of interest and destroy requested system by id.
+
+Please check the [[Registration-Proxies-API]] page to see the details of this API call.
 
 ```
 DELETE /connect/organizations/systems/<id>
