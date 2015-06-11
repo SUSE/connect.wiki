@@ -472,7 +472,7 @@ GET /connect/subscription/products
 
 ###### Parameters (Payloads)
 
-  - required:
+  - optional parameters:
     - `identifier` ( *String* ): Product name, e.g. `SLES`.
     - `version` ( *String* ): Product version e.g. `12`, `11-3`
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
