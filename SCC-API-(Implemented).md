@@ -476,7 +476,7 @@ GET /connect/subscription/products
     - `identifier` ( *String* ): Product name, e.g. `SLES`.
     - `version` ( *String* ): Product version e.g. `12`, `11-3`
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
-    - `release_type ( *String* ): Release type, e.q `GA`
+    - `release_type` ( *String* ): Release type, e.q `GA`
 
 ###### Curl:
 ```
