@@ -567,9 +567,6 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
 ]
 ```
 
-##### Errors:
-
-
 ***
 ### <a id="systems">Systems</a>
 To access this level of authentication's endpoints the system credentials
