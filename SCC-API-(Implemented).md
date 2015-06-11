@@ -474,7 +474,7 @@ GET /connect/subscription/products
 
   - required:
     - `identifier` ( *String* ): Product name, e.g. `SLES`.
-    - `version` ( *String* ): Product version e.g. `12`.
+    - `version` ( *String* ): Product version e.g. `12`, `11-3`
     - `arch` ( *String* ): System architecture, e.g. `x86_64`.
     - `release_type ( *String* ): Release type, e.q `GA`
 
@@ -485,7 +485,7 @@ curl -H "Authorization: Token token=12345678 https://scc.suse.com/connect/subscr
 
 With optional parameters
 ```
-curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subscriptions/products.json?identifier=SUSE_SLES&version=11-SP3&arch=x86_64
+curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subscriptions/products.json?identifier=SUSE_SLES&version=11-3&arch=x86_64
  
 ```
 
