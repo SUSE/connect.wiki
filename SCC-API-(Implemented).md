@@ -396,6 +396,7 @@ All calls will return the list of resources as they are available through the
 scope of the specified subscription.
 
 - [announce system](#announce-system)
+- [products](#subscription-products)
 
 [^^](#home)
 ***
@@ -458,11 +459,11 @@ Status: 200 OK
 }
 ```
 
-- [subscription products](#subsctription-products)
+- [subscription products](#subscription-products)
 
 [^^](#home)
 ***
-##### <a id="subsctription_products">Products</a>
+##### <a id="subscription_products">Products</a>
 Get the details of a products, including repositories, extensions, eula etc. 
 
 ```
@@ -484,75 +485,12 @@ curl https://scc.suse.com/connect/subscriptions/products -H 'Authorization: Toke
 
 ###### Response:
 ```json
-{
-  "id": 42,
-  "name": "SUSE Linux Enterprise Server",
-  "identifier": "SUSE_SLES",
-  "version": "11",
-  "release_type": "GA",
-  "arch": "x86_64",
-  "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
-  "enabled_repositories": [1150],
-  "product_class": "7261",
-  "product_family": "sles",
-  "cpe": "cpe:/o:suse:sled-addon:12.0",
-  "free": false,
-  "product_type": "",
-  "description": null,
-  "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
-  "extensions": [
-    {
-      "id": 1145,
-      "name": "SUSE Linux Enterprise Server",
-      "identifier": "sle-sdk",
-      "version": "12",
-      "release_type": null,
-      "arch": "ppc64le",
-      "friendly_name": "SUSE Linux Enterprise Software Development Kit 12 ppc64le",
-      "enabled_repositories": [1364, 1229],
-      "product_class": null,
-      "cpe": "cpe:/o:suse:sle-sdk:12.0",
-      "free": true,
-      "product_type": "extension",
-      "description": null,
-      "eula_url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64.license/",
-      "extensions": [ ],
-      "repositories": [
-         {
-          "id": 1357,
-          "name": "SLE10-SDK-SP4-Online",
-          "distro_target": "sles-10-x86_64",
-          "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
-          "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
-          "autorefresh": true
-        } 
-      ]
-    }
-  ],
-  "repositories": [     
-    {
-      "id": 1357,
-      "name": "SLE10-SDK-SP4-Online",
-      "distro_target": "sles-10-x86_64",
-      "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
-      "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
-      "autorefresh": true
-    }
-  ]
-}
-```
 
-product_type can be '' (for base products), 'module', or 'extension'
+```
 
 ##### Errors:
 422: "No product specified"
 422: 'The requested product is not activated on this system.'
-
-
-##### <a id="sys_prod_create">Activate product</a>
-Activate a product and receive the service, consuming a regcode.
-
-```
 
 ***
 ### <a id="systems">Systems</a>
