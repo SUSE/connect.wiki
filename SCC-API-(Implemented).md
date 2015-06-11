@@ -460,7 +460,6 @@ Status: 200 OK
 
 - [products](#subscription-products)
 
-[^^](#home)
 ***
 ##### <a id="subscription-products">Subscription products</a>
 List all available subscription products. This includes a list of all repositories for each product.
