@@ -459,7 +459,7 @@ Status: 200 OK
 }
 ```
 
-- [subscription products](#subscription-products)
+- [products](#subscription-products)
 
 [^^](#home)
 ***
