@@ -464,7 +464,7 @@ Status: 200 OK
 [^^](#home)
 ***
 ##### <a id="subscription-products">Subscription products</a>
-Get the details of a products, including repositories, extensions, eula etc. 
+List all available subscription products. This includes a list of all repositories for each product.
 
 ```
 GET /connect/subscription/products
@@ -480,17 +480,99 @@ GET /connect/subscription/products
 
 ###### Curl:
 ```
-curl https://scc.suse.com/connect/subscriptions/products -H 'Authorization: Token token="04de2262" -d identifier=SLES -d version=11-SP2 -d arch=x86_64
+curl -H "Authorization: Token token=12345678 https://scc.suse.com/connect/subscriptions/products.json
+```
+
+With optional parameters
+```
+curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subscriptions/products.json?identifier=SUSE_SLES&version=11-SP3&arch=x86_64
+ 
 ```
 
 ###### Response:
 ```json
+[
+  {
+    "id": 94,
+    "name": "SUSE Linux Enterprise Server",
+    "identifier": "SUSE_SLES",
+    "former_identifier": "SUSE_SLES",
+    "version": "11.3",
+    "release_type": null,
+    "arch": "x86_64",
+    "friendly_name": "SUSE Linux Enterprise Server 11 SP3 x86_64",
+    "product_class": "7261",
+    "cpe": null,
+    "free": false,
+    "description": null,
+    "eula_url": "",
+    "repositories": [
+      {
+        "id": 111,
+        "name": "SLES11-SP3-Updates",
+        "distro_target": "sle-11-x86_64",
+        "description": "SLES11-SP3-Updates for sle-11-x86_64",
+        "url": "https://updates.suse.com/repo/$RCE/SLES11-SP3-Updates/sle-11-x86_64?a51fa38f33849fbad855bd7e418102d19f71a35d2",
+        "enabled": true,
+        "autorefresh": true
+      },
+      {
+        "id": 110,
+        "name": "SLES11-SP3-Pool",
+        "distro_target": "sle-11-x86_64",
+        "description": "SLES11-SP3-Pool for sle-11-x86_64",
+        "url": "https://updates.suse.com/repo/$RCE/SLES11-SP3-Pool/sle-11-x86_64?a51fa38f33849fbad855bd7e418102d19f71a35d2",
+        "enabled": true,
+        "autorefresh": false
+      },
+    ],
+    "product_type": "base",
+    "extensions": [
+      {
+        "id": 238,
+        "name": "SUSE WebYaST",
+        "identifier": "sle-11-WebYaST",
+        "former_identifier": "sle-11-WebYaST",
+        "version": "1.3",
+        "release_type": null,
+        "arch": null,
+        "friendly_name": "SUSE WebYaST 1.3",
+        "product_class": "WEBYAST",
+        "cpe": null,
+        "free": true,
+        "description": null,
+        "eula_url": "",
+        "repositories": [
+          {
+            "id": 270,
+            "name": "SLE11-SP2-WebYaST-1.3-Pool",
+            "distro_target": "sle-11-i586",
+            "description": "SLE11-SP2-WebYaST-1.3-Pool for sle-11-i586",
+            "url": "https://updates.suse.com/repo/$RCE/SLE11-SP2-WebYaST-1.3-Pool/sle-11-i586?a51fa38f33849fbad855bd7e418102d19f71a35d2",
+            "enabled": true,
+            "autorefresh": false
+          },
 
+          {
+            "id": 271,
+            "name": "SLE11-SP2-WebYaST-1.3-Updates",
+            "distro_target": "sle-11-ppc64",
+            "description": "SLE11-SP2-WebYaST-1.3-Updates for sle-11-ppc64",
+            "url": "https://updates.suse.com/repo/$RCE/SLE11-SP2-WebYaST-1.3-Updates/sle-11-ppc64?a51fa38f33849fbad855bd7e418102d19f71a35d2",
+            "enabled": true,
+            "autorefresh": true
+          }
+        ],
+        "product_type": "extension",
+        "extensions": []
+      }
+    ]
+  }
+]
 ```
 
 ##### Errors:
-422: "No product specified"
-422: 'The requested product is not activated on this system.'
+
 
 ***
 ### <a id="systems">Systems</a>
