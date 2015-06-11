@@ -463,7 +463,7 @@ Status: 200 OK
 
 [^^](#home)
 ***
-##### <a id="subscription-products" name="subscription-products">Products</a>
+##### <a id="subscription-products" name="subscription-products">Subscription products</a>
 Get the details of a products, including repositories, extensions, eula etc. 
 
 ```
