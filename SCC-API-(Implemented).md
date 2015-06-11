@@ -513,7 +513,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "product_family": "sles",
   "cpe": "cpe:/o:suse:sled-addon:12.0",
   "free": false,
-  "product_type: '',
+  "product_type": '',
   "description": null,
   "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
   "extensions": [
