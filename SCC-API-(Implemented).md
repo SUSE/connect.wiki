@@ -93,7 +93,7 @@ NOTE: only GET requests are paginated.
     - [destroy system](#destroy-system-of-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
-    - [products](#subsctription-products)
+    - [products](#subscription-products)
   - [Systems](#systems)
     - [product](#product)
     - [activate product](#activate-product)
