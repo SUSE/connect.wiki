@@ -398,7 +398,6 @@ scope of the specified subscription.
 - [announce system](#announce-system)
 - [products](#subscription-products)
 
-[^^](#home)
 ***
 ##### <a id="sub_sys_create">Announce System</a>
 Announce a system to SCC. This is the typical first
