@@ -463,7 +463,7 @@ Status: 200 OK
 List all available subscription products. This includes a list of all repositories for each product.
 
 ```
-GET /connect/subscription/products
+GET /connect/subscriptions/products
 ```
 
 ###### Parameters (Payloads)
