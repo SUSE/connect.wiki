@@ -476,7 +476,7 @@ GET /connect/subscriptions/products
 
 ###### Curl:
 ```
-curl -H "Authorization: Token token=12345678 https://scc.suse.com/connect/subscriptions/products.json
+curl -H "Authorization: Token token=12345678" https://scc.suse.com/connect/subscriptions/products.json
 ```
 
 With optional parameters
