@@ -759,9 +759,34 @@ curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<passwo
 ```
 
 ###### Response
-
-See response of 'activate' call. 
-
+```json
+{  
+  "id": 42, 
+  "name": "SUSE_Linux_Enterprise_Server_12_SP1_x86_64",
+  "obsoleted_service_name": "SUSE_Linux_Enterprise_Server_12_x86_64",
+  "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
+  "product": {
+    "id": 42,
+    "name": "SUSE Linux Enterprise Server",
+    "identifier": "SUSE_SLES",
+    "version": "11",
+    "release_type": "GA",
+    "arch": "x86_64",
+    "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
+    "enabled_repositories": [
+      1150
+    ],
+    "product_class": "7261",
+    "product_family": "sles",
+    "cpe": "cpe:/o:suse:sled-addon:12.0",
+    "free": false,
+    "description": null,
+    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
+    "extensions": [ ],
+    "product_type": ""
+  }  
+}
+```
 ##### Errors:
 
 422: "No product specified"
