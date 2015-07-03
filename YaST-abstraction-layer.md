@@ -22,11 +22,6 @@
       SERVER_CERT_FILE = SUSE::Connect::SSLCertificate::SERVER_CERT_FILE
       UPDATE_CERTIFICATES = SUSE::Connect::SSLCertificate::UPDATE_CERTIFICATES
 
-## Missing methods
-Please add methods you would like to have in this layer
-* hallo(name) # Combines the 'Hello' string with given name @return String 'Hello #{name}'
-
-
 ### <a name="announce-system">Announce system</a>
 #### announce_system(client_params = {}, distro_target = nil)
         # Announces the system to SCC / the registration server.
@@ -143,3 +138,8 @@ Please add methods you would like to have in this layer
 #### status(client_params)
         # Provides access to current system status in terms of activated products
         # @param [Hash] client_params parameters to instantiate {Client}
+
+
+## Missing methods
+Please add methods you would like to have in this layer
+* hallo(name) # Combines the 'Hello' string with given name @return String 'Hello #{name}'
