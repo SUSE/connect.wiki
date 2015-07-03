@@ -5,10 +5,8 @@
 - [activate product](#activate-product)
 - [ha](#ha)
 
-#### announce_system(client_params = {}, distro_target = nil)<a name="ha"></a>
-placeholder
-
-#### <a id="announce-system" name="announce-system"></a>
+### <a name="announce-system">Announce system</a>
+#### announce_system(client_params = {}, distro_target = nil)
         # Announces the system to SCC / the registration server.
         # Expects a token / regcode to identify the correct subscription.
         # Additionally, distro_target should be set to avoid calls to Zypper.
