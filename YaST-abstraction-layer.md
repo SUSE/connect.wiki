@@ -13,6 +13,15 @@
 - [show sha256 fingerprint](#cert-sha256-fingerprint)
 - [system status](#status)
 
+## YaST constants
+      # Define a constants which point to the constants used in SUSEConnect
+      DEFAULT_CONFIG_FILE = SUSE::Connect::Config::DEFAULT_CONFIG_FILE
+      DEFAULT_URL = SUSE::Connect::Config::DEFAULT_URL
+      DEFAULT_CREDENTIALS_DIR = SUSE::Connect::Credentials::DEFAULT_CREDENTIALS_DIR
+      GLOBAL_CREDENTIALS_FILE = SUSE::Connect::Credentials::GLOBAL_CREDENTIALS_FILE
+      SERVER_CERT_FILE = SUSE::Connect::SSLCertificate::SERVER_CERT_FILE
+      UPDATE_CERTIFICATES = SUSE::Connect::SSLCertificate::UPDATE_CERTIFICATES
+
 ## Missing methods
 Please add methods you would like to have in this layer
 * hallo(name) # Combines the 'Hello' string with given name @return String 'Hello #{name}'
