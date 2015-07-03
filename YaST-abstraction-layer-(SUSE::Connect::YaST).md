@@ -17,14 +17,16 @@
         #
         # @return [Array <String>] SCC / system credentials - login and password tuple
 
-#### <a id="update-system" name="update-system">update_system(client_params = {}, distro_target = nil)</a>
+### <a name="update-system">Update system</a>
+#### update_system(client_params = {}, distro_target = nil)
         # Updates the systems hardware info on the server
         # @param [Hash] client_params parameters to instantiate {Client}
         # @param [String] distro_target desired distro target
         #
         # @return [Array <String>] SCC / system credentials - login and password tuple
 
-#### <a name="activate-product">activate_product(product, client_params = {}, email = nil)</a>
+### <a name="activate-product">Update system</a>
+#### activate_product(product, client_params = {}, email = nil)
         # Activates a product on SCC / the registration server.
         # Expects product_ident parameter to be a hash identifying the product.
         # Requires a token / regcode except for free products/extensions.
