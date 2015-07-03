@@ -13,6 +13,10 @@
 - [show sha256 fingerprint](#cert-sha256-fingerprint)
 - [system status](#status)
 
+## Missing methods
+Please add methods you would like to have in this layer
+* hallo(name) # Combines the 'Hello' string with given name @return String 'Hello #{name}'
+
 
 ### <a name="announce-system">Announce system</a>
 #### announce_system(client_params = {}, distro_target = nil)
