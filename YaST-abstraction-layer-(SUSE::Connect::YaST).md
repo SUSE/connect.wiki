@@ -31,7 +31,7 @@
         #
         # @return [Array <String>] SCC / system credentials - login and password tuple
 
-### <a name="activate-product">Update system</a>
+### <a name="activate-product">Activate product</a>
 #### activate_product(product, client_params = {}, email = nil)
         # Activates a product on SCC / the registration server.
         # Expects product_ident parameter to be a hash identifying the product.
@@ -102,3 +102,27 @@
         # @param [Hash] client_params
         #  - :insecure [Boolean]
         #  - :url [String]
+
+
+### <a name="import-certificate">Import certificate</a>
+#### import_certificate(certificate)
+        # Adds given certificate to trusted
+        # @param certificate [OpenSSL::X509::Certificate]
+
+
+### <a name="cert-sha1-fingerprint">Show SHA-1 certificate fingerprint</a>
+#### cert_sha1_fingerprint(certificate)
+        # Provides SHA-1 fingerprint of given certificate
+        # @param certificate [OpenSSL::X509::Certificate]
+
+
+### <a name="cert-sha256-fingerprint">Show SHA-256 certificate fingerprint</a>
+#### cert_sha256_fingerprint(certificate)
+        # Provides SHA-256 fingerprint of given certificate
+        # @param certificate [OpenSSL::X509::Certificate]
+
+
+### <a name="status">System status</a>
+#### status(client_params)
+        # Provides access to current system status in terms of activated products
+        # @param [Hash] client_params parameters to instantiate {Client}
