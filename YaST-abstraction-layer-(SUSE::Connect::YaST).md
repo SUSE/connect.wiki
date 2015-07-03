@@ -5,9 +5,13 @@
 - [activate product](#activate-product)
 - [upgrade product](#upgrade-product)
 - [show product](#show-product)
-- [product activated?](#product-activated?)
+- [check product activation](#product-activated?)
 - [system migrations](#system-migrations)
 - [write config](#write-config)
+- [import certificate](#import-certificate)
+- [show sha1 fingerprint](#cert-sha1-fingerprint)
+- [show sha256 fingerprint](#cert-sha256-fingerprint)
+- [system status](#status)
 
 
 ### <a name="announce-system">Announce system</a>
