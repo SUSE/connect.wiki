@@ -3,9 +3,12 @@
 - [announce system](#announce-system)
 - [update system](#update-system)
 - [activate product](#activate-product)
-- [upgrade product](upgrade-product)
-- [show product](show-product)
-- [product activated?](product-activated?)
+- [upgrade product](#upgrade-product)
+- [show product](#show-product)
+- [product activated?](#product-activated?)
+- [system migrations](#system-migrations)
+- [write config](#write-config)
+
 
 ### <a name="announce-system">Announce system</a>
 #### announce_system(client_params = {}, distro_target = nil)
