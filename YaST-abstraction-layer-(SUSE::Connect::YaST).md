@@ -1,10 +1,10 @@
 ## Implemented methods
 
-- [announce system](#announce_system)
-- [update system](#update_system)
-- [activate product](#activate_product)
+- [announce system](#announce-system)
+- [update system](#update-system)
+- [activate product](#activate-product)
 
-#### <a id="announce_system">announce_system(client_params = {}, distro_target = nil)</a>
+#### <a id="announce-system">announce_system(client_params = {}, distro_target = nil)</a>
         # Announces the system to SCC / the registration server.
         # Expects a token / regcode to identify the correct subscription.
         # Additionally, distro_target should be set to avoid calls to Zypper.
@@ -15,14 +15,14 @@
         #
         # @return [Array <String>] SCC / system credentials - login and password tuple
 
-#### <a id="update_system">update_system(client_params = {}, distro_target = nil)</a>
+#### <a id="update-system">update_system(client_params = {}, distro_target = nil)</a>
         # Updates the systems hardware info on the server
         # @param [Hash] client_params parameters to instantiate {Client}
         # @param [String] distro_target desired distro target
         #
         # @return [Array <String>] SCC / system credentials - login and password tuple
 
-#### <a id="activate product">activate_product(product, client_params = {}, email = nil)</a>
+#### <a id="activate-product">activate_product(product, client_params = {}, email = nil)</a>
         # Activates a product on SCC / the registration server.
         # Expects product_ident parameter to be a hash identifying the product.
         # Requires a token / regcode except for free products/extensions.
