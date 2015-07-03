@@ -75,7 +75,7 @@
         # @return [Product] {Product}s from registration server with all extensions included
 
 
-### <a name="product-activated?">Product activated?</a>
+### <a name="product-activated?">Check product activation</a>
 #### product_activated?(product, client_params = {})
         # Checks if the given product is already activated in SCC
         # @param product [Remote::Product] product
