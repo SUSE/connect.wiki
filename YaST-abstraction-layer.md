@@ -1,3 +1,5 @@
+See [yast.rb](../../blob/master/lib/suse/connect/yast.rb) for more details.
+
 ## Implemented methods
 
 - [announce system](#announce-system)
