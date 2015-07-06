@@ -8,6 +8,8 @@
 - [check product activation](#product-activated?)
 - [system migrations](#system-migrations)
 - [system products](#system-products)
+- [add service](#add-service)
+- [remove service](#remove-service)
 - [write config](#write-config)
 - [import certificate](#import-certificate)
 - [show sha1 fingerprint](#cert-sha1-fingerprint)
@@ -112,6 +114,19 @@
         # Returns installed and activated products on the system
         # @param [Hash] client_params parameters to instantiate {Client}
         # @return [Array <Connect::Product>] the list of system products
+
+
+### <a name="add-service">Add service</a>
+#### add_service(service_url, service_name)
+        # Forwards the service which should be added with zypper
+        # @param [String] service_url the url from the service to add
+        # @param [String] service_name the name of the service to add
+
+
+### <a name="remove-service">Remove service</a>
+#### remove_service(service_name)
+        # Forwards the service names which should be removed with zypper
+        # @param [String] service_name the name of the service to remove
 
 
 ### <a name="write-config">Write config</a>
