@@ -7,6 +7,7 @@
 - [show product](#show-product)
 - [check product activation](#product-activated?)
 - [system migrations](#system-migrations)
+- [system products](#system-products)
 - [write config](#write-config)
 - [import certificate](#import-certificate)
 - [show sha1 fingerprint](#cert-sha1-fingerprint)
@@ -104,6 +105,13 @@
         #
         # @return [Array <Array <Remote::Product>>] the list of possible upgrade paths for the given {Product}s,
         #   where an upgrade path is an array of Remote::Product object.
+
+
+### <a name="system-products">System products</a>
+#### system_products(client_params = {})
+        # Returns installed and activated products on the system
+        # @param [Hash] client_params parameters to instantiate {Client}
+        # @return [Array <Connect::Product>] the list of system products
 
 
 ### <a name="write-config">Write config</a>
