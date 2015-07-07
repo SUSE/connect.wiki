@@ -929,6 +929,51 @@ Status: 200 OK
 ]
 
 ```
+##### <a id="sys_prod_migrations">List System Migrations</a>
+Given a list of installed products, return all possible upgrade paths.
+
+```
+POST /connect/systems/products/migrations
+```
+###### Parameters
+  - required:
+    - `installed_products` (*Array* of *JSON Objects*):
+      - `identifier` ( *String* ): Product name, e.g. `SLES`.
+      - `version` ( *String* ): Product version e.g. `12`.
+      - `arch` ( *String* ): System architecture, e.g. `x86_64`.
+      - `release_type` ( optional *String* ): Product release type, e.g. `HP-CNB`
+
+###### Curl
+```
+curl -X POST -H 'Content-Type:application/json' http://localhost:3000/connect/systems/products/migrations -d'{"installed_products": [{"identifier": "SLES", "version": "12", "arch": "x86_64"}]}'
+```
+
+###### Response
+```
+Status: 200 OK
+```
+```json
+[
+ 
+    [
+        {
+            "identifier": "SLES",
+            "version": "12.1",
+            "arch": "x86_64",
+            "release_type": "HP-CNB"
+        },
+        {
+            "identifier": "SLE-SDK",
+            "version": "12.1",
+            "arch": "x86_64",
+            "release_type": null
+        }
+    ],
+
+    [ ... ]
+
+]
+```
 
 ##### <a>System subscriptions</a>
 
