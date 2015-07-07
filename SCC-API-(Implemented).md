@@ -100,6 +100,7 @@ NOTE: only GET requests are paginated.
     - [upgrade product](#upgrade-product)
     - [update system](#update-system)
     - [deregister system](#deregister-system)
+    - [system migration targets](#list-system-migrations)
     - [services](#system-services)
     - [subscriptions](#system-subscriptions)
     - [activations](#system-activations)
@@ -584,6 +585,7 @@ information.
 - [upgrade product](#upgrade-product)
 - [update system](#update-system)
 - [deregister system](#deregister-system)
+- [system migration targets](#list-system-migrations)
 - [services](#system-services)
 - [subscriptions](#system-subscriptions)
 - [activations](#system-activations)
@@ -929,6 +931,7 @@ Status: 200 OK
 ]
 
 ```
+
 ##### <a id="sys_prod_migrations">List System Migrations</a>
 Given a list of installed products, return all possible upgrade paths.
 
