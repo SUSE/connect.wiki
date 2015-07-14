@@ -948,7 +948,7 @@ POST /connect/systems/products/migrations
 
 ###### Curl
 ```
-curl -X POST -H 'Content-Type:application/json' http://localhost:3000/connect/systems/products/migrations -d'{"installed_products": [{"identifier": "SLES", "version": "12", "arch": "x86_64"}]}'
+curl -X POST -H 'Content-Type:application/json' -u '<username>:<password>' https://scc.suse.com/connect/systems/products/migrations -d'{"installed_products": [{"identifier": "SLES", "version": "12", "arch": "x86_64"}]}'
 ```
 
 ###### Response
