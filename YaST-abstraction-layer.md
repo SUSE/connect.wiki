@@ -142,7 +142,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         #
         # @return [OpenStruct] Credentials object as openstruct
 
-### <a name="create-credentials-file">Write credentialsg</a>
+### <a name="create-credentials-file">Write credentials</a>
 #### create_credentials_file(login, password, credentials_file = GLOBAL_CREDENTIALS_FILE)
         # Creates the system or zypper service credentials file with given login and password.
         # Returns the number of bytes written.
