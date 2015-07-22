@@ -26,24 +26,3 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
         # @param [String] service_name the name of the service to remove
 
 
-### <a name="cert-sha1-fingerprint">Show SHA-1 certificate fingerprint</a>
-#### cert_sha1_fingerprint(certificate)
-        # Provides SHA-1 fingerprint of given certificate
-        # @param certificate [OpenSSL::X509::Certificate]
-
-
-### <a name="cert-sha256-fingerprint">Show SHA-256 certificate fingerprint</a>
-#### cert_sha256_fingerprint(certificate)
-        # Provides SHA-256 fingerprint of given certificate
-        # @param certificate [OpenSSL::X509::Certificate]
-
-
-### <a name="status">System status</a>
-#### status(client_params)
-        # Provides access to current system status in terms of activated products
-        # @param [Hash] client_params parameters to instantiate {Client}
-
-
-## Missing methods
-Please add methods you would like to have in this layer
-* hallo(name) # Combines the 'Hello' string with given name @return String 'Hello #{name}'
