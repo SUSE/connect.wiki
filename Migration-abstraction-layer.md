@@ -1,1 +1,1 @@
-TEST
+See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for more details.
