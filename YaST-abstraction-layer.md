@@ -12,6 +12,8 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
 - [activated_products](#activated-products)
 - [add service](#add-service)
 - [remove service](#remove-service)
+- [read credentials](#credentials)
+- [write credentials](#create-credentials-file)
 - [write config](#write-config)
 - [import certificate](#import-certificate)
 - [show sha1 fingerprint](#cert-sha1-fingerprint)
@@ -130,6 +132,26 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # Forwards the service names which should be removed with zypper
         # @param [String] service_name the name of the service to remove
 
+
+### <a name="credentials">Read credentials</a>
+#### credentials(credentials_file = GLOBAL_CREDENTIALS_FILE)
+        # Reads credentials file.
+        # Returns the credentials object with login, password and credentials file
+        #
+        # @param [String] Path to credentials file - defaults to /etc/zypp/credentials.d/SCCcredentials
+        #
+        # @return [OpenStruct] Credentials object as openstruct
+
+### <a name="create-credentials-file">Write credentialsg</a>
+#### create_credentials_file(login, password, credentials_file = GLOBAL_CREDENTIALS_FILE)
+        # Creates the system or zypper service credentials file with given login and password.
+        # Returns the number of bytes written.
+        #
+        # @param [String] system login - return value of announce_system method
+        # @param [String] system password - return value of announce_system method
+        # @param [String] credentials_file - defaults to /etc/zypp/credentials.d/SCCcredentials
+        #
+        # @return [Integer] number of written bytes
 
 ### <a name="write-config">Write config</a>
 #### write_config(client_params = {})
