@@ -9,7 +9,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
 - [show product](#show-product)
 - [check product activation](#product-activated?)
 - [system migrations](#system-migrations)
-- [system products](#system-products)
+- [activated_products](#activated-products)
 - [add service](#add-service)
 - [remove service](#remove-service)
 - [write config](#write-config)
@@ -111,11 +111,11 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         #   where an upgrade path is an array of Remote::Product object.
 
 
-### <a name="system-products">System products</a>
-#### system_products(client_params = {})
-        # Returns installed and activated products on the system
+### <a name="activated-products">Activated products</a>
+#### activated_products(client_params = {})
+        # Returns activated products on the system
         # @param [Hash] client_params parameters to instantiate {Client}
-        # @return [Array <Connect::Product>] the list of system products
+        # @return [Array <OpenStruct>] the list of activated products
 
 
 ### <a name="add-service">Add service</a>
