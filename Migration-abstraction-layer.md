@@ -5,6 +5,8 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 - [system products](#system-products)
 - [add service](#add-service)
 - [remove service](#remove-service)
+- [enable repository](#enable-repository)
+- [disable repository](#disable-repository)
 
 ### <a name="system-products">System products</a>
 #### system_products(client_params = {})
@@ -25,4 +27,12 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
         # Forwards the service names which should be removed with zypper
         # @param [String] service_name the name of the service to remove
 
+
+### <a name="enable-repository">Enable Repository</a>
+#### enable_repository(repository_name)
+        # TBD
+
+### <a name="disable-repositor">Disbale Repository</a>
+#### disable_repository(repository_name)
+        # TBD
 
