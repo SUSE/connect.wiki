@@ -57,7 +57,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # Requires a token / regcode except for free products/extensions.
         # Returns a service object for the activated product.
         #
-        # @param [Remote::Product] product with identifier, arch and version defined
+        # @param [OpenStruct] product with identifier, arch and version defined
         # @param [Hash] client_params parameters to instantiate {Client}
         # @param [String] email email to which this activation should be connected to
         #
@@ -71,7 +71,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # product was registered with, or be a free product.
         # Returns a service object for the new activated product.
         #
-        # @param [Remote::Product] product with identifier, arch and version defined
+        # @param [OpenStruct] product with identifier, arch and version defined
         # @param [Hash] client_params parameters to instantiate {Client}
         #
         # @return [Service] Service
@@ -84,16 +84,16 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # products for the system that are extensions to the specified product.
         # Gets the list from SCC and returns them.
         #
-        # @param product [Remote::Product] product to list extensions for
+        # @param [OpenStruct] product to list extensions for
         # @param [Hash] client_params parameters to instantiate {Client}
         #
-        # @return [Product] {Product}s from registration server with all extensions included
+        # @return [OpenStruct] {Product} from registration server with all extensions included
 
 
 ### <a name="product-activated?">Check product activation</a>
 #### product_activated?(product, client_params = {})
         # Checks if the given product is already activated in SCC
-        # @param product [Remote::Product] product
+        # @param [OpenStruct] product
         # @param [Hash] client_params parameters to instantiate {Client}
         #
         # @return Boolean
@@ -106,10 +106,10 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # upgrade paths. An upgrade path is a list of products that may
         # be upgraded.
         #
-        # @param [Array <Remote::Product>] the list of currently installed {Product}s in the system
+        # @param [Array <OpenStruct>] the list of currently installed {Product}s in the system
         # @param [Hash] client_params parameters to instantiate {Client}
         #
-        # @return [Array <Array <Remote::Product>>] the list of possible upgrade paths for the given {Product}s,
+        # @return [Array <Array <OpenStruct>>] the list of possible upgrade paths for the given {Product}s,
         #   where an upgrade path is an array of Remote::Product object.
 
 
@@ -118,19 +118,6 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # Returns activated products on the system
         # @param [Hash] client_params parameters to instantiate {Client}
         # @return [Array <OpenStruct>] the list of activated products
-
-
-### <a name="add-service">Add service</a>
-#### add_service(service_url, service_name)
-        # Forwards the service which should be added with zypper
-        # @param [String] service_url the url from the service to add
-        # @param [String] service_name the name of the service to add
-
-
-### <a name="remove-service">Remove service</a>
-#### remove_service(service_name)
-        # Forwards the service names which should be removed with zypper
-        # @param [String] service_name the name of the service to remove
 
 
 ### <a name="credentials">Read credentials</a>
