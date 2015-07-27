@@ -7,6 +7,7 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 - [remove service](#remove-service)
 - [enable repository](#enable-repository)
 - [disable repository](#disable-repository)
+- [list repositories](#repositories)
 
 ### <a name="system-products">System products</a>
 #### system_products(client_params = {})
@@ -30,9 +31,17 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 
 ### <a name="enable-repository">Enable Repository</a>
 #### enable_repository(repository_name)
-        # TBD
+        # Forwards the repository which should be enabled with zypper
+        # @param [String] repository name to enable
 
-### <a name="disable-repositor">Disbale Repository</a>
+### <a name="disable-repository">Disable Repository</a>
 #### disable_repository(repository_name)
-        # TBD
+        # Forwards the repository which should be disabled with zypper
+        # @param [String] repository name to disable
+
+
+### <a name="repositories">List zypper repositories</a>
+#### repositories
+        # Returns the list of available repositories
+        # @return [Array <OpenStruct>] the list of zypper repositories
 
