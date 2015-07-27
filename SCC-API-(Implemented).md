@@ -941,10 +941,12 @@ POST /connect/systems/products/migrations
 ###### Parameters
   - required:
     - `installed_products` (*Array* of *JSON Objects*):
+      - `friendly_name` ( *String* ): Product friendly name, e.g. `SUSE Linux Enterprise Server 12 SP1 x86_64`.
       - `identifier` ( *String* ): Product name, e.g. `SLES`.
       - `version` ( *String* ): Product version e.g. `12`.
       - `arch` ( *String* ): System architecture, e.g. `x86_64`.
       - `release_type` ( optional *String* ): Product release type, e.g. `HP-CNB`
+      - `base` ( *Boolean* ): returns true for base products and false for extensions
 
 ###### Curl
 ```
