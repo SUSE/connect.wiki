@@ -8,6 +8,7 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 - [enable repository](#enable-repository)
 - [disable repository](#disable-repository)
 - [list repositories](#repositories)
+- [find products](#find_products)
 
 ### <a name="system-products">System products</a>
 #### system_products(client_params = {})
@@ -44,4 +45,11 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 #### repositories
         # Returns the list of available repositories
         # @return [Array <OpenStruct>] the list of zypper repositories
+
+### <a name="find_products">Find products</a>
+#### find_products(identifier)
+        # Finds the solvable products available on the system
+        # @param [String] identifier e.g. SLES
+        # @return [Array <OpenStruct>] the list of solvable products available on the system
+
 
