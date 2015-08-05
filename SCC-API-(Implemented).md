@@ -947,7 +947,7 @@ POST /connect/systems/products/migrations
       - `arch` ( *String* ): System architecture, e.g. `x86_64`.
       - `release_type` ( optional *String* ): Product release type, e.g. `HP-CNB`
       - `base` ( *Boolean* ): returns true for base products and false for extensions
-      - `product type` ( *String* ): Product type eg, full, evaluation
+      - `product type` ( *String* ): Product type eg "base", "extension", "module"
       - `free` ( *Boolean* ): returns true for free products, false for ones that require their own subscription
 
 ###### Curl
@@ -967,13 +967,17 @@ Status: 200 OK
             "identifier": "SLES",
             "version": "12.1",
             "arch": "x86_64",
-            "release_type": "HP-CNB"
+            "release_type": "HP-CNB",
+            "product_type": "base",
+            "free": "false"
         },
         {
             "identifier": "SLE-SDK",
             "version": "12.1",
             "arch": "x86_64",
             "release_type": null
+            "product_type": "extension",
+            "free": "true"             
         }
     ],
 
