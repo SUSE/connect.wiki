@@ -947,6 +947,8 @@ POST /connect/systems/products/migrations
       - `arch` ( *String* ): System architecture, e.g. `x86_64`.
       - `release_type` ( optional *String* ): Product release type, e.g. `HP-CNB`
       - `base` ( *Boolean* ): returns true for base products and false for extensions
+      - `product type` ( *String* ): Product type eg, full, evaluation
+      - `free` ( *Boolean* ): returns true for free products, false for ones that require their own subscription
 
 ###### Curl
 ```
