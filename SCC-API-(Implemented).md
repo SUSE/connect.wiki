@@ -964,14 +964,16 @@ Status: 200 OK
  
     [
         {
+            "friendly_name":"SUSE Linux Enterprise Server 12 SP1 x86_64",
             "identifier": "SLES",
             "version": "12.1",
             "arch": "x86_64",
-            "release_type": "HP-CNB",
+            "release_type": "null",
             "product_type": "base",
             "free": "false"
         },
-        {
+        {   
+            "friendly_name":"SUSE Linux Enterprise Server 12 SDK SP1 x86_64",
             "identifier": "SLE-SDK",
             "version": "12.1",
             "arch": "x86_64",
