@@ -973,7 +973,7 @@ Status: 200 OK
             "free": "false"
         },
         {   
-            "friendly_name":"SUSE Linux Enterprise Server 12 SDK SP1 x86_64",
+            "friendly_name":"SUSE Linux Enterprise Software Development Kit 12 x86_64",
             "identifier": "SLE-SDK",
             "version": "12.1",
             "arch": "x86_64",
