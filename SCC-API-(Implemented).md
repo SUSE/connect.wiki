@@ -158,6 +158,8 @@ Status: 200 OK
     "description": null,
     "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
     "product_type": "",
+    "predecessor_ids": [1123],
+    "successor_ids": [4242]
     "extensions": [
       {
         "id": 1145,
