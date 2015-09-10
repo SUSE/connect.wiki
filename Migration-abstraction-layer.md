@@ -9,6 +9,7 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 - [disable repository](#disable-repository)
 - [list repositories](#repositories)
 - [find products](#find_products)
+- [install release packages](#install_release_package)
 
 ### <a name="system-products">System products</a>
 #### system_products(client_params = {})
@@ -52,4 +53,10 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
         # @param [String] identifier e.g. SLES
         # @return [Array <OpenStruct>] the list of solvable products available on the system
 
+
+### <a name="install_release_package">Install release package</a>
+#### def install_release_package(identifier)
+        # Installs the product release package
+        # @param [String] identifier e.g. SLES
+        
 
