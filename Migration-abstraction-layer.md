@@ -3,6 +3,7 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 ## Implemented methods
 
 - [system products](#system-products)
+- [rollback](#rollback)
 - [add service](#add-service)
 - [remove service](#remove-service)
 - [enable repository](#enable-repository)
@@ -17,6 +18,8 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
         # @param [Hash] client_params parameters to instantiate {Client}
         # @return [Array <OpenStruct>] the list of system products
 
+### <a name="rollback">Restores a state of the system before migration/uprade</a>
+#### rollback(client_params = {})
 
 ### <a name="add-service">Add service</a>
 #### add_service(service_url, service_name)
