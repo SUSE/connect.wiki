@@ -7,6 +7,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
 - [activate product](#activate-product)
 - [upgrade product](#upgrade-product)
 - [downgrade product](#downgrade-product)
+- [synchronize](#synchronize)
 - [show product](#show-product)
 - [check product activation](#product-activated?)
 - [system migrations](#system-migrations)
@@ -89,6 +90,13 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         # @param [Hash] client_params parameters to instantiate {Client}
         #
         # @return [Service] Service
+
+### <a name="synchronize">Synchronize</a>
+#### synchronize(products, client_params = {})
+        # Synchronize activated system products with registration server.
+        #
+        # @param [OpenStruct] products - list of activated system products e.g. [{ identifier: 'SLES', version: '12', arch: 'x86_64', release: nil }]
+        # @param [Hash] client_params parameters to instantiate {Client}
 
 ### <a name="show-product">Show product</a>
 #### show_product(product, client_params = {})
