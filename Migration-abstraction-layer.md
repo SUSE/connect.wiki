@@ -9,7 +9,7 @@ See [migration.rb](../../connect/blob/master/lib/suse/connect/migration.rb) for 
 - [disable repository](#disable-repository)
 - [list repositories](#repositories)
 - [find products](#find_products)
-- [install release packages](#install_release_package)
+- [install release package](#install_release_package)
 
 ### <a name="system-products">System products</a>
 #### system_products(client_params = {})
