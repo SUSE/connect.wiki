@@ -6,6 +6,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
 - [update system](#update-system)
 - [activate product](#activate-product)
 - [upgrade product](#upgrade-product)
+- [downgrade product](#downgrade-product)
 - [show product](#show-product)
 - [check product activation](#product-activated?)
 - [system migrations](#system-migrations)
@@ -76,6 +77,18 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
         #
         # @return [Service] Service
 
+### <a name="downgrade-product">Downgrade product (alias method for upgrade_product, uses the same endpoint)</a>
+#### downgrade_product(product, client_params = {})
+        # Downgrades a product on SCC / the registration server.
+        # Expects product_ident parameter to be a hash identifying the new product.
+        # Token / regcode is not required. The new product needs to be available to the regcode the old
+        # product was registered with, or be a free product.
+        # Returns a service object for the new activated product.
+        #
+        # @param [OpenStruct] product with identifier, arch and version defined
+        # @param [Hash] client_params parameters to instantiate {Client}
+        #
+        # @return [Service] Service
 
 ### <a name="show-product">Show product</a>
 #### show_product(product, client_params = {})
