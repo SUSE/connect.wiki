@@ -101,6 +101,7 @@ NOTE: only GET requests are paginated.
     - [update system](#update-system)
     - [deregister system](#deregister-system)
     - [system migration targets](#list-system-migrations)
+    - [system synchronize products](#synchronize-system-products)
     - [services](#system-services)
     - [subscriptions](#system-subscriptions)
     - [activations](#system-activations)
