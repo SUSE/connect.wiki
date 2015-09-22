@@ -95,7 +95,7 @@ See [yast.rb](../../connect/blob/master/lib/suse/connect/yast.rb) for more detai
 #### synchronize(products, client_params = {})
         # Synchronize activated system products with registration server.
         #
-        # @param [OpenStruct] products - list of activated system products e.g. [{ identifier: 'SLES', version: '12', arch: 'x86_64', release: nil }]
+        # @param [OpenStruct] products - list of activated system products
         # @param [Hash] client_params parameters to instantiate {Client}
 
 ### <a name="show-product">Show product</a>
