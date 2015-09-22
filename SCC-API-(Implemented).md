@@ -747,11 +747,11 @@ Status: 200 OK
 
 
 ##### <a id="sys_prod_update">Upgrade product</a>
-Upgrade a system, for example from SLES11 to SLES12, receiving the service for the new product.  In an upgrade, the existing subscription should entitle the system to use either version of the product, so no registration code is necessary and the server checks that the system is already associated to a subscription covering the requested upgrade, or that the upgrade is to a free product.
+Upgrade a system, for example from SLES12 to SLES12SP1, receiving the service for the new product.  In an upgrade, the existing subscription should entitle the system to use either version of the product, so no registration code is necessary and the server checks that the system is already associated to a subscription covering the requested upgrade, or that the upgrade is to a free product.
 ```
 PUT /connect/systems/products
 ```
-###### Parameters (Payloads)
+###### Parameters (Payload)
 
   - required:
     - `identifier` ( *String* ): Product name, e.g. `SLES`.
@@ -990,6 +990,57 @@ Status: 200 OK
 
 ]
 ```
+
+##### <a id="system_synchronize_products">Synchronize system products</a>
+Synchronize activated system products with registration server.
+This will remove obsolete activations on the server after all installed products went through a downgrade().
+
+```
+POST /connect/systems/products/synchronize
+```
+###### Parameters
+  - required:
+    - `products` (*Array* of *JSON Objects*):
+      - `identifier` ( *String* ): Product name, e.g. `SLES`.
+      - `version` ( *String* ): Product version e.g. `12`.
+      - `arch` ( *String* ): System architecture, e.g. `x86_64`.
+
+###### Curl
+```
+curl -X POST -H 'Content-Type:application/json' -u '<username>:<password>' https://scc.suse.com/connect/systems/products/synchronize -d'{"products": [{"identifier": "SLES", "version": "12", "arch": "x86_64"}]}'
+```
+
+###### Response
+```
+Status: 200 OK
+```json
+{  
+  "id": 42, 
+  "name": "SUSE_Linux_Enterprise_Server_12_SP1_x86_64",
+  "obsoleted_service_name": "SUSE_Linux_Enterprise_Server_12_x86_64",
+  "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
+  "product": {
+    "id": 42,
+    "name": "SUSE Linux Enterprise Server",
+    "identifier": "SUSE_SLES",
+    "version": "12.1",
+    "arch": "x86_64",
+    "friendly_name": "SUSE Linux Enterprise Server 12 SP1 x86_64",
+    "enabled_repositories": [
+      1150
+    ],
+    "product_class": "7261",
+    "product_family": "sles",
+    "cpe": "cpe:/o:suse:sled-addon:12.0",
+    "free": false,
+    "description": null,
+    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
+    "extensions": [ ],
+    "product_type": ""
+  }  
+}
+```
+
 
 ##### <a>System subscriptions</a>
 
