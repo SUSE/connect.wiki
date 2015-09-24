@@ -1,7 +1,6 @@
 Here you can find several useful pages about SUSEConnect:
 
 - [Implemented SCC API](SCC-API-(Implemented))
-- [Gem Errors](Gem-Errors)
 - [RFC for SCC API](SCC-API-RFC-(Draft))   
 - [YaST abstraction layer](YaST-abstraction-layer)   
 - [Migration script abstraction layer](Migration-abstraction-layer)   
