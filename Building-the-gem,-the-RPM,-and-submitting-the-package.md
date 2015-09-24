@@ -59,10 +59,9 @@ M    SUSEConnect.spec
 M    suse-connect-0.2.24.gem
 ```
 
-Now, remove the files marked with `?` and commit your changes:
+Now, commit your changes:
 
 ```
-$ rm SUSEConnect.5.ronn SUSEConnect.8.ronn sles12.spec.erb
 $ osc commit
 ```
 
