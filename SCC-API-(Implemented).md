@@ -994,6 +994,7 @@ Status: 200 OK
 ##### <a id="system_synchronize_products">Synchronize system products</a>
 Synchronize activated system products to the registration server.
 This will remove obsolete activations on the server after all installed products went through a downgrade().
+Returns activated products from the server. 
 
 ```
 POST /connect/systems/products/synchronize
@@ -1014,31 +1015,39 @@ curl -X POST -H 'Content-Type:application/json' -u '<username>:<password>' https
 ```
 Status: 200 OK
 ```json
-{  
-  "id": 42, 
-  "name": "SUSE_Linux_Enterprise_Server_12_SP1_x86_64",
-  "obsoleted_service_name": "SUSE_Linux_Enterprise_Server_12_x86_64",
-  "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
-  "product": {
-    "id": 42,
-    "name": "SUSE Linux Enterprise Server",
-    "identifier": "SUSE_SLES",
-    "version": "12.1",
-    "arch": "x86_64",
-    "friendly_name": "SUSE Linux Enterprise Server 12 SP1 x86_64",
-    "enabled_repositories": [
-      1150
-    ],
-    "product_class": "7261",
-    "product_family": "sles",
-    "cpe": "cpe:/o:suse:sled-addon:12.0",
-    "free": false,
-    "description": null,
-    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
-    "extensions": [ ],
-    "product_type": ""
-  }  
-}
+[{
+  "id": 42,
+  "name": "SUSE Linux Enterprise Server",
+  "identifier": "SUSE_SLES",
+  "version": "11",
+  "release_type": "GA",
+  "arch": "x86_64",
+  "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
+  "enabled_repositories": [1150],
+  "product_class": "7261",
+  "product_family": "sles",
+  "cpe": "cpe:/o:suse:sled-addon:12.0",
+  "free": false,
+  "product_type": "",
+  "description": null,
+  "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-12/images/repo/SLE-12-Server-POOL-x86_64-Media.license/",
+  "extensions": [
+    { }, { }, ...
+      ]
+    }
+  ],
+  "repositories": [     
+    {
+      "id": 1357,
+      "name": "SLE10-SDK-SP4-Online",
+      "distro_target": "sles-10-x86_64",
+      "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
+      "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
+      "autorefresh": true
+    }
+  ]
+} { } ...
+]
 ```
 
 
