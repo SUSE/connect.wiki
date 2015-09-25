@@ -992,7 +992,7 @@ Status: 200 OK
 ```
 
 ##### <a id="system_synchronize_products">Synchronize system products</a>
-Synchronize activated system products with registration server.
+Synchronize activated system products to the registration server.
 This will remove obsolete activations on the server after all installed products went through a downgrade().
 
 ```
