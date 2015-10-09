@@ -13,13 +13,13 @@ resources. Naturally, resource listings on one level will resemble subsets of
 the same listings on a higher level.
 
 ## API versioning:
-By default, the latest available api version is used. Clients are recommended to 
-hardcode a fixed version in order not to break when the SCC api changes in an incompatible way. 
-This is done by setting the accept header in the request, for example: 
+By default, the latest available api version is used. Clients are recommended to
+hardcode a fixed version in order not to break when the SCC api changes in an incompatible way.
+This is done by setting the accept header in the request, for example:
 
 ```Accept: application/vnd.scc.suse.com.v4+json```
 
-The current API version is 4. Documentation of older API versions: 
+The current API version is 4. Documentation of older API versions:
 * [Version 3](SCC-API-V3)
 
 Hint: to get knowledge, with what version SCC just respond - take a look at respond header `scc-api-version`
@@ -73,14 +73,14 @@ In example above new line added for readability.
 As you can see - Link header contains a reference URL for the last page in the data set and the next page.
 Following the next link will give you second page with reference to the third page and so on. When there is no next reference
 that means that there is no more records to fetch. Traversing successfully done. If there is no Link header present
-that mean that no pagination traversing required. Either this endpoint is unpaginated, either only one page exist. 
+that mean that no pagination traversing required. Either this endpoint is unpaginated, either only one page exist.
 
 Some examples from traversing with pagination for Ruby, Perl and Python are [available](https://github.com/SUSE/connect/tree/master/examples)
 
 NOTE: only GET requests are paginated.
 
 
-## ToC: 
+## ToC:
 
   - [Organizations](#organizations)
     - [list products](#list-of-products-available-for-organization)
@@ -124,7 +124,7 @@ scope of the specified organization.
   - [show system](#show-system-of-organization)
   - [destroy system](#destroy-system-of-organization)
   - [create system](#create-system-for-organization)
- 
+
 ##### <a id="list-of-products-available-for-organization">List of Products available for organization</a>
 List all available products for organizationb. This includes a list of all repositories
 for each product.
@@ -188,7 +188,7 @@ Status: 200 OK
             "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
             "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
             "autorefresh": true
-          } 
+          }
         ]
       }
     ],
@@ -272,7 +272,7 @@ Status: 200 OK
 ```
 ```json
 [
-  { 
+  {
     "id": 14,
     "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd",
     "password": "secret"
@@ -283,7 +283,7 @@ Status: 200 OK
 ***
 
 ##### <a >Show System of Organization</a>
-By given credentials determine the organization of interest and output requested system by id. 
+By given credentials determine the organization of interest and output requested system by id.
 
 ```
 GET /connect/organizations/systems/<id>
@@ -306,7 +306,7 @@ Status: 200 OK
 ```
 
 ```json
-{ 
+{
   "id": 14,
   "login": "SCC_28445cf5f3a84bfdaa44d4a5e499b4fd",
   "password": "secret"
@@ -437,7 +437,7 @@ POST /connect/subscriptions/systems
   "hwinfo": {
     "sockets": 2,
     "graphics": "nvidia",
-    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D" 
+    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D"
   }
 }
 ```
@@ -486,7 +486,7 @@ curl -H "Authorization: Token token=12345678" https://scc.suse.com/connect/subsc
 With optional parameters
 ```
 curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subscriptions/products.json?identifier=SUSE_SLES&version=11-3&arch=x86_64
- 
+
 ```
 
 ###### Response:
@@ -594,8 +594,8 @@ information.
 - [activations](#system-activations)
 
 ##### <a id="system_product">Product</a>
-Get the details of a product, including repositories, extensions, eula etc. 
-The product must be activated on the system. 
+Get the details of a product, including repositories, extensions, eula etc.
+The product must be activated on the system.
 
 ```
 GET /connect/systems/products
@@ -656,7 +656,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
           "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
           "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
           "autorefresh": true
-        } 
+        }
       ]
     }
   ],
@@ -712,7 +712,7 @@ Status: 200 OK
 
 ```json
 {  
-  "id": 42, 
+  "id": 42,
   "name": "SUSE_Linux_Enterprise_Server_12_x86_64",
   "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
   "product": {
@@ -766,7 +766,7 @@ curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<passwo
 ###### Response
 ```json
 {  
-  "id": 42, 
+  "id": 42,
   "name": "SUSE_Linux_Enterprise_Server_12_SP1_x86_64",
   "obsoleted_service_name": "SUSE_Linux_Enterprise_Server_12_x86_64",
   "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
@@ -820,7 +820,7 @@ PUT /connect/systems
   "hwinfo": {
     "sockets": 2,
     "graphics": "nvidia",
-    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D" 
+    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D"
   }
 }
 ```
@@ -964,10 +964,11 @@ Status: 200 OK
 ```
 ```json
 [
- 
+
     [
         {
             "friendly_name":"SUSE Linux Enterprise Server 12 SP1 x86_64",
+            "shortname": "SLES12-SP1",
             "identifier": "SLES",
             "version": "12.1",
             "arch": "x86_64",
@@ -977,24 +978,22 @@ Status: 200 OK
         },
         {   
             "friendly_name":"SUSE Linux Enterprise Software Development Kit 12 x86_64",
+            "shortname": "SLE-SDK12-SP1",
             "identifier": "SLE-SDK",
             "version": "12.1",
             "arch": "x86_64",
-            "release_type": null
+            "release_type": null,
             "product_type": "extension",
             "free": "true"             
         }
-    ],
-
-    [ ... ]
-
+    ]
 ]
 ```
 
 ##### <a id="system_synchronize_products">Synchronize system products</a>
 Synchronize activated system products to the registration server.
 This will remove obsolete activations on the server after all installed products went through a downgrade().
-Returns activated products from the server. 
+Returns activated products from the server.
 
 ```
 POST /connect/systems/products/synchronize
@@ -1198,6 +1197,6 @@ Status: 200 OK
 ### <a id="public">Public</a>
 For all endpoints on this level there is no authentication needed. They are
 publicly available. Of course, that means that only publicly available resources
-will be listed. 
+will be listed.
 
-Currently the SCC API has no publicly available endpoints. 
+Currently the SCC API has no publicly available endpoints.
