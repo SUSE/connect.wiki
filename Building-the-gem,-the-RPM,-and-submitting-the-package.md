@@ -39,7 +39,7 @@ M    suse-connect-0.2.24.gem
 
 As you can see, the package has been modified (`M`).
 
-You should also add a new entry to the CHANGELOG, mentioning any Bugzilla issues that were fixed, with:
+You should also add a new entry to the CHANGELOG, mentioning any Bugzilla issues (with `bnc#BUGNUMBER`) that were fixed and Fate entries (with `fate#FATENUMBER`) completed, with:
 
 ```
 $ osc vc
