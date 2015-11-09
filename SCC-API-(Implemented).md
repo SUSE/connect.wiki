@@ -143,7 +143,7 @@ Status: 200 OK
 ```json
 [
   {
-    "id": 117,
+    "id": 1117,
     "name": "SUSE Linux Enterprise Server"
     "identifier": "SLES",
     "former_identifier": "SUSE_SLES",
