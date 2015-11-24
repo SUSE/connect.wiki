@@ -126,7 +126,7 @@ scope of the specified organization.
   - [create system](#create-system-for-organization)
 
 ##### <a id="list-of-products-available-for-organization">List of Products available for organization</a>
-List all available products for organizationb. This includes a list of all repositories
+List all available products for an organization. This includes a list of all repositories
 for each product.
 
 * Paginated output
@@ -144,7 +144,7 @@ Status: 200 OK
 [
   {
     "id": 1117,
-    "name": "SUSE Linux Enterprise Server"
+    "name": "SUSE Linux Enterprise Server",
     "identifier": "SLES",
     "former_identifier": "SUSE_SLES",
     "version": "12",
