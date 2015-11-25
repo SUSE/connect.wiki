@@ -275,12 +275,12 @@ Status: 200 OK
 [
   {
     "order_number": 14,
-       order_item: [
-         start_date: "Dec 01, 2007",
-         end_date: "Dec 31, 2010",
-         quantity: 6,
-         expired: false,
-         sku: "6A2BC"
+       "order_item": [
+         "start_date": "Dec 01, 2007",
+         "end_date": "Dec 31, 2010",
+         "quantity": 6,
+         "expired": false,
+         "sku": "6A2BC"
        ]
   }  
 ]
