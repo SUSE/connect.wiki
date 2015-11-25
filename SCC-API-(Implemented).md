@@ -276,15 +276,15 @@ Status: 200 OK
   {
     "order_number": 14,
     "order_items": [ { 
-         "id": 4,
-         "fulfillid": 8796,
-         "subscription_id": 963214,
-         "start_date": "2007-12-01",
-         "end_date": "2010-12-31",
-         "quantity": 6,
-         "expired": false,
-         "sku": "6A2BC"
-       } ]
+      "id": 4,
+      "fulfillid": 8796,
+      "subscription_id": 963214,
+      "start_date": "2007-12-01",
+      "end_date": "2010-12-31",
+      "quantity": 6,
+      "expired": false,
+      "sku": "6A2BC"
+    } ]
   }  
 ]
 ```
