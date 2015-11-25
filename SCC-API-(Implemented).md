@@ -249,6 +249,43 @@ Status: 200 OK
 
 ***
 
+##### <a >List of Orders known by organization</a>
+By given credentials determine the organization of interest and output all orders for that organization.
+
+* Paginated output
+
+```
+GET /connect/organizations/orders
+```
+
+###### Curl
+```
+curl -u '<webcompanyid>:<credentials>' https://scc.suse.com/connect/organizations/orders
+```
+
+###### Response
+The response will contain array of orders.
+
+```
+Status: 200 OK
+```
+```json
+[
+  {
+    "order_number": 14,
+       order_item: [
+         start_date: "Dec 01, 2007",
+         end_date: "Dec 31, 2010",
+         quantity: 6,
+         expired: false,
+         sku: "6A2BC"
+       ]
+  }  
+]
+```
+
+***
+
 ##### <a >List of Systems known by organization</a>
 By given credentials determine the organization of interest and output all systems for that organization.
 
