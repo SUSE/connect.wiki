@@ -275,7 +275,7 @@ Status: 200 OK
 [
   {
     "order_number": 14,
-       "order_item": [
+    "order_items": [ { 
          "id": 4,
          "fulfillid": 8796,
          "subscription_id": 963214,
@@ -284,7 +284,7 @@ Status: 200 OK
          "quantity": 6,
          "expired": false,
          "sku": "6A2BC"
-       ]
+       } ]
   }  
 ]
 ```
