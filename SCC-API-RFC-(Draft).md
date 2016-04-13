@@ -393,17 +393,13 @@ Status: 200 OK
 ```json
 [
   {
-    "name": "SLE12-SP1-Pool",
-    "archs": [
-      "x86_64"
-     ],
-    "url": "https://download.suse.com/repo/SLE12-SP1-Pool/sles-12-x86_64",
-    "target distribution": "sles-12-x86_64",
-    "tags": [
-      "enabled",
-      "autorefresh"
-    ]
-  }
+    "id": 1917,
+    "name": "SUSE-Enterprise-Storage-2-Updates",
+    "distro_target": "sle-12-x86_64",
+    "description": "SUSE-Enterprise-Storage-2-Updates for sle-12-x86_64",
+    "url": "https://updates.suse.com/SUSE/Updates/Storage/2/x86_64/update",
+    "autorefresh": true
+   }
 ]
 ```
 [^](#public)
