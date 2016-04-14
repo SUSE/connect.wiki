@@ -39,7 +39,7 @@ All requests to the `/connect/organizations/systems` API endpoint *must* be auth
 
 ***IMPORTANT!*** This section *should* be re-visited when we will move our Registration Proxies to work on top of <u>SLE 12</u>, as all the assumptions here *may* (and probably will) change.
 
-Registration Proxy *should* provide its UUID for identification. The UUID *must* be submitted as the only value of the `SMT` or `SMS` HTTP request header (depending on the type of the Registration Proxy). UUID *should* be a valid random-based UUIDv4, in either in compact (without hashes) or canonical form.
+Registration Proxy *should* provide its UUID for identification. The UUID *must* be submitted as the only value of the `SMT` or `SMS` HTTP request header (depending on the type of the Registration Proxy). UUID *should* be a valid random-based UUIDv4, in either in compact (without dashes) or canonical form.
 
 If no UUID provided in that header, or it is not a valid UUIDv4, SCC *must* create a registration and set its UUID to nil.
 
