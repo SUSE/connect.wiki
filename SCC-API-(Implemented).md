@@ -151,6 +151,7 @@ Status: 200 OK
     "former_identifier": "SUSE_SLES",
     "version": "12",
     "release_type": null,
+    "release_stage": "released", // or "beta"
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 12 x86_64",
     "product_class": "7261",
@@ -171,6 +172,7 @@ Status: 200 OK
         "former_identifier": "ses",
         "version": "2",
         "release_type": null,
+        "release_stage": "released", // or "beta"
         "arch": "x86_64",
         "friendly_name": "SUSE Enterprise Storage 2 x86_64",
         "product_class": "SES",
@@ -540,6 +542,7 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
     "former_identifier": "SUSE_SLES",
     "version": "11.3",
     "release_type": null,
+    "release_stage": "released", // or "beta"
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 SP3 x86_64",
     "product_class": "7261",
@@ -576,6 +579,7 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
         "former_identifier": "sle-11-WebYaST",
         "version": "1.3",
         "release_type": null,
+        "release_stage": "released", // or "beta"
         "arch": null,
         "friendly_name": "SUSE WebYaST 1.3",
         "product_class": "WEBYAST",
@@ -662,6 +666,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
   "identifier": "SUSE_SLES",
   "version": "11",
   "release_type": "GA",
+  "release_stage": "released", // or "beta"
   "arch": "x86_64",
   "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
   "enabled_repositories": [1150],
@@ -679,6 +684,7 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
       "identifier": "sle-sdk",
       "version": "12",
       "release_type": null,
+      "release_stage": "released", // or "beta"
       "arch": "ppc64le",
       "friendly_name": "SUSE Linux Enterprise Software Development Kit 12 ppc64le",
       "enabled_repositories": [1364, 1229],
@@ -762,6 +768,7 @@ Status: 200 OK
     "identifier": "SUSE_SLES",
     "version": "11",
     "release_type": "GA",
+    "release_stage": "released", // or "beta"
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
     "enabled_repositories": [
@@ -817,6 +824,7 @@ curl https://scc.suse.com/connect/systems/products -X 'PUT' -u<username>:<passwo
     "identifier": "SUSE_SLES",
     "version": "11",
     "release_type": "GA",
+    "release_stage": "released", // or "beta"
     "arch": "x86_64",
     "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
     "enabled_repositories": [
@@ -921,6 +929,7 @@ Status: 200 OK
       "identifier": "sles_base_1",
       "version": "12 SP1",
       "release_type": "GA",
+      "release_stage": "released", // or "beta"
       "arch": "s390x",
       "friendly_name": "Base product 1 12 SP1 s390x",
       "product_class": "7260",
@@ -1013,7 +1022,7 @@ Status: 200 OK
             "identifier": "SLES",
             "version": "12.1",
             "arch": "x86_64",
-            "release_type": "null",
+            "release_type": null,
             "product_type": "base",
             "free": "false"
         },
@@ -1054,6 +1063,8 @@ curl -X POST -H 'Content-Type:application/json' -u '<username>:<password>' https
 ###### Response
 ```
 Status: 200 OK
+```
+
 ```json
 [{
   "id": 42,
@@ -1061,6 +1072,7 @@ Status: 200 OK
   "identifier": "SUSE_SLES",
   "version": "11",
   "release_type": "GA",
+  "release_stage": "released", // or "beta"
   "arch": "x86_64",
   "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
   "enabled_repositories": [1150],
@@ -1171,6 +1183,7 @@ Status: 200 OK
         "former_identifier": "sle-module-web-scripting",
         "version": "12",
         "release_type": null,
+        "release_stage": "released", // or "beta"
         "arch": "x86_64",
         "friendly_name": "Web and Scripting Module 12 x86_64",
         "product_class": null,
@@ -1213,6 +1226,7 @@ Status: 200 OK
         "former_identifier": "SLES",
         "version": "11",
         "release_type": "GA",
+        "release_stage": "released", // or "beta"
         "arch": "x86_64",
         "friendly_name": "SUSE Linux Enterprise Server 11 x86_64",
         "product_class": "7261",
