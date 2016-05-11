@@ -1158,6 +1158,15 @@ Activation entity inlcudes following information from subscription used:
 
 Additionally holds info about service, hence product.
 
+```
+GET /connect/systems/activations
+```
+
+###### Curl
+```
+curl -u '<username>:<password>' https://scc.suse.com/connect/systems/activations
+```
+
 ###### Response
 ```
 Status: 200 OK
