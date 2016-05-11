@@ -1237,7 +1237,7 @@ Status: 200 OK
             "name": "SLES11-Pool",
             "distro_target": "sle-11-x86_64",
             "description": "dummy description [WIP]",
-            "url": SLE-SERVER/11-POOL"
+            "url": "SLE-SERVER/11-POOL"
           }
         ]
       }
