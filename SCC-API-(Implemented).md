@@ -1023,6 +1023,7 @@ Status: 200 OK
             "version": "12.1",
             "arch": "x86_64",
             "release_type": null,
+            "release_stage": "released", // or "beta"
             "product_type": "base",
             "free": "false"
         },
@@ -1033,6 +1034,7 @@ Status: 200 OK
             "version": "12.1",
             "arch": "x86_64",
             "release_type": null,
+            "release_stage": "released", // or "beta"
             "product_type": "extension",
             "free": "true"             
         }
