@@ -107,6 +107,7 @@ NOTE: only GET requests are paginated.
     - [subscriptions](#system-subscriptions)
     - [activations](#system-activations)
   - [Public](#public)
+    - [Installer-Updates repos](#installer-updates-repositories)
 
 ***
 ***
@@ -1261,8 +1262,47 @@ Status: 200 OK
 ***
 
 ### <a id="public">Public</a>
-For all endpoints on this level there is no authentication needed. They are
+All endpoints on this level do not require authentication. They are
 publicly available. Of course, that means that only publicly available resources
 will be listed.
 
-Currently the SCC API has no publicly available endpoints.
+#### <a>Installer-Updates repositories</a>
+
+Returns an array of Installer-Updates repositories for the given product.
+
+```
+GET /connect/repositories/installer
+```
+###### Parameters (Payloads)
+
+  - required parameters:
+    - `identifier` ( *String* ): Product name, e.g. `SLES`.
+    - `version` ( *String* ): Product version e.g. `12`, `11-3`
+    - `arch` ( *String* ): System architecture, e.g. `x86_64`.
+  - optional parameter:
+    - `release_type` ( *String* ): Release type, e.q `GA`
+
+###### Curl
+```
+curl "https://scc.suse.com/connect/repositories/installer?identifier=SLES&version=12.2&arch=x86_64"
+```
+
+###### Response
+```
+Status: 200 OK
+```
+
+```json
+[
+  {
+    "id":2101,
+    "name":"SLES12-SP2-Installer-Updates",
+    "distro_target":"sle-12-x86_64",
+    "description":"SLES12-SP2-Installer-Updates for sle-12-x86_64",
+    "url":"https://updates.suse.com/SUSE/Updates/SLE-SERVER-INSTALLER/12-SP2/x86_64/update/",
+    "enabled":false,
+    "autorefresh":true,
+    "installer_updates":true
+  }
+]
+```
