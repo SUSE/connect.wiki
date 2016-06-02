@@ -371,37 +371,3 @@ GET /connect/services
 
 [^](#public)
 ***
-
-
-##### <a id="repo_list">List Repositories</a>
-List all publicly available repositories.
-```
-GET /connect/repositories/installer
-```
-###### Parameters (Payloads)
-
-  - required parameters:
-    - `identifier` ( *String* ): Product name, e.g. `SLES`.
-    - `version` ( *String* ): Product version e.g. `12`, `11-3`
-    - `arch` ( *String* ): System architecture, e.g. `x86_64`.
-    - `release_type` ( *String* ): Release type, e.q `GA`
-
-###### Response
-```
-Status: 200 OK
-```
-```json
-[
-  {
-    "id": 1917,
-    "name": "SUSE-Enterprise-Storage-2-Updates",
-    "distro_target": "sle-12-x86_64",
-    "description": "SUSE-Enterprise-Storage-2-Updates for sle-12-x86_64",
-    "url": "https://updates.suse.com/SUSE/Updates/Storage/2/x86_64/update",
-    "autorefresh": true
-   }
-]
-```
-[^](#public)
-***
-***
