@@ -191,7 +191,8 @@ Status: 200 OK
             "distro_target": "sle-12-x86_64",
             "description": "SUSE-Enterprise-Storage-2-Updates for sle-12-x86_64",
             "url": "https://updates.suse.com/SUSE/Updates/Storage/2/x86_64/update",
-            "autorefresh": true
+            "autorefresh": true,
+            "installer_updates":false
           }
         ]
       }
@@ -203,7 +204,8 @@ Status: 200 OK
         "distro_target": "sle-12-x86_64",
         "description": "SLES12-Updates for sle-12-x86_64",
         "url": "https://updates.suse.com/SUSE/Updates/SLE-SERVER/12/x86_64/update",
-        "autorefresh": true
+        "autorefresh": true,
+        "installer_updates":false
       }
     ]
   }
@@ -247,7 +249,8 @@ Status: 200 OK
     "distro_target": "sles-10-i586",
     "description": "SLE10-SDK-SP4-Online for sles-10-i586",
     "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-i586",
-    "autorefresh": true
+    "autorefresh": true,
+    "installer_updates":false
   }
 ]
 ```
@@ -559,7 +562,8 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
         "description": "SLES11-SP3-Updates for sle-11-x86_64",
         "url": "https://updates.suse.com/repo/$RCE/SLES11-SP3-Updates/sle-11-x86_64?a51fa38f33849fbad855bd7e418102d19f71a35d2",
         "enabled": true,
-        "autorefresh": true
+        "autorefresh": true,
+        "installer_updates":false
       },
       {
         "id": 110,
@@ -568,7 +572,8 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
         "description": "SLES11-SP3-Pool for sle-11-x86_64",
         "url": "https://updates.suse.com/repo/$RCE/SLES11-SP3-Pool/sle-11-x86_64?a51fa38f33849fbad855bd7e418102d19f71a35d2",
         "enabled": true,
-        "autorefresh": false
+        "autorefresh": false,
+        "installer_updates":false
       },
     ],
     "product_type": "base",
@@ -596,7 +601,8 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
             "description": "SLE11-SP2-WebYaST-1.3-Pool for sle-11-i586",
             "url": "https://updates.suse.com/repo/$RCE/SLE11-SP2-WebYaST-1.3-Pool/sle-11-i586?a51fa38f33849fbad855bd7e418102d19f71a35d2",
             "enabled": true,
-            "autorefresh": false
+            "autorefresh": false,
+            "installer_updates":false
           },
 
           {
@@ -606,7 +612,8 @@ curl -H "Authorization: Token token=12345678" "https://scc.suse.com/connect/subs
             "description": "SLE11-SP2-WebYaST-1.3-Updates for sle-11-ppc64",
             "url": "https://updates.suse.com/repo/$RCE/SLE11-SP2-WebYaST-1.3-Updates/sle-11-ppc64?a51fa38f33849fbad855bd7e418102d19f71a35d2",
             "enabled": true,
-            "autorefresh": true
+            "autorefresh": true,
+            "installer_updates":false
           }
         ],
         "product_type": "extension",
@@ -703,7 +710,8 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
           "distro_target": "sles-10-x86_64",
           "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
           "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
-          "autorefresh": true
+          "autorefresh": true,
+          "installer_updates":false
         }
       ]
     }
@@ -715,7 +723,8 @@ curl https://scc.suse.com/connect/systems/products -u<username>:<password> -d id
       "distro_target": "sles-10-x86_64",
       "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
       "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
-      "autorefresh": true
+      "autorefresh": true,
+      "installer_updates":false
     }
   ]
 }
@@ -950,7 +959,8 @@ Status: 200 OK
           "description": "Base product 1 12 SP1-Base for i586",
           "url": "https://nu.novell.com/suse/qopjp",
           "enabled": false,
-          "autorefresh": true
+          "autorefresh": true,
+          "installer_updates":false
         },
         {
           "id": 909,
@@ -959,7 +969,8 @@ Status: 200 OK
           "description": "Base product 1 12 SP1-Pool for i586",
           "url": "https://nu.novell.com/suse/qopjp",
           "enabled": false,
-          "autorefresh": true
+          "autorefresh": true,
+          "installer_updates":false
         },
         {
           "id": 911,
@@ -968,7 +979,8 @@ Status: 200 OK
           "description": "Base product 1 12 SP1-SDK for i586",
           "url": "https://nu.novell.com/suse/qopjp",
           "enabled": false,
-          "autorefresh": true
+          "autorefresh": true,
+          "installer_updates":false
         },
         {
           "id": 910,
@@ -977,7 +989,8 @@ Status: 200 OK
           "description": "Base product 1 12 SP1-Updates for i586",
           "url": "https://nu.novell.com/suse/qopjp",
           "enabled": false,
-          "autorefresh": true
+          "autorefresh": true,
+          "installer_updates":false
         }
       ]
     }
@@ -1098,7 +1111,8 @@ Status: 200 OK
       "distro_target": "sles-10-x86_64",
       "description": "SLE10-SDK-SP4-Online for sles-10-x86_64",
       "url": "https://nu.novell.com/repo/$RCE/SLE10-SDK-SP4-Online/sles-10-x86_64",
-      "autorefresh": true
+      "autorefresh": true,
+      "installer_updates":false
     }
   ]
 }, { } ...
@@ -1214,7 +1228,8 @@ Status: 200 OK
             "description": "SLE-MODULE-WEB-SCRIPTING12-Pool for sle-12-x86_64",
             "url": "SLE-12-module-web-scripting-POOL-x86_64-Media1",
             "enabled": true,
-            "autorefresh": false
+            "autorefresh": false,
+            "installer_updates":false
           }
         ]
       }
