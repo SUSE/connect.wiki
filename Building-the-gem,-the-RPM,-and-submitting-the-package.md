@@ -13,6 +13,7 @@ To release a new version, first bump the version of the library, then re-build t
 ```
 $ cd CONNECT_DIR
 $ bundle exec bump patch # This will create a new commit bumping the version
+$ vi package/SUSEConnect.spec # Manually bump the version here as well
 $ rake build
 ```
 
