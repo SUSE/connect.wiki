@@ -39,10 +39,9 @@ comma-separated list if multiple.
 
 ## Request compressed data:
 
-If you want to minimize bandwith usage - it is possible to request compressed representation of data.
-E.g. for `https://scc.suse.com/connect/organizations/products` endpoint you can get only 5% of data
-5 769 626 bytes uncomressed and 269 268 compressed.
-For using that technic - just add `-H "Accept-Encoding: gzip, deflate"` to you request headers, so the
+If you want to minimize bandwidth usage - it is possible to request compressed representation of data.
+E.g. for `https://scc.suse.com/connect/organizations/products` endpoint the compressed data is just 5% of the uncompressed one.
+For using that technique - just add `-H "Accept-Encoding: gzip, deflate"` to your request headers, so the
 Curl example would be:
 
 ```
@@ -51,13 +50,13 @@ curl -H "Accept-Encoding: gzip, deflate" -u"<login>:<password>" https://scc.suse
 
 ## Pagination:
 
-SCC API V4 introduces pagination for listing entities. Endpoints which supports pagination has a mark in description.
-Some endpoints have different default values for returned entities per page. Amount of entities per page is server driven.
+SCC API V4 introduces pagination for listing entities. Endpoints which support pagination have a mark in their description.
+Some endpoints have different default values for returned entities per page. The amount of entities per page is server driven.
 
-Pagination information is added in two response headers.
+Pagination information is added in two response headers:
 
 * `Link`
-  this header contains a link to the next page if there is one via rel link.
+  this header contains a link to the next/last page if there is one via rel link.
   Keep in mind that you should always rely on these link relations provided to you. Don’t try to guess or construct your own URL.
 * `Total` which represents total amount of entities accessible via this endpoint.
 
@@ -100,7 +99,7 @@ NOTE: only GET requests are paginated.
     - [activate product](#activate-product)
     - [upgrade product](#upgrade-product)
     - [update system](#update-system)
-    - [deregister system](#deregister-system)
+    - [de-register system](#deregister-system)
     - [system migration targets](#list-system-migrations)
     - [system synchronize products](#synchronize-system-products)
     - [services](#system-services)
