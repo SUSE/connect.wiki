@@ -70,10 +70,14 @@ A new revision will be committed and you should be able to see it in https://bui
 
 ## Submitting
 
+### To an Unreleased SLES Version
+
 To submit the package to a SLES version which has **not** been released yet (ie. it has not reached GM), you can use the "Submit package" link in the [OBS project page](https://build.suse.de/package/show/Devel:SCC:suseconnect/SUSEConnect). Fill out the form with something like:
 
 > To target project: SUSE:SLE-12-SP1:GA (modify this entry accordingly)<br>
 > To target package: SUSEConnect
+
+### To a Released SLES Version
 
 To submit the package to a **released** SLES version, you must create a maintenance request using the following command:
 
