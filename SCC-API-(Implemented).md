@@ -78,6 +78,19 @@ Some examples from traversing with pagination for Ruby, Perl and Python are [ava
 
 NOTE: only GET requests are paginated.
 
+## Error handling
+
+In the event of an error (eg. validation error), SCC *should* respond with a **422: Unprocessable Entity** header and a valid JSON object which *must* the corresponding error messages in the `error` key.
+
+#### Example failure response
+
+```json
+{
+  "error": "Required parameters are missing or empty: login, password"
+}
+```
+
+In the event an authorization failure (or some unrecoverable error in the request itself) occurs, SCC *must* respond with a **404: Not found** header.
 
 ## ToC:
 
