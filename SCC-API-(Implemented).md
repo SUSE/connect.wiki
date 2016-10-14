@@ -89,7 +89,7 @@ NOTE: only GET requests are paginated.
     - [list orders](#list-of-orders-known-by-organization)
     - [list systems](#list-of-systems-known-by-organization)
     - [show system](#show-system-of-organization)
-    - [create/update system](#create-system-for-organization)
+    - [create/update system](#createupdate-system-for-organization)
     - [destroy system](#destroy-system-of-organization)
   - [Subscriptions](#subscriptions)
     - [announce system](#announce-system)
