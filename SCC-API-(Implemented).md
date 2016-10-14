@@ -44,7 +44,7 @@ E.g. for `https://scc.suse.com/connect/organizations/products` endpoint the comp
 For using that technique - just add `-H "Accept-Encoding: gzip, deflate"` to your request headers, so the
 Curl example would be:
 
-```
+```bash
 curl -H "Accept-Encoding: gzip, deflate" -u"<login>:<password>" https://scc.suse.com/connect/organizations/products | zcat
 ```
 
