@@ -112,10 +112,16 @@ NOTE: only GET requests are paginated.
 ***
 
 ### <a id="organizations">Organizations</a>
-For all endpoints on this level of the organization credentials are used (basic auth)
+For all endpoints on this level of the organization (mirroring) credentials are used (basic auth)
 where webcompanyid is an username and credentials is the password.
 All calls will return the list of resources as they are available through the
 scope of the specified organization.
+
+#### Registration Proxy identification
+
+Registration Proxy *should* provide its UUID for identification. The UUID *must* be submitted as the only value of the `SMT` or `SMS` HTTP request header (depending on the type of the Registration Proxy). UUID *should* be a valid random-based UUIDv4, in either in compact (without dashes) or canonical form.
+
+If no UUID provided in that header, or it is not a valid UUIDv4, SCC *must* create a registration and set its UUID to nil.
 
   - [list products](#list-of-products-available-for-organization)
   - [list of all products](#list-of-all-products)
@@ -124,8 +130,8 @@ scope of the specified organization.
   - [list orders](#list-of-orders-known-by-organization)
   - [list systems](#list-of-systems-known-by-organization)
   - [show system](#show-system-of-organization)
+  - [create system](#createupdate-system-for-organization)
   - [destroy system](#destroy-system-of-organization)
-  - [create system](#create-system-for-organization)
 
 ##### <a id="list-of-products-available-for-organization">List of Products available for organization</a>
 List all available products for an organization. This includes a list of all repositories
@@ -364,6 +370,8 @@ Status: 200 OK
 ##### <a>Create/Update System for Organization</a>
 
 Please check the [[Registration-Proxies-API]] page to see the details of this API call.
+
+As SMT servers *may not* distinguish between freshly-created and updated systems under their management, SCC API endpoint *should* treat those two situations equally (and we use verbs *create* and *update* interchangeably in this section).
 
 ```
 POST /connect/organizations/systems
