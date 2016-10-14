@@ -1,3 +1,5 @@
+**This is the documentation for version 3 of the API. Please check the docs of the [latest version](SCC-API-(Implemented))!**
+
 [SCC](https://scc.suse.com) provides a RESTful API interface. This essentially means that you can
 send an HTTP request (`GET`, `PUT/PATCH`, `POST`, or `DELETE`) to an endpoint,
 and you'll get back a JSON representation of the resource(s) (including
