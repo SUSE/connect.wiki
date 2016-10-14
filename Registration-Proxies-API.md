@@ -1,47 +1,8 @@
 ## Scope
 
-This documents describes the behavior of the `/connect/organizations/systems` API endpoint,
+This documents describes the details of the `/connect/organizations/systems` API endpoint,
 which is used by **Registration Proxies** (namely **SMT** and **SUSE Manager**) to provide the information about systems they manage to the **Suse Customer Center** interface.
-
-It is a subsection of the [[SCC API RFC (Draft)]], and should override its statements in case of contradictions.
-
-
-## Conventions
-
-This document uses the standard RFC way of expressing modality:
-
-- **must** denotes the requirement, something which is essential for the API to function properly
-- **should** points to the recommended way of doing things, something one should try to follow while reasonable
-- **may** stands for the optional things
-
-
-
-# Overview
-
-Our API *must* provide ability to [create](#create-or-update-systems), [update](#create-or-update-systems) and [delete](#delete-systems) information regarding individual systems under the Registration Proxy management.
-
-That reporting process *must* only happen with batches of systems, and for individual system operations it *must* be possible to operate the API with a batch containing a single item.
-
-
-## Data formats
-
-Both request and response *must* be valid JSON objects. Type headers *must* specify `application/json` MIME type for both requests and responses.
-
-
-## Authentication and authorization
-
-Authorization happens at the organization level. Registration proxies are authorized with that organization's **Mirroring credentials** using **HTTP Basic** authentication mechanism.
-
-All requests to the `/connect/organizations/systems` API endpoint *must* be authenticated. Non-authorized requests *should* end with **401: Unauthorized** responses.
-
-
-## Registration Proxy identification
-
-***IMPORTANT!*** This section *should* be re-visited when we will move our Registration Proxies to work on top of <u>SLE 12</u>, as all the assumptions here *may* (and probably will) change.
-
-Registration Proxy *should* provide its UUID for identification. The UUID *must* be submitted as the only value of the `SMT` or `SMS` HTTP request header (depending on the type of the Registration Proxy). UUID *should* be a valid random-based UUIDv4, in either in compact (without dashes) or canonical form.
-
-If no UUID provided in that header, or it is not a valid UUIDv4, SCC *must* create a registration and set its UUID to nil.
+See [[SCC-API-(Implemented)]] for the full API specification.
 
 ## Creating or updating systems
 
@@ -133,22 +94,6 @@ When system is created correctly, SCC *should* respond with a **201: Created** h
   "password": "53cr37"
 }
 ```
-
-### Error handling
-
-In the event of an error creating a system (eg. validation error), SCC *should* respond with a **422: Unprocessable Entity** header and a valid JSON object which *must* the corresponding error messages in the `error` key.
-
-#### Example failure response
-
-```json
-{
-  "error": "Required parameters are missing or empty: login, password"
-}
-```
-
-In the event an authorization failure (or some unrecoverable error in the request itself) occurs, SCC *must* respond with a **404: Not found** header.
-
-To provide necessary level of robustness to the SMT, SCC *should* try to avoid failures in systems creation. ~~It *may* be suitable to deduce some missing or conflicting information on the API side, and then report that particular system's `"result"` as `"warning"`, with corresponding human-readable message.~~
 
 ## Deleting systems
 
