@@ -69,7 +69,3 @@ GraphQL solves very real problems with REST APIs, and it is being adopted by ver
 - https://github.com/github/graphql-client
 - https://github.com/rmosolgo/graphql-ruby
 - https://github.com/Shopify/graphql-parser
-
-
-Bachelor thesis: 5 months (around 300 hours work)
-Master thesis: 8 months (around 750 hours work)
