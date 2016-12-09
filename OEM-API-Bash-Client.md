@@ -1,5 +1,6 @@
 ```bash
 #!/bin/bash
+# Author: https://github.com/wstephenson
 # This script is to demonstrate the use of the SCC OEM partner order API
 # It is not intended for production use!
 host="https://scc.suse.com"
