@@ -1,5 +1,3 @@
-# OEM Partners API
-
 The purpose of this document is to describe the way of communication between OEM partners and SUSE Customer Center API.
 
 ## Authentication
