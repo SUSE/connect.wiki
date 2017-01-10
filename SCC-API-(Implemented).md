@@ -1301,7 +1301,7 @@ All endpoints on this level do not require authentication. They are
 publicly available. Of course, that means that only publicly available resources
 will be listed.
 
-#### <a>Installer-Updates repositories</a>
+#### Installer-Updates repositories
 
 Returns an array of Installer-Updates repositories for the given product.
 
@@ -1338,6 +1338,43 @@ Status: 200 OK
     "enabled":false,
     "autorefresh":true,
     "installer_updates":true
+  }
+]
+```
+
+#### PackageList search
+
+Returns an array of products which repositories contain specified package.
+
+```
+GET /api/products/search_packages
+```
+###### Parameters (Payloads)
+
+  - required parameters:
+    - `package_name` ( *String* ): Package name, e.g. `vim`.
+
+###### Curl
+```
+curl "https://scc.suse.com/api/products/search_packages?package_name=vim"
+```
+
+###### Response
+```
+Status: 200 OK
+```
+
+```json
+[
+  {
+    "id":1357,
+    "friendly_name":"SUSE Linux Enterprise Server 12 SP2 x86_64",
+    "arch":"x86_64",
+    "packages":
+      [
+        {"name":"vim","version":"7.4.326","release":"2.62","arch":"x86_64","repo":"SLES12-SP2-Pool"},
+        {"name":"vim","version":"7.4.326","release":"7.1","arch":"src","repo":"SLES12-SP2-Updates"}
+      ]
   }
 ]
 ```
