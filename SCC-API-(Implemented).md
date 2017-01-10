@@ -1374,7 +1374,7 @@ Status: 200 OK
     "packages":
       [
         {"name":"vim","version":"7.4.326","release":"2.62","arch":"x86_64","repo":"SLES12-SP2-Pool"},
-        {"name":"vim","version":"7.4.326","release":"7.1","arch":"src","repo":"SLES12-SP2-Updates"}
+        {"name":"vim","version":"7.4.326","release":"7.1","arch":"x86_64","repo":"SLES12-SP2-Updates"}
       ]
   }
 ]
