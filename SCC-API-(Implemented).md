@@ -1347,6 +1347,8 @@ Status: 200 OK
 
 Returns an array of products which repositories contain specified package.
 
+_Currently does not support pagination._
+
 ```
 GET /api/products/search_packages
 ```
