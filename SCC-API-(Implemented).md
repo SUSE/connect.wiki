@@ -120,6 +120,7 @@ In the event an authorization failure (or some unrecoverable error in the reques
     - [activations](#system-activations)
   - [Public](#public)
     - [Installer-Updates repos](#installer-updates-repositories)
+    - [PackageList search](#packagelist-search)
 
 ***
 ***
