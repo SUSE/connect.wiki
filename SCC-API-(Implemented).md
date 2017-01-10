@@ -118,7 +118,7 @@ In the event an authorization failure (or some unrecoverable error in the reques
     - [services](#system-services)
     - [subscriptions](#system-subscriptions)
     - [activations](#system-activations)
-  - [Public](#public)
+  - [Public](#Public)
     - [Installer-Updates repos](#installer-updates-repositories)
 
 ***
@@ -1296,7 +1296,7 @@ Status: 200 OK
 
 ***
 
-### <a id="public">Public</a>
+### Public
 All endpoints on this level do not require authentication. They are
 publicly available. Of course, that means that only publicly available resources
 will be listed.
