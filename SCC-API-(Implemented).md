@@ -118,7 +118,7 @@ In the event an authorization failure (or some unrecoverable error in the reques
     - [services](#system-services)
     - [subscriptions](#system-subscriptions)
     - [activations](#system-activations)
-  - [Public](#Public)
+  - [Public](#public)
     - [Installer-Updates repos](#installer-updates-repositories)
 
 ***
