@@ -69,6 +69,7 @@ Response:
     "purchased_at": "2016-07-06T08:48:22.000Z",
     "oem_token": "987654",
     "created_at": "2016-07-06T08:59:29.568Z",
+    "email": null,
     "partner_order_items": [
       { "id": 1,
         "system_limit": 1,
@@ -81,6 +82,7 @@ Response:
     "purchased_at": "2016-07-06T09:48:22.000Z",
     "oem_token": "987655",
     "created_at": "2016-07-06T09:59:29.568Z",
+    "email": "john.doe@example.com",
     "partner_order_items": [
       { "id": 3,
         "system_limit": 1,
@@ -105,6 +107,7 @@ Acceptable request `Content-Type`s are `application/json` and `application/x-www
 * `partner_order` - collection of parameters for the partner_order
   * `partner_order[oem_token]` - token string. Must be unique per partner. Maximum length for the string is 255 characters.
   * `partner_order[purchased_at]` - string representing date and time of partner_order in ISO8601 format
+  * `partner_order[email]` - string, optional. Email to be notified when the token is redeemed
   * `partner_order[partner_order_items_attributes]` - collection of parameters of items included in the partner_order
     * `partner_order[partner_order_items_attributes][N][sku]` - SUSE SKU number of purchased item as string
     * `partner_order[partner_order_items_attributes][N][system_limit]` - maximum number (integer) of systems that can use the given SKU
@@ -145,6 +148,7 @@ Response:
   "purchased_at": "2016-07-06T08:48:22.000Z",
   "oem_token": "987654",
   "created_at": "2016-07-06T08:59:29.568Z",
+  "email": null,
   "partner_order_items": [
     { "id": 1,
       "system_limit": 1,
