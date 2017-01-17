@@ -107,7 +107,7 @@ Acceptable request `Content-Type`s are `application/json` and `application/x-www
 * `partner_order` - collection of parameters for the partner_order
   * `partner_order[oem_token]` - token string. Must be unique per partner. Maximum length for the string is 255 characters.
   * `partner_order[purchased_at]` - string representing date and time of partner_order in ISO8601 format
-  * `partner_order[email]` - string, optional. Email to be notified when the token is redeemed
+  * `partner_order[email]` - string, optional. Email to be notified when the subscription is ready
   * `partner_order[partner_order_items_attributes]` - collection of parameters of items included in the partner_order
     * `partner_order[partner_order_items_attributes][N][sku]` - SUSE SKU number of purchased item as string
     * `partner_order[partner_order_items_attributes][N][system_limit]` - maximum number (integer) of systems that can use the given SKU
@@ -130,6 +130,7 @@ Authorization: APIAuth-HMAC-SHA256 112233:2z4Wnoo79RXGPgHGokLv0JD2e2yTshqK1dCO8/
 ```json
 { "partner_order":
   { "oem_token": "987654",
+    "email": "example@example.com",
     "purchased_at": "2016-07-06T08:18:11.053Z",
     "partner_order_items_attributes": [
       { "sku": "345-67890",
