@@ -7,7 +7,7 @@ While using SUSEConnect, you might encounter SSL errors if your system is not se
 
 ### Possible solutions 
 
-#### `ca-certificates` package
+#### Installed certificates tampered with
 
 Something might be wrong with the installed certificates. The certificates used by Ruby/SUSEConnect are installed by the `ca-certificates` package. Make sure nothing is tampering with the certificates installed by that package.
 
