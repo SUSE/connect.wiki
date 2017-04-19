@@ -491,7 +491,7 @@ POST /connect/subscriptions/systems
     - `hostname` ( *String* ): The system's `hostname` can be arbitrary and does
      not have to be unique. It will show up in SCC and serves as a human
      readable identifier to the user.
-    - `hwinfo` ( *String* ): Hardware information used to evaluate a
+    - `hwinfo` ( *Object* ): Hardware information used to evaluate a
     subscription's potential business requirements (e.g. counting `sockets`) and
     to provide additional help (e.g. vendor specific repositories).
     - `parent` ( *String* ): UID of the parent system which can either hold a
@@ -503,9 +503,12 @@ POST /connect/subscriptions/systems
 {
   "hostname": "virtual-system.domain.net",
   "hwinfo": {
+    "cpus": 1,
     "sockets": 2,
+    "arch": "x86_64",
     "graphics": "nvidia",
-    "UUID": "6A5072A0-311B-430E-8EDE-A8770788B92D"
+    "uuid": "6A5072A0-311B-430E-8EDE-A8770788B92D",
+    "hypervisor": "KVM"
   }
 }
 ```
