@@ -110,6 +110,7 @@ In the event an authorization failure (or some unrecoverable error in the reques
   - [Systems](#systems)
     - [product](#product)
     - [activate product](#activate-product)
+    - [deactivate product](#deactivate-product)
     - [upgrade product](#upgrade-product)
     - [update system](#update-system)
     - [de-register system](#deregister-system)
@@ -662,6 +663,7 @@ information.
 
 - [product](#product)
 - [activate product](#activate-product)
+- [deactivate product](#deactivate-product)
 - [upgrade product](#upgrade-product)
 - [update system](#update-system)
 - [deregister system](#deregister-system)
@@ -826,6 +828,68 @@ Status: 200 OK
 422: "No token specified"
 422: "No valid subscription found"
 422: "No repositories found for product"
+
+
+
+##### <a id="sys_prod_destroy">Deactivate product</a>
+Deactivate a module or extension and receive the service, freeing a regcode slot.
+
+```
+DELETE /connect/systems/products
+```
+###### Parameters (Payloads)
+
+  - required:
+    - `identifier` ( *String* ): Product name, e.g. `sles-ha`.
+    - `version` ( *String* ): Product version e.g. `12`.
+    - `arch` ( *String* ): System architecture, e.g. `x86_64`.
+
+###### Curl
+```
+curl https://scc.suse.com/connect/systems/products -X 'DELETE' -u<username>:<password> -d '{"identifier": "sles-ha", "version": "12", "arch": "x86_64" }' -H 'Content-Type:application/json'
+```
+
+###### Response
+```
+Status: 200 OK
+```
+
+```json
+{  
+  "id": 42,
+  "name": "SUSE_Linux_Enterprise_Server_High_Availability_12_x86_64",
+  "url": "https://scc.suse.com/access/services/1106?credentials=SUSE_Linux_Enterprise_Server_12_x86_64",
+  "product": {
+    "id": 42,
+    "name": "SUSE Linux Enterprise Server High Availability",
+    "identifier": "SUSE_HA",
+    "version": "12",
+    "release_type": "GA",
+    "release_stage": "released", // or "beta"
+    "arch": "x86_64",
+    "friendly_name": "SUSE Linux Enterprise Server High Availability 12 x86_64",
+    "enabled_repositories": [
+      1150
+    ],
+    "product_class": "SLES-HA",
+    "product_family": "sles",
+    "cpe": "cpe:/o:suse:sles-ha:12.0",
+    "free": false,
+    "description": null,
+    "eula_url": "https://nu.novell.com/SUSE:/Products:/SLE-HA-12/images/repo/SLE-12-HA-POOL-x86_64-Media.license/",
+    "extensions": [ ],
+    "product_type": ""
+  }  
+}
+```
+
+
+##### Errors:
+
+422: "Product is a base product and cannot be deactivated"
+422: "Dependencies exist on this activation."
+422: "Product is not yet activated"
+
 
 
 ##### <a id="sys_prod_update">Upgrade product</a>
