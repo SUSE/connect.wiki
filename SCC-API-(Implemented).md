@@ -764,7 +764,7 @@ product_type can be '' (for base products), 'module', or 'extension'
 
 
 ##### <a id="sys_prod_create">Activate product</a>
-Activate a product and receive the service, consuming a regcode.
+Activate a product, consuming a regcode. The response includes the data for the zypper service to be added.
 
 ```
 POST /connect/systems/products
@@ -832,7 +832,7 @@ Status: 200 OK
 
 
 ##### <a id="sys_prod_destroy">Deactivate product</a>
-Deactivate a module or extension and receive the service, freeing a regcode slot.
+Deactivate a module or extension, freeing a regcode slot on that subscription. The response includes the data for the zypper service for the module or extension to be removed.
 
 ```
 DELETE /connect/systems/products
